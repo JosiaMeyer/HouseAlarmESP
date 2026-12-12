@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HouseAlarmESP Installer</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1f2933;--muted:#5f6b7a;--line:#d9dee5;--acc:#0369a1;--warn:#b45309}
+@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--fg:#e2e8f0;--muted:#94a3b8;--line:#334155;--acc:#38bdf8;--warn:#f59e0b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}
+h2{font-size:1.15rem;margin:28px 0 8px}
+p{margin:6px 0}
+.sub{color:var(--muted);margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:1.05rem}
+.ver{font-size:.85rem;color:var(--muted)}
+ol,ul{padding-left:22px}li{margin:4px 0}
+.note{border-left:4px solid var(--warn);background:var(--card);padding:10px 14px;border-radius:6px;margin:16px 0}
+.unsupported{display:none;color:var(--warn);font-weight:600}
+esp-web-install-button[install-unsupported] .unsupported{display:block}
+a{color:var(--acc)}
+code{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 4px;word-break:break-all}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<h1>HouseAlarmESP</h1>
+<p class="sub">ESP32 DevKit test bench, built to the project standard: WiFi setup, web pages,
+NTFY phone alerts, remote login and firmware updates from GitHub, plus a small
+input / output demo. Everything runs in a web page on your own WiFi.</p>
+
+<div class="card">
+<h3>Install on a new ESP32 DevKit</h3>
+<p class="ver">Firmware version: <span id="ver">&hellip;</span></p>
+<esp-web-install-button manifest="manifest.json">
+  <span slot="unsupported" class="unsupported">Use Chrome or Edge on a PC or Mac &mdash; this browser cannot flash over USB.</span>
+</esp-web-install-button>
+<ol>
+<li>Plug the DevKit into the PC with a USB <b>data</b> cable and press <b>CONNECT</b> above.</li>
+<li>If it does not connect: hold <b>BOOT</b> while the install starts.</li>
+<li>Choose <b>Erase</b> for a new board, then <b>Install</b> (about a minute).</li>
+</ol>
+</div>
+
+<h2>First start: choose your WiFi</h2>
+<ol>
+<li>The new board opens its own WiFi hotspot <b>HouseAlarmESP-Setup</b> (the LED blinks fast).</li>
+<li>Connect a phone to it &mdash; the setup page opens by itself (otherwise browse to <code>http://192.168.4.1/</code>).</li>
+<li>Pick your network, type the password, choose <b>Automatic (DHCP)</b> or a <b>fixed IP</b>, press <b>SAVE &amp; RESTART</b>.</li>
+<li>Put the phone back on your normal WiFi and open <code>http://housealarmesp.local/</code> (or the fixed IP).</li>
+</ol>
+<p>Hold <b>BOOT</b> for 10 seconds while it runs to open the setup hotspot again; 30 seconds = factory reset.</p>
+
+<h2>Updating</h2>
+<p>On the <b>ABOUT</b> page: <b>CHECK FOR UPDATE</b> compares its version with the one on this site;
+<b>INSTALL FROM GITHUB</b> downloads and installs it. Settings and logs are kept, and
+<b>GO BACK TO</b> returns to the version before.</p>
+
+<h2>Pin map (demo)</h2>
+<table>
+<tr><th>Function</th><th>GPIO</th><th>Notes</th></tr>
+<tr><td>Heartbeat LED (on board)</td><td>2</td><td>slow blink = running, fast = joining WiFi</td></tr>
+<tr><td>BOOT button (on board)</td><td>0</td><td>10 s = WiFi setup hotspot, 30 s = factory reset</td></tr>
+<tr><td>Test Input</td><td>4</td><td>internal pull-up; button or wire to GND = CLOSED</td></tr>
+<tr><td>Test Output</td><td>18</td><td>HIGH = ON; LED + 330 &Omega; to GND</td></tr>
+</table>
+</main>
+<script>
+fetch('version.json').then(r=>r.json()).then(j=>{document.getElementById('ver').textContent=j.version;}).catch(()=>{});
+</script>
+</body>
+</html>

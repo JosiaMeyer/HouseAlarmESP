@@ -1,0 +1,61 @@
+// =============================================================================
+// 24_VersionHistory.cpp — /VersionHistory.txt on the FILES page (1.12.2)
+// =============================================================================
+// The history of every firmware version and what it brought, newest first.
+// The text lives in the firmware (below); SetupVersionHistory() writes it to
+// SPIFFS at start when the file is missing or was written by another version,
+// so after every update FILES -> VersionHistory.txt shows the current list.
+// Deleting the file on FILES is harmless: it is written again at the next start.
+//
+// MAINTAIN: with every FW_VERSION bump, add a new block at the TOP of
+// VERSION_HISTORY (version, date, one line per change, plain words).
+// =============================================================================
+
+#include <Arduino.h>
+#include "all_includes.h"
+
+static const char* VH_FILE = "/VersionHistory.txt";
+
+static const char VERSION_HISTORY[] PROGMEM = R"TXT(
+0.1.2  (11 Dec 2026)
+- On-board LED: 5 s on, 30 s off, repeated forever while running (was a
+  600 ms blink).  Each switch-on is counted and printed on the serial
+  port ("LED on  - switched on N times").  Setup hotspot and BOOT button
+  still blink the LED as before.
+
+0.1.1  (11 Dec 2026)
+- Fixed a flood of "esp_task_wdt_reset: task not found" messages on the
+  serial port while something talks to the board (web server library
+  watchdog switched off: CONFIG_ASYNC_TCP_USE_WDT=0).
+
+0.1.0  (11 Dec 2026)  - first version
+- New project from the project standard (RainGauge 1.13.0 with the rain
+  parts taken out), for a bare ESP32 DevKit.
+- Standard start-up: saved WiFi networks, strongest access point, setup
+  hotspot HouseAlarmESP-Setup, BOOT button 10 s = hotspot / 30 s = factory
+  reset, gateway keepalive ping, nightly reboot, every reboot logged.
+- Pages: HOME, REPORTS (General Log), SETTINGS, FILES, NTFY, ABOUT,
+  remote login.  Firmware update from GitHub on ABOUT.
+- Demo: Test Input on GPIO 4 (logged, NTFY alert), Test Output on GPIO 18
+  (TOGGLE button on HOME).
+)TXT";
+
+// Called once from setup() after the file system is up.
+void SetupVersionHistory(){
+	String head = PROJECT_NAME " - VERSION HISTORY   (installed: " FW_VERSION ")";
+	size_t want = head.length() + 1 + strlen_P(VERSION_HISTORY);
+	File fr = SPIFFS.open(VH_FILE, "r");
+	if (fr){
+		size_t have = fr.size();
+		String first = fr.readStringUntil('\n');
+		fr.close();
+		first.trim();
+		if (first == head && have == want) return; // already this exact list
+	}
+	File fw = SPIFFS.open(VH_FILE, "w");
+	if (!fw) return;
+	fw.print(head);
+	fw.print("\n");
+	fw.print(FPSTR(VERSION_HISTORY));
+	fw.close();
+}
