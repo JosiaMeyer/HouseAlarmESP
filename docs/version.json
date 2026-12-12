@@ -1,5 +1,5 @@
 {
-  "version": "0.1.2",
+  "version": "0.1.3",
   "bin": "firmware/housealarmesp.bin",
-  "notes": "First HouseAlarmESP build (copied from the project template)"
+  "notes": "Check for update on GitHub"
 }

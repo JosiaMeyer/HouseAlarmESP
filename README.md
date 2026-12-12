@@ -6,7 +6,7 @@ web pages on your own network, push alerts, file manager and online updates. A d
 input and output show the board working. A new project starts from this one and
 replaces the demo with its own hardware.
 
-**Install / update page:** `https://<name>.github.io/HouseAlarmESP/` (not online yet;
+**Install / update page:** `https://josiameyer.github.io/HouseAlarmESP/` (works once GitHub Pages is on;
 the page itself is in [`docs/`](docs))
 
 **Contents:** [Features](#features) · [Installing the firmware](#installing-the-firmware) ·
@@ -62,8 +62,8 @@ into the spare app slot and is used only when it arrived complete and verified
 board, install with a USB cable from the install page. Not happy with a new version?
 ABOUT → **GO BACK TO …** restarts with the previous one.
 
-Online updates need `FW_UPDATE_URL` in `HouseAlarmESP/src/01_Main.h` set to the
-GitHub Pages address; it is empty until the repository is online.
+Online updates use `FW_UPDATE_URL` in `HouseAlarmESP/src/01_Main.h`, the GitHub Pages
+address. The repository must be public, with Pages serving `docs/` from `main`.
 
 ## Pin map
 

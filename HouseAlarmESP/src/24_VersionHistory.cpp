@@ -17,6 +17,10 @@
 static const char* VH_FILE = "/VersionHistory.txt";
 
 static const char VERSION_HISTORY[] PROGMEM = R"TXT(
+0.1.3  (12 Dec 2026)
+- ABOUT: CHECK FOR UPDATE now looks on GitHub for a newer version
+  (the GitHub address was not set before).
+
 0.1.2  (11 Dec 2026)
 - On-board LED: 5 s on, 30 s off, repeated forever while running (was a
   600 ms blink).  Each switch-on is counted and printed on the serial

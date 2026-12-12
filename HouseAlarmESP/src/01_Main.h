@@ -5,14 +5,14 @@
 // A new project from this template changes only this block (+ the pin map in
 // 05_ThisSystem.h and its own modules).
 // =============================================================================
-#define FW_VERSION        "0.1.2"                  // bump with every change you upload (+ 24_VersionHistory.cpp)
+#define FW_VERSION        "0.1.3"                  // bump with every change you upload (+ 24_VersionHistory.cpp)
 #define PROJECT_NAME      "HouseAlarmESP"
 #define PROJECT_DESC      "ESP32 DevKit test bench (project standard template)"
 #define PROJECT_PCB       "none (bare ESP32 DevKit)"
 #define PROJECT_BOARD     "ESP32 DevKit (ESP32-WROOM-32, 4 MB, no PSRAM)"
 #define PROJECT_HOSTNAME  "housealarmesp"           // mDNS: http://housealarmesp.local/ — own name per device (5.1)
 #define PROJECT_SETUP_AP  "HouseAlarmESP-Setup"     // setup hotspot (open, 192.168.4.1)
-#define FW_UPDATE_URL     ""                       // GitHub Pages of the public repo, e.g. "https://<name>.github.io/HouseAlarmESP/" — "" = not set yet
+#define FW_UPDATE_URL     "https://josiameyer.github.io/HouseAlarmESP/"   // GitHub Pages of the public repo (docs/ folder) — "" = not set
 #define FW_BIN_DEFAULT    "firmware/housealarmesp.bin"   // when version.json names no "bin"
 #define FW_MARKER         "#HOUSEALARMESP-ESP32-FIRMWARE" // must be in every .bin of this project ('#' once)
 #define FW_CHIP_ID        0                        // ESP image header chip id: 0 = ESP32, 2 = ESP32-S2, 9 = ESP32-S3
