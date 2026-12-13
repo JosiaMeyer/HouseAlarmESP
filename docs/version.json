@@ -1,5 +1,5 @@
 {
-  "version": "0.1.3",
+  "version": "0.1.4",
   "bin": "firmware/housealarmesp.bin",
-  "notes": "Check for update on GitHub"
+  "notes": "New switch on SETTINGS: Search for devices on the network"
 }

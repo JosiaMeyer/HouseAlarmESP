@@ -16,6 +16,7 @@ const ids = {};
 const add = id => { const cell = el('td'), label = el('label'); cell.appendChild(label); ids[id] = label; };
 for (const [, name, n] of rows) if (name !== 'SET_REBOOT_EN1' && name !== 'SET_LOG_GENERAL') add('L' + (base + +n));
 add('Llog');
+add('Lsearch');
 const ctx = { SETHELP_BASE: base, document: { getElementById: i => ids[i] || null, createElement: el } };
 vm.runInNewContext(js, ctx);
 

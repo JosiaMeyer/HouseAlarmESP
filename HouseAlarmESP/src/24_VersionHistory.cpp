@@ -17,6 +17,10 @@
 static const char* VH_FILE = "/VersionHistory.txt";
 
 static const char VERSION_HISTORY[] PROGMEM = R"TXT(
+0.1.4  (13 Dec 2026)
+- SETTINGS: new OFF / ON switch "Search for devices on the network",
+  default off.  It only saves the choice; the search is not built in yet.
+
 0.1.3  (12 Dec 2026)
 - ABOUT: CHECK FOR UPDATE now looks on GitHub for a newer version
   (the GitHub address was not set before).

@@ -224,6 +224,13 @@ inline const char webSocketScript[] PROGMEM = R"=====(
 		Socket.send(JSON.stringify({ LOG: on ? "on" : "off" }));
 	}
 
+	// SETTINGS switch: search for devices on / off.  The device then tells this page to reload.
+	function SearchSwitch(box) {
+		var on = box.checked;
+		if (!Socket || Socket.readyState !== 1) { box.checked = !on; alert('Not connected to the device yet - try again'); return; }
+		Socket.send(JSON.stringify({ SEARCH: on ? "on" : "off" }));
+	}
+
 	function ButtonReboot() {
 		Socket.send(JSON.stringify({"REBOOT": "YES"}));
 	}

@@ -3,7 +3,7 @@
 // =============================================================================
 // 12_SettingsHelp.h — the "?" help next to each row on SETTINGS
 // =============================================================================
-// Key = the SET_ row number in 12_Settings.h ("log" = the switch above the table).
+// Key = the SET_ row number in 12_Settings.h ("log", "search" = the switches above the table).
 // A tap on "?" shows / hides the text (works on phones, unlike a hover tip).
 // Keep each text short.  SETHELP_BASE = ID_SETTINGS, written by handleSettings.
 // Host test:  node tests/settingshelp_test.js
@@ -14,6 +14,7 @@ static const char settingsHelpScript[] PROGMEM = R"=====(<script>
 var H={
 0:'The title shown at the top of every page.',
 log:'On: events (restarts, changes, faults) are written to the General Log.',
+search:'Saves your choice (default off). The search itself is not built in yet.',
 3:'Restarts the device every day at this time. Tick the box to switch it on.',
 4:'Shows memory and task details on ABOUT, for fault finding.',
 5:'Your local time zone. The log and reports are kept in local time.',

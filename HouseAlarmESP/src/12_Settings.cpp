@@ -29,6 +29,7 @@ void AllParams::WriteData()
 
 	doc["SysName"]          = SysName;
 	doc["LogGeneralEvents"] = LogGeneralEvents;
+	doc["SearchDevices"]    = SearchDevices;
 	doc["ShowSysInfo"]      = ShowSysInfo;
 	doc["ShowOtaInfo"]      = ShowOtaInfo;
 	doc["RebootEnable1"]    = RebootEnable1;
@@ -55,6 +56,7 @@ void AllParams::ReadData()
 		{
 			if ( !doc["SysName"].isNull()          ){ SysName          = doc["SysName"].as<String>(); }
 			if ( !doc["LogGeneralEvents"].isNull() ){ LogGeneralEvents = doc["LogGeneralEvents"].as<bool>(); }
+			if ( !doc["SearchDevices"].isNull()    ){ SearchDevices    = doc["SearchDevices"].as<bool>(); }
 			if ( !doc["ShowSysInfo"].isNull()      ){ ShowSysInfo      = doc["ShowSysInfo"].as<bool>(); }
 			if ( !doc["ShowOtaInfo"].isNull()      ){ ShowOtaInfo      = doc["ShowOtaInfo"].as<bool>(); }
 			if ( !doc["RebootEnable1"].isNull()    ){ RebootEnable1    = doc["RebootEnable1"].as<bool>(); }
@@ -128,6 +130,12 @@ void handleSettings(AsyncWebServerRequest *request){
 	              "<span><span id='Llog'>Log General Events</span></span><label class='sw noupd'>OFF / ON"
 	              "<input type='checkbox' onchange='LogSwitch(this)'");
 	appendHtmlStr(Params->LogGeneralEvents ? " checked" : "");
+	appendHtmlStr("><i></i></label></div>");
+	// Search for devices on / off, same look and also applied at once.
+	appendHtmlStr("<div id='search' class='mode' style='background:#475569;justify-content:space-between'>"
+	              "<span><span id='Lsearch'>Search for devices on the network</span></span><label class='sw noupd'>OFF / ON"
+	              "<input type='checkbox' onchange='SearchSwitch(this)'");
+	appendHtmlStr(Params->SearchDevices ? " checked" : "");
 	appendHtmlStr("><i></i></label></div>");
 	appendHtmlBuf(PageBuf, getPageBufLen());
 	// "?" help beside each row — after the table script, which creates the labels.
@@ -228,6 +236,15 @@ void SetLogGeneral(uint32_t clientId, bool on){
 		Params->LogGeneralEvents = on;
 		Params->WriteData();
 		if (on) SaveGenReport F("General Log switched on");
+	}
+	ws.text(clientId, "{\"type\":\"reload\"}");
+}
+
+// SETTINGS switch (WebSocket {"SEARCH":"on"/"off"}, from loop): save and reload.
+void SetSearchDevices(uint32_t clientId, bool on){
+	if (on != Params->SearchDevices){
+		Params->SearchDevices = on;
+		Params->WriteData();
 	}
 	ws.text(clientId, "{\"type\":\"reload\"}");
 }

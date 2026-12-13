@@ -164,6 +164,7 @@ void   UpdateSettingsPageValues(uint32_t clientId, JsonObject *root);
 void   handleStartFresh(AsyncWebServerRequest *request);
 void   MaintainStartFresh();
 void   SetLogGeneral(uint32_t clientId, bool on);
+void   SetSearchDevices(uint32_t clientId, bool on);
 
 // ─── 13_Ntfy.cpp ──────────────────────────────────────────────────────────────
 void   CreateNtfyParams();
