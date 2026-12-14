@@ -17,6 +17,12 @@
 static const char* VH_FILE = "/VersionHistory.txt";
 
 static const char VERSION_HISTORY[] PROGMEM = R"TXT(
+0.1.6  (14 Dec 2026)
+- "Search for devices on the network" now works: it scans when you switch
+  it on and once every night after midnight.  The devices are kept in
+  IPAddresslist.txt (FILES) and shown in a table on NETWORK, where you can
+  type your own text under "User input" and SAVE it.
+
 0.1.5  (14 Dec 2026)
 - New NETWORK button between REPORTS and OTHER.  The network details
   (WiFi, signal, IP, gateway, mDNS, MAC) moved there from ABOUT.

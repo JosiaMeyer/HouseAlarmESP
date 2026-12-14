@@ -20,6 +20,8 @@ the page itself is in [`docs/`](docs))
   (OPEN / CLOSED) and Test Output.
 - **REPORTS**: the general event log.
 - **NETWORK**: WiFi network, signal, IP address, gateway, mDNS name and MAC address.
+  With **Search for devices on the network** on (SETTINGS, default off) also a table of
+  the devices found, with your own text per device. Kept in `IPAddresslist.txt`.
 - **OTHER**: a second row of tabs:
   - **SETTINGS**: WiFi networks (list, add, delete, networks in range), system name,
     time zone, logging, debounce, scheduled reboot, remote-access password,

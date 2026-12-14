@@ -83,6 +83,7 @@ void setup(){
 		SetupTime();
 		SetupAbout();
 		SetupVersionHistory();     // /VersionHistory.txt for FILES (24_VersionHistory.cpp)
+		SetupNetScan();            // /IPAddresslist.txt (11_NetScan.cpp)
 		SetupOTA();
 		SetupWebPage();
 		UpdateTimerTimes();
@@ -126,6 +127,7 @@ void loop(){
 		MaintainStartFresh();          // SETTINGS "START FRESH" — wipe data files + restart (flag from async_tcp)
 		MaintainAccess();              // remote access password save + login log lines (23_Access.cpp)
 		MaintainWifiNets();            // SETTINGS "WiFi Networks" add / delete (queued by async_tcp)
+		MaintainNetScan();             // search for devices on the network: at switch-on + every night (own task)
 		MaintainFwUpdate();            // ABOUT firmware CHECK / INSTALL from GitHub (blocking, by hand) + restart after upload
 		MaintainScheduledReboot();     // scheduled daily reboot
 		MaintainHeapGuard();           // low-heap / fragmentation self-reboot

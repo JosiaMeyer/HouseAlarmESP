@@ -139,6 +139,13 @@ void   handleReports(AsyncWebServerRequest *request);
 // ─── 11_Network.cpp ───────────────────────────────────────────────────────────
 void   handleNetwork(AsyncWebServerRequest *request);
 
+// ─── 11_NetScan.cpp ───────────────────────────────────────────────────────────
+void   SetupNetScan();
+void   RequestNetScan();
+void   MaintainNetScan();
+void   handleIpList(AsyncWebServerRequest *request);
+void   handleIpNotes(AsyncWebServerRequest *request);
+
 // ─── 23_Access.cpp ────────────────────────────────────────────────────────────
 bool   AccessIsLocal(AsyncWebServerRequest* request);
 bool   AccessAllowed(AsyncWebServerRequest* request);

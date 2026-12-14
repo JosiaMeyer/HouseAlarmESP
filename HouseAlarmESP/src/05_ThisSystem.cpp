@@ -133,6 +133,8 @@ void AddRoutes(){
 	server.on("/ntfy",     AccessGuard(handleNtfy));      // NTFY push        (13_Ntfy.cpp)
 	server.on("/testntfy", AccessGuard(handleTestNtfy));  // Send test NTFY   (13_Ntfy.cpp)
 	server.on("/api/sysinfo", AccessGuard(handleApiSysInfo)); // Heap + tasks, plain text, no 503 guard (15_About.cpp)
+	server.on("/api/iplist",  HTTP_GET,  AccessGuard(handleIpList));    // NETWORK: devices table  (11_NetScan.cpp)
+	server.on("/api/ipnotes", HTTP_POST, AccessGuard(handleIpNotes));   // NETWORK: SAVE User input
 	server.on("/network",  AccessGuard(handleNetwork));   // NETWORK page     (11_Network.cpp)
 	server.on("/about",    AccessGuard(handleAbout));     // About / OTA      (15_About.cpp)
 	server.on("/startfresh", HTTP_POST, AccessGuard(handleStartFresh));  // SETTINGS "START FRESH" (12_Settings.cpp)

@@ -15,6 +15,7 @@ var FILEHELP={
 'About.json':'Notes which firmware build is installed.\nDelete: harmless, it is made again after a restart.',
 'FormatComplete.txt':'Marks that the file system is ready.\nWARNING: if you delete it, ALL files (settings, logs) are erased at the next restart.',
 'GeneralLog.txt':'The General Log: restarts, changes and faults with date and time. Only the newest lines are kept.\nDelete: clears the log.',
+'IPAddresslist.txt':'Devices found on your network, shown on NETWORK.\nDelete: the list and everything you typed under User input are lost.',
 'NTFY.json':'Your NTFY phone message settings.\nDelete: the message settings are lost after a restart.',
 'VersionHistory.txt':'Every firmware version and what changed in it.\nDelete: harmless, it is written again after the next update.',
 'WiFiRemoved.txt':'Built-in WiFi networks you deleted on SETTINGS, so they are not added again.\nDelete: those networks come back after a restart.',

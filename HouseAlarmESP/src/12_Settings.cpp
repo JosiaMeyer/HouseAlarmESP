@@ -245,6 +245,7 @@ void SetSearchDevices(uint32_t clientId, bool on){
 	if (on != Params->SearchDevices){
 		Params->SearchDevices = on;
 		Params->WriteData();
+		if (on) RequestNetScan();     // scan at once (11_NetScan.cpp)
 	}
 	ws.text(clientId, "{\"type\":\"reload\"}");
 }

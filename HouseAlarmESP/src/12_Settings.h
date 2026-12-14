@@ -36,7 +36,7 @@ public:
 	// ── System Settings ───────────────────────────────────────────────────────
 	String SysName             = "HouseAlarmESP"; // Displayed in the H01 page header
 	bool   LogGeneralEvents    = true;         // Append timestamped entries to GeneralLog.txt
-	bool   SearchDevices       = false;        // "Search for devices on the network" switch (saved only, no search yet)
+	bool   SearchDevices       = false;        // "Search for devices on the network" switch (11_NetScan.cpp)
 	bool   ShowSysInfo         = false;        // ABOUT: show Memory + Tasks sections (diagnostics)
 	bool   ShowOtaInfo         = false;        // ABOUT: show the PC-upload (ArduinoOTA) rows — upload works either way
 	String TimeZone            = TZ_DEFAULT_LABEL; // a TZ_OPTIONS label (02_Time.cpp) — SETTINGS dropdown

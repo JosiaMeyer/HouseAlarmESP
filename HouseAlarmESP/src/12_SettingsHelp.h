@@ -14,7 +14,7 @@ static const char settingsHelpScript[] PROGMEM = R"=====(<script>
 var H={
 0:'The title shown at the top of every page.',
 log:'On: events (restarts, changes, faults) are written to the General Log.',
-search:'Saves your choice (default off). The search itself is not built in yet.',
+search:'On: scans now and once every night after midnight. The devices found are listed on NETWORK.',
 3:'Restarts the device every day at this time. Tick the box to switch it on.',
 4:'Shows memory and task details on ABOUT, for fault finding.',
 5:'Your local time zone. The log and reports are kept in local time.',

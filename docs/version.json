@@ -1,5 +1,5 @@
 {
-  "version": "0.1.5",
+  "version": "0.1.6",
   "bin": "firmware/housealarmesp.bin",
-  "notes": "New NETWORK page with the network details"
+  "notes": "Search for devices on the network, table on NETWORK"
 }
