@@ -357,7 +357,7 @@ void appendAccessInfo(AsyncWebServerRequest* request){
 	String ip = request->client() ? request->client()->remoteIP().toString() : "?";
 	bool local = AccessIsLocal(request);
 	// The VISITOR's address (PC / phone viewing this page) — not the device's,
-	// which is under NETWORK → IP Address.
+	// which is on the NETWORK page → IP Address.
 	appendHtmlStr("<div style='text-align:center;font-weight:800;letter-spacing:2px;color:#0284c7;font-size:15px;margin:14px 0 4px'>REMOTE ACCESS</div>"
 	              "<table class='info'><tr><td>Your device (viewing this page)</td><td>");
 	appendHtmlStr(ip.c_str());

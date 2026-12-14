@@ -6,7 +6,7 @@
 
 // ─── Home Page Row Index Constants ───────────────────────────────────────────
 // Live values pushed over the WebSocket whenever they change.
-// (Network + signal are on ABOUT.)  The demo rows show a bare DevKit working;
+// (Network + signal are on NETWORK.)  The demo rows show a bare DevKit working;
 // replace them with the project's own values.
 	#define HOME_TEST_IN       0   // demo Test Input (GPIO 4): OPEN / CLOSED
 	#define HOME_TEST_CHANGES  1   // debounced input changes since boot

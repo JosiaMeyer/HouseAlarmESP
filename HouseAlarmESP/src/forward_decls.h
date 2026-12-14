@@ -136,6 +136,9 @@ void   MaintainHomePage();
 // ─── 10_Reports.cpp ───────────────────────────────────────────────────────────
 void   handleReports(AsyncWebServerRequest *request);
 
+// ─── 11_Network.cpp ───────────────────────────────────────────────────────────
+void   handleNetwork(AsyncWebServerRequest *request);
+
 // ─── 23_Access.cpp ────────────────────────────────────────────────────────────
 bool   AccessIsLocal(AsyncWebServerRequest* request);
 bool   AccessAllowed(AsyncWebServerRequest* request);
@@ -184,6 +187,7 @@ void   SetupAbout();
 void   SetupVersionHistory();   // 24_VersionHistory.cpp
 void   SetupOTA();
 void   handleAbout(AsyncWebServerRequest *request);
+void   aboutRow(const char* idL, const char* label, const char* idV, const char* value, const char* style = "");
 void   handleApiSysInfo(AsyncWebServerRequest *request);
 
 // ─── main.cpp ─────────────────────────────────────────────────────────────────

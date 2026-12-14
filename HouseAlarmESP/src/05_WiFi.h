@@ -36,5 +36,5 @@
 // never in normal operation.
 // =============================================================================
 
-// Filled in by SetupWiFi() — shown on the ABOUT page.
+// Filled in by SetupWiFi() — shown on the NETWORK page.
 	inline String WiFiSource = "";   // "saved" or "known network"

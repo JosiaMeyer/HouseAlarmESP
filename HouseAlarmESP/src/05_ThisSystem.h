@@ -98,6 +98,7 @@
 	#define PS_FILES      4
 	#define PS_NTFY       5
 	#define PS_ABOUT      6
+	#define PS_NETWORK    7   // NETWORK (main row)
 	#define PS_LOGIN      9   // LOGIN tab (outside visitors, password set)
 	// SETTINGS / FILES / NTFY / ABOUT sit under OTHER (second row)
 

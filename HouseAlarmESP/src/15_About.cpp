@@ -3,7 +3,8 @@
 // =============================================================================
 // Implements ArduinoOTA setup (with watchdog guard), the About web page,
 // and About.json persistence (build stamp).
-// The About page is read-only: an OTA / network table, a REBOOT button and a
+// The About page is read-only: an OTA / memory table (network details: NETWORK
+// page, 11_Network.cpp), a REBOOT button and a
 // centred project-info block.  System Name is edited on the Settings page.
 // =============================================================================
 
@@ -116,7 +117,8 @@ void SetupOTA() {
 // =============================================================================
 
 // One read-only "label | value" row (ListObj nullptr — Type is never "select").
-static void aboutRow(const char* idL, const char* label, const char* idV, const char* value, const char* style = ""){
+// Also used by the NETWORK page (11_Network.cpp).
+void aboutRow(const char* idL, const char* label, const char* idV, const char* value, const char* style){
     WT_StartLine();
     WT_Column(WT_LABEL, WT_FIRST, WT_MORE, "text", label, idL, "",    nullptr);
     WT_Column(WT_LABEL, WT_NEXT,  WT_LAST, "text", value, idV, style, nullptr);
@@ -188,16 +190,12 @@ void handleApiSysInfo(AsyncWebServerRequest *request){
 
 // -----------------------------------------------------------------------------
 // buildAboutTable
-// Writes the read-only OTA + network info table into PageBuf.
+// Writes the read-only OTA + memory + tasks table into PageBuf (either part
+// only when it is switched on in SETTINGS).
 // -----------------------------------------------------------------------------
 static void buildAboutTable() {
     String ip     = WiFi.localIP().toString();
     String otaCmd = "pio run -e ota -t upload --upload-port " + ip;
-    String ssid   = WiFi.SSID() + "  (" + WiFiSource + ")";
-    String gw     = WiFi.gatewayIP().toString() + "  /  " + WiFi.subnetMask().toString();
-    String mac    = WiFi.macAddress();
-    String mdns   = "http://" + WiFiHostName() + ".local/";
-    String rssi   = String(WiFi.RSSI()) + " dBm";   // at page load
 
     resetPageBuf();
     WT_StartPage();
@@ -216,14 +214,6 @@ static void buildAboutTable() {
 
     aboutRow("OTA_L2", "OTA Terminal Command", "OTA_V2", otaCmd.c_str(), "font-size:11px");
     }   // ShowOtaInfo
-
-    WT_SectionTitle("NETWORK");
-    aboutRow("NET_L1", "WiFi Network",       "NET_V1", ssid.c_str());
-    aboutRow("NET_L6", "Signal (dBm)",       "NET_V6", rssi.c_str());
-    aboutRow("NET_L2", "IP Address",         "NET_V2", ip.c_str());
-    aboutRow("NET_L3", "Gateway / Subnet",   "NET_V3", gw.c_str());
-    aboutRow("NET_L4", "mDNS",               "NET_V4", mdns.c_str());
-    aboutRow("NET_L5", "MAC Address",        "NET_V5", mac.c_str());
 
     // Memory + Tasks: diagnostics, only with SETTINGS "Show Memory & Tasks on ABOUT".
     // (/api/sysinfo always works, whatever this setting.)
@@ -272,7 +262,7 @@ static void buildProjectInfoDiv() {
     snprintf(buildDate, sizeof(buildDate), "%s %s %s %s", bDay, bMon, bYr, __TIME__);
 
     // Two-column table like the other ABOUT sections (label left, value right).
-    // IP and MAC are in the Network section above — not repeated here.
+    // IP and MAC are on the NETWORK page — not repeated here.
     appendHtmlStr("<div style='text-align:center;font-weight:800;letter-spacing:2px;color:#0284c7;font-size:15px;margin:14px 0 4px'>PROJECT</div>"
                   "<table class='info'>"
                   "<tr><td>Project</td><td>" PROJECT_NAME " &mdash; " PROJECT_DESC "</td></tr>"
@@ -294,23 +284,18 @@ static void buildProjectInfoDiv() {
 // -----------------------------------------------------------------------------
 void handleAbout(AsyncWebServerRequest *request) {
     if (!beginHtmlStream(request)) return;
-    buildAboutTable();
+    bool table = Params->ShowOtaInfo || Params->ShowSysInfo;   // else the table would be empty
+    if (table) buildAboutTable();
     resetHtmlBuf();
     appendHtmlStr(webHeadPage);
     append_FileAction(FA_MESS_06);
     appendMainPageSel(PS_ABOUT);
     appendHtmlStr(webScriptTag);
-    appendHtmlBuf(PageBuf, getPageBufLen());
+    if (table) appendHtmlBuf(PageBuf, getPageBufLen());
     appendAccessInfo(request);  // "Your connection" — home network / outside (23_Access.cpp)
     // (WiFi networks are managed on the SETTINGS page — 05_WiFi.cpp)
     appendFwUpdateBlock();      // 22_Update.cpp
     buildProjectInfoDiv();
-    // NETWORK → mDNS as a clickable link.  The rows are drawn by wss.js as plain
-    // text, so wait for the cell (NET_V4) and wrap its text in an <a>.
-    appendHtmlStr("<script>(function m(n){var e=document.getElementById('NET_V4');"
-                  "if(!e||!e.textContent){if(n<50)setTimeout(function(){m(n+1);},100);return;}"
-                  "var u=e.textContent.trim(),a=document.createElement('a');a.href=u;a.textContent=u;"
-                  "a.style.color='#0284c7';e.textContent='';e.appendChild(a);})(0);</script>");
     appendHtmlStr(webHTMLEnd);
     sendHtmlPage(request);
 }

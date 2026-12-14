@@ -19,13 +19,14 @@ the page itself is in [`docs/`](docs))
 - **HOME**: live values over a WebSocket, including the demo Test Input
   (OPEN / CLOSED) and Test Output.
 - **REPORTS**: the general event log.
+- **NETWORK**: WiFi network, signal, IP address, gateway, mDNS name and MAC address.
 - **OTHER**: a second row of tabs:
   - **SETTINGS**: WiFi networks (list, add, delete, networks in range), system name,
     time zone, logging, debounce, scheduled reboot, remote-access password,
     START FRESH. Tap **?** beside a setting for help.
   - **FILES**: the files on the device (view, download, upload, delete).
   - **NTFY**: free push alerts on your phone through ntfy.sh, with a test button.
-  - **ABOUT**: network, memory, firmware **update from GitHub** (CHECK / INSTALL)
+  - **ABOUT**: remote access, memory, firmware **update from GitHub** (CHECK / INSTALL)
     and **GO BACK** to the version installed before an update.
 - **Remote access**: visitors from outside your network (port forward) see only
   HOME. With a password (set on SETTINGS, only from home) they can LOG IN for one

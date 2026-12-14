@@ -1,5 +1,5 @@
 {
-  "version": "0.1.4",
+  "version": "0.1.5",
   "bin": "firmware/housealarmesp.bin",
-  "notes": "New switch on SETTINGS: Search for devices on the network"
+  "notes": "New NETWORK page with the network details"
 }

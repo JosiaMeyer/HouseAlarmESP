@@ -17,6 +17,10 @@
 static const char* VH_FILE = "/VersionHistory.txt";
 
 static const char VERSION_HISTORY[] PROGMEM = R"TXT(
+0.1.5  (14 Dec 2026)
+- New NETWORK button between REPORTS and OTHER.  The network details
+  (WiFi, signal, IP, gateway, mDNS, MAC) moved there from ABOUT.
+
 0.1.4  (13 Dec 2026)
 - SETTINGS: new OFF / ON switch "Search for devices on the network",
   default off.  It only saves the choice; the search is not built in yet.
