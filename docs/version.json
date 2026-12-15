@@ -1,5 +1,5 @@
 {
-  "version": "0.1.6",
+  "version": "0.1.7",
   "bin": "firmware/housealarmesp.bin",
-  "notes": "Search for devices on the network, table on NETWORK"
+  "notes": "NETWORK table: User input column wider; Name and Other columns removed"
 }
