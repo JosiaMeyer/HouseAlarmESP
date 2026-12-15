@@ -17,6 +17,12 @@
 static const char* VH_FILE = "/VersionHistory.txt";
 
 static const char VERSION_HISTORY[] PROGMEM = R"TXT(
+0.1.9  (15 Dec 2026)
+- CHECK FOR UPDATE / INSTALL use less memory: only the two Let's Encrypt
+  root certificates that GitHub uses are kept (were five).  After the
+  device had run for some hours the check could fail with "connection
+  refused"; when memory is short it now says so.
+
 0.1.8  (15 Dec 2026)
 - New ALARM button between HOME and REPORTS; its page shows the
   heading ALARM.

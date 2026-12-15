@@ -10,6 +10,8 @@
 #include <HTTPClient.h>
 #include <NetworkClientSecure.h>
 #include "mbedtls/platform.h"
+#include "mbedtls/ssl.h"
+#include "mbedtls/x509.h"
 #include "esp_heap_caps.h"
 #include "all_includes.h"
 #include "22_RootCerts.h"
@@ -90,6 +92,17 @@ static void tlsToPsram(bool on){
 	else    mbedtls_platform_set_calloc_free(inCalloc, psFree);
 }
 
+// Why a connection failed, for the status line.  Out of memory is told as
+// such (HTTPClient only says "connection refused").
+static String connError(NetworkClientSecure& client, int code){
+	if (code >= 0) return "HTTP " + String(code);
+	char b[8];
+	int e = client.lastError(b, sizeof(b));
+	if (e == MBEDTLS_ERR_X509_ALLOC_FAILED || e == MBEDTLS_ERR_SSL_ALLOC_FAILED)
+		return "not enough free memory - restart the device and try again";
+	return HTTPClient::errorToString(code);
+}
+
 // GET url over verified HTTPS.  Returns HTTP code (<0 = connection error);
 // http / client stay open for the caller to read.
 static int httpsGet(HTTPClient& http, NetworkClientSecure& client, const String& url){
@@ -110,18 +123,19 @@ static void doCheck(){
 	FwStatus = fwStatusLine("Checking GitHub..."); pushFw();
 	watchdogCount = 0;
 	tlsToPsram(true);
-	String body; int code;
+	String body, why; int code;
 	{
 		NetworkClientSecure client;
 		HTTPClient http;
 		code = httpsGet(http, client, String(FW_UPDATE_URL) + "version.json");
 		if (code == 200) body = http.getString();
+		else             why  = connError(client, code);
 		http.end();
 	}
 	tlsToPsram(false);
 	watchdogCount = 0;
 	if (code != 200){
-		FwStatus = fwStatusLine("Check failed (" + (code < 0 ? HTTPClient::errorToString(code) : "HTTP " + String(code)) + ")");
+		FwStatus = fwStatusLine("Check failed (" + why + ")");
 		return;
 	}
 	StaticJsonDocument<512> doc;
@@ -152,7 +166,7 @@ static void doInstall(){
 		HTTPClient http;
 		int code = httpsGet(http, client, String(FW_UPDATE_URL) + FwBinPath);
 		int total = http.getSize();
-		if (code != 200) err = "download failed (" + (code < 0 ? HTTPClient::errorToString(code) : "HTTP " + String(code)) + ")";
+		if (code != 200) err = "download failed (" + connError(client, code) + ")";
 		else if (total <= 0) err = "download failed (unknown size)";
 		else if (!Update.begin(total, U_FLASH)) err = "no room for the new firmware (" + String(Update.errorString()) + ")";
 		else {
