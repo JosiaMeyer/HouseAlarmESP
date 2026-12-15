@@ -21,6 +21,8 @@
 // |                            |         |           | GND closed = ARMED            |
 // | Camera On/Off              | GPIO 23 | OUTPUT    | HIGH pulse CAMERA_TOGGLE_MS   |
 // |                            |         |           | when TOGGLE is pressed        |
+// | Olarm On/Off               | GPIO 25 | OUTPUT    | HIGH = ON, flips at each      |
+// |                            |         |           | TOGGLE press; OFF at boot     |
 //
 // GPIO 0 is a strapping pin: the firmware only reads it while running, and
 // restarts only after the button is released.  Avoid 6-11 (flash), 34-39 are
@@ -36,6 +38,7 @@
 	#define OPIN_TEST_OUT   18   // demo Test Output — HIGH = ON
 	#define OPIN_ALARM_SWITCH 19 // Switch Alarm On/Off — HIGH pulse (ALARM page)
 	#define OPIN_CAMERA_SWITCH 23 // Camera On/Off — HIGH pulse (ALARM page)
+	#define OPIN_OLARM_SWITCH 25 // Olarm On/Off — HIGH = ON, stays (ALARM page)
 
 	// How long GPIO 19 stays HIGH (and the ALARM line green) per TOGGLE press.
 	// Change it here and build again.
@@ -57,6 +60,7 @@
 	#define OIDX_TEST_OUT    0
 	#define OIDX_ALARM_SWITCH 1
 	#define OIDX_CAMERA_SWITCH 2
+	#define OIDX_OLARM_SWITCH 3
 
 // =============================================================================
 // Input Array Index Aliases  (IIDX_*)  — index into InPort[]
@@ -107,13 +111,14 @@
 		bool   OUTStat;
 	};
 
-	#define OutPorts   3
+	#define OutPorts   4
 
 	inline OutPortStruct OutPort[OutPorts] =
 	{
 		{ OPIN_TEST_OUT,     "TEST_OUT",     false },
 		{ OPIN_ALARM_SWITCH, "ALARM_SWITCH", false },
 		{ OPIN_CAMERA_SWITCH, "CAMERA_SWITCH", false },
+		{ OPIN_OLARM_SWITCH,  "OLARM_SWITCH",  false },
 	};
 
 // =============================================================================

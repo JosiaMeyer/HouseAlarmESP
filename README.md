@@ -21,6 +21,7 @@ the page itself is in [`docs/`](docs))
 - **ALARM**: Alarm Status follows GPIO 5 (closed to GND = ARMED, open = DISARMED, logged);
   TOGGLE ALARM ON/OFF gives a pulse on GPIO 19 (Switch Alarm On/Off green while it lasts).
   Camera Status (GPIO 17) and Camera On/Off (GPIO 23, TOGGLE CAMERA ON/OFF) work the same.
+  Olarm On/Off (GPIO 25, TOGGLE OLARM ON/OFF) stays on or off until pressed again.
 - **REPORTS**: the general event log.
 - **NETWORK**: WiFi network, signal, IP address, gateway, mDNS name and MAC address.
   With **Search for devices on the network** on (SETTINGS, default off) also a table of
@@ -83,6 +84,7 @@ address. The repository must be public, with Pages serving `docs/` from `main`.
 | Switch Alarm On/Off | 19 | HIGH pulse of ALARM_TOGGLE_MS (05_ThisSystem.h, 1000 ms) per TOGGLE press |
 | Camera Status | 17 | internal pull-up; contact to GND closed = ARMED, open = DISARMED (3.3 V only) |
 | Camera On/Off | 23 | HIGH pulse of CAMERA_TOGGLE_MS (05_ThisSystem.h, 1000 ms) per TOGGLE press |
+| Olarm On/Off | 25 | HIGH = ON; flips at each TOGGLE OLARM ON/OFF press; OFF after a restart |
 
 Avoid GPIO 6–11 (flash); 34–39 are inputs only without pull-ups; 12 and 15 are
 strapping pins.

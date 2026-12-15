@@ -28,6 +28,9 @@ static const char VERSION_HISTORY[] PROGMEM = R"TXT(
 - ALARM page: Camera Status (input GPIO 17) and Camera On/Off (output
   GPIO 23, button TOGGLE CAMERA ON/OFF, CAMERA_TOGGLE_MS 1 second) work
   the same as Alarm Status and Switch Alarm On/Off.
+- ALARM page: Olarm On/Off (output GPIO 25, button TOGGLE OLARM ON/OFF):
+  each press switches it ON (green) or OFF (grey) and it stays so;
+  OFF after a restart.  Each switch is logged.
 
 0.1.9  (15 Dec 2026)
 - CHECK FOR UPDATE / INSTALL use less memory: only the two Let's Encrypt

@@ -8,12 +8,14 @@
 //   Switch Alarm On/Off   ON / OFF           output GPIO 19 (pulse)
 //   Camera Status         ARMED / DISARMED   input  GPIO 17 (closed = ARMED)
 //   Camera On/Off         ON / OFF           output GPIO 23 (pulse)
-// + buttons TOGGLE ALARM ON/OFF and TOGGLE CAMERA ON/OFF (as on HOME).
+//   Olarm On/Off          ON / OFF           output GPIO 25 (stays on / off)
+// + buttons TOGGLE ALARM ON/OFF, TOGGLE CAMERA ON/OFF, TOGGLE OLARM ON/OFF.
 //
 // Status inputs: changes are written to the General Log (not to NTFY).
 // Toggle outputs: a press gives a HIGH pulse (line green, ON) for
 // ALARM_TOGGLE_MS / CAMERA_TOGGLE_MS (05_ThisSystem.h), then LOW (grey, OFF).
-// A press during a pulse is ignored.  Pins: 05_ThisSystem.h.
+// A press during a pulse is ignored.  Olarm On/Off (pulseMs 0) flips at each
+// press and stays (OFF after a restart).  Pins: 05_ThisSystem.h.
 // =============================================================================
 
 #include <Arduino.h>
@@ -34,10 +36,10 @@ struct AlarmInput {
 struct AlarmOutput {
 	int           idx;            // OutPort[] index
 	const char*   name;           // row text and log text
-	uint32_t      pulseMs;
+	uint32_t      pulseMs;        // 0 = stays on / off (flips at each press)
 	String        value = "OFF";
 	String        style = ATT_GREY;
-	bool          pulse = false;  // pin HIGH now
+	bool          pulse = false;  // pin HIGH now (pulse running, or latched ON)
 	uint32_t      start = 0;
 	volatile bool request = false;   // WebSocket (async_tcp) -> loop()
 };
@@ -45,12 +47,13 @@ struct AlarmOutput {
 static AlarmInput  alarmIn[]  = { { IIDX_ALARM_STATUS,  "Alarm Status"  },
                                   { IIDX_CAMERA_STATUS, "Camera Status" } };
 static AlarmOutput alarmOut[] = { { OIDX_ALARM_SWITCH,  "Switch Alarm On/Off", ALARM_TOGGLE_MS  },
-                                  { OIDX_CAMERA_SWITCH, "Camera On/Off",       CAMERA_TOGGLE_MS } };
+                                  { OIDX_CAMERA_SWITCH, "Camera On/Off",       CAMERA_TOGGLE_MS },
+                                  { OIDX_OLARM_SWITCH,  "Olarm On/Off",        0 } };
 #define ALARM_INS   (int)(sizeof(alarmIn)  / sizeof(alarmIn[0]))
 #define ALARM_OUTS  (int)(sizeof(alarmOut) / sizeof(alarmOut[0]))
 
 // Rows on the page, top to bottom.
-#define PAGE_VAR_ALARM 4
+#define PAGE_VAR_ALARM 5
 static PageVar* AlarmList = nullptr;
 
 static bool inArmed(const AlarmInput& in){ return !InPort[in.idx].Input; }
@@ -58,6 +61,7 @@ static bool inArmed(const AlarmInput& in){ return !InPort[in.idx].Input; }
 // WebSocket {"ALARM":"toggle"} / {"CAMERA":"toggle"} from the buttons (04_WebPages.cpp).
 void RequestAlarmToggle() { alarmOut[0].request = true; }
 void RequestCameraToggle(){ alarmOut[1].request = true; }
+void RequestOlarmToggle() { alarmOut[2].request = true; }
 
 // Called every 10 ms from loop(), after PinDebounce().
 void MaintainAlarm(){
@@ -77,6 +81,13 @@ void MaintainAlarm(){
 	for (int i = 0; i < ALARM_OUTS; i++){
 		AlarmOutput& o = alarmOut[i];
 		int pin = OutPort[o.idx].Port;
+		if (o.request && o.pulseMs == 0){             // stays on / off
+			o.request = false;
+			o.pulse = !o.pulse;
+			digitalWrite(pin, o.pulse ? HIGH : LOW);
+			OutPort[o.idx].OUTStat = o.pulse;
+			SaveGenReport(String(o.name) + " switched " + (o.pulse ? "ON" : "OFF") + " from ALARM");
+		}
 		if (o.request){
 			o.request = false;
 			if (!o.pulse){
@@ -87,7 +98,7 @@ void MaintainAlarm(){
 				SaveGenReport(String(o.name) + " pressed on ALARM (" + String(o.pulseMs) + " ms pulse)");
 			}
 		}
-		if (o.pulse && millis() - o.start >= o.pulseMs){
+		if (o.pulse && o.pulseMs && millis() - o.start >= o.pulseMs){
 			o.pulse = false;
 			digitalWrite(pin, LOW);
 			OutPort[o.idx].OUTStat = false;
@@ -121,7 +132,8 @@ void SendAlarmPageValues(){
 
 // -----------------------------------------------------------------------------
 // MapAlarmPage  — allocates AlarmList[].  Called from InitFileSystem().
-// Row order: Alarm Status, Switch Alarm On/Off, Camera Status, Camera On/Off.
+// Row order: Alarm Status, Switch Alarm On/Off, Camera Status, Camera On/Off,
+// Olarm On/Off.
 // -----------------------------------------------------------------------------
 void MapAlarmPage(){
 	AlarmList = new PageVar[PAGE_VAR_ALARM];
@@ -131,6 +143,7 @@ void MapAlarmPage(){
 		AlarmList[2 * k].Var     = new PageElement(&in.value, String(in.name), "", &in.style, ID_ALARM + 2 * k);
 		AlarmList[2 * k + 1].Var = new PageElement(&o.value,  String(o.name),  "", &o.style,  ID_ALARM + 2 * k + 1);
 	}
+	AlarmList[4].Var = new PageElement(&alarmOut[2].value, String(alarmOut[2].name), "", &alarmOut[2].style, ID_ALARM + 4);
 }
 
 // -----------------------------------------------------------------------------
@@ -158,7 +171,8 @@ void handleAlarm(AsyncWebServerRequest *request){
 	appendHtmlBuf(PageBuf, getPageBufLen());
 	// <button>, not <input>: UpdatePage() would send it (as on HOME).
 	appendHtmlStr("<div class='btns'><button class='btn btn-bl' onclick='AlarmToggle()'>TOGGLE ALARM ON/OFF</button>"
-	              "<button class='btn btn-bl' onclick='CameraToggle()'>TOGGLE CAMERA ON/OFF</button></div>");
+	              "<button class='btn btn-bl' onclick='CameraToggle()'>TOGGLE CAMERA ON/OFF</button>"
+	              "<button class='btn btn-bl' onclick='OlarmToggle()'>TOGGLE OLARM ON/OFF</button></div>");
 	appendHtmlStr(webHTMLEnd);
 	sendHtmlPage(request);
 }
