@@ -5,7 +5,7 @@
 // A new project from this template changes only this block (+ the pin map in
 // 05_ThisSystem.h and its own modules).
 // =============================================================================
-#define FW_VERSION        "0.1.6"                  // bump with every change you upload (+ 24_VersionHistory.cpp)
+#define FW_VERSION        "0.1.7"                  // bump with every change you upload (+ 24_VersionHistory.cpp)
 #define PROJECT_NAME      "HouseAlarmESP"
 #define PROJECT_DESC      "ESP32 DevKit test bench (project standard template)"
 #define PROJECT_PCB       "none (bare ESP32 DevKit)"

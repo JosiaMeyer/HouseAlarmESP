@@ -17,6 +17,9 @@
 static const char* VH_FILE = "/VersionHistory.txt";
 
 static const char VERSION_HISTORY[] PROGMEM = R"TXT(
+0.1.7  (15 Dec 2026)
+- NETWORK table: the User input column is 3 characters wider.
+
 0.1.6  (14 Dec 2026)
 - "Search for devices on the network" now works: it scans when you switch
   it on and once every night after midnight.  The devices are kept in

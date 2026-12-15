@@ -34,7 +34,7 @@ static void buildNetworkTable(){
 // input can be edited; SAVE sends the changed rows.  ed = edits not saved yet.
 static const char netListHtml[] PROGMEM = R"HTML(
 <div style='text-align:center;font-weight:800;letter-spacing:2px;color:#0284c7;font-size:15px;margin:14px 0 4px'>DEVICES ON THE NETWORK</div>
-<style>#ipt td:first-child{white-space:nowrap;word-break:normal}#ipt td:nth-child(2){min-width:20ch;white-space:nowrap}#ipt th:nth-child(3),#ipt td:nth-child(3){width:3em;padding-left:2px;padding-right:2px;white-space:nowrap}</style>
+<style>#ipt td:first-child{white-space:nowrap;word-break:normal}#ipt td:nth-child(2){min-width:20ch;white-space:nowrap}#ipt th:nth-child(3),#ipt td:nth-child(3){width:3em;padding-left:2px;padding-right:2px;white-space:nowrap}#ipt input[type=text]{width:calc(120px + 3ch)}</style>
 <div style='overflow-x:auto'><table class='grid compact' id='ipt'></table></div>
 <table class='info'><tr><td>Last scan</td><td id='iplast'>-</td></tr></table>
 <div class='btns'><button class='btn btn-gr' onclick='ipSave()'>SAVE</button></div>
