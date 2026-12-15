@@ -114,7 +114,6 @@ static bool runScan(){
 	if (!en || WiFi.status() != WL_CONNECTED) return false;
 	uint32_t self = ntohl((uint32_t)WiFi.localIP());
 	uint32_t mask = ntohl((uint32_t)WiFi.subnetMask());
-	uint32_t gw   = ntohl((uint32_t)WiFi.gatewayIP());
 	if (!self) return false;
 	std::unique_ptr<ArpScan> a(new (std::nothrow) ArpScan());
 	if (!a) return false;
@@ -154,11 +153,9 @@ static bool runScan(){
 	// Nobody there, or WiFi lost on the way: do not mark everything "no".
 	if (found.empty() || WiFi.status() != WL_CONNECTED || ntohl((uint32_t)WiFi.localIP()) != self) return false;
 
-	for (NetRow& r : found) if (r.ip == gw) r.other = "Gateway";
 	NetRow me;
 	me.ip    = self;
 	me.mac   = WiFi.macAddress().c_str();
-	me.other = "This device";
 	found.push_back(me);
 
 	std::string now = timeText(), last;

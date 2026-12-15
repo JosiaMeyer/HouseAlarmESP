@@ -6,8 +6,8 @@
 // No Arduino calls in here: only text and byte handling, used by 11_NetScan.cpp.
 //
 // File: a heading, one line per IP address (sorted), then the last scan time:
-//   IPAddress | Mac address | Detected during last scan | Date and time added | Other | User input
-//   192.168.1.1 | 00:11:22:33:44:55 | yes | 14 Dec 2026 15:20:11 | Gateway | fibre box
+//   IPAddress | Mac address | Detected during last scan | Date and time added | User input
+//   192.168.1.1 | 00:11:22:33:44:55 | yes | 14 Dec 2026 15:20:11 | fibre box
 //   Last scan: 14 Dec 2026 15:20:11
 // =============================================================================
 
@@ -20,15 +20,14 @@
 #include <vector>
 
 #define NET_FIELD_MAX   48
-#define NET_OTHER_MAX  100
 #define NET_USER_MAX    60
 #define NET_ROWS_MAX   300
-#define NET_HEADING    "IPAddress | Mac address | Detected during last scan | Date and time added | Other | User input"
+#define NET_HEADING    "IPAddress | Mac address | Detected during last scan | Date and time added | User input"
 #define NET_LASTSCAN   "Last scan: "
 
 struct NetRow {
 	uint32_t    ip = 0;            // a.b.c.d with a in the top byte, so it sorts by address
-	std::string mac, seen, added, other, user;
+	std::string mac, seen, added, user;
 };
 
 inline std::string netIpText(uint32_t ip){
@@ -91,7 +90,9 @@ inline void netParseList(const std::string& text, std::vector<NetRow>& rows, std
 			f[k] = line.substr(p, e - p);
 			p = e + 1;
 		}
-		// 7 columns = a file from before the Name column was removed: skip Name.
+		// Older files: 7 columns (with Name and Other) or 6 (with Other).
+		// Those columns are skipped; User input is always the last one.
+		if (cols < 5) continue;
 		int o = cols == 7 ? 1 : 0;
 		NetRow r;
 		r.ip = netParseIp(netClean(f[0], 15));
@@ -99,8 +100,7 @@ inline void netParseList(const std::string& text, std::vector<NetRow>& rows, std
 		r.mac   = netClean(f[1], NET_FIELD_MAX);
 		r.seen  = netClean(f[2 + o], NET_FIELD_MAX);
 		r.added = netClean(f[3 + o], NET_FIELD_MAX);
-		r.other = netClean(f[4 + o], NET_OTHER_MAX);
-		r.user  = netClean(f[5 + o], NET_USER_MAX);
+		r.user  = netClean(f[cols - 1], NET_USER_MAX);
 		if (NetRow* old = netFind(rows, r.ip)) *old = r;
 		else if (rows.size() < NET_ROWS_MAX)   rows.push_back(r);
 	}
@@ -110,29 +110,26 @@ inline void netParseList(const std::string& text, std::vector<NetRow>& rows, std
 inline std::string netFormatList(const std::vector<NetRow>& rows, const std::string& lastScan){
 	std::string s = NET_HEADING "\n";
 	for (const NetRow& r : rows)
-		s += netIpText(r.ip) + " | " + r.mac + " | " + r.seen + " | " + r.added + " | " + r.other + " | " + r.user + "\n";
+		s += netIpText(r.ip) + " | " + r.mac + " | " + r.seen + " | " + r.added + " | " + r.user + "\n";
 	s += "\n" NET_LASTSCAN + (lastScan.empty() ? std::string("never") : lastScan) + "\n";
 	return s;
 }
 
-// Puts a scan into the list.  found: ip, mac, other filled in.
+// Puts a scan into the list.  found: ip, mac filled in.
 //  - new IP: added, with the date.
-//  - known IP, nothing changed: only "yes"; the date stays.
-//  - known IP, something changed: the new data and date replace the old.
+//  - known IP, same MAC: only "yes"; the date stays.
+//  - known IP, other MAC: the new MAC and date replace the old.
 //  - not found: "no", the rest stays.
 // User input always stays.
 inline void netMerge(std::vector<NetRow>& rows, const std::vector<NetRow>& found, const std::string& now){
 	for (NetRow& r : rows) r.seen = "no";
 	for (NetRow n : found){
-		n.other = netClean(n.other, NET_OTHER_MAX);
 		n.seen  = "yes";
 		n.added = now;
 		NetRow* old = netFind(rows, n.ip);
 		if (!old){ if (rows.size() < NET_ROWS_MAX) rows.push_back(n); continue; }
 		n.user = old->user;
-		if (strcasecmp(n.mac.c_str(), old->mac.c_str()) == 0){
-			if (n.other == old->other) n.added = old->added;
-		}
+		if (strcasecmp(n.mac.c_str(), old->mac.c_str()) == 0) n.added = old->added;
 		*old = n;
 	}
 	netSort(rows);

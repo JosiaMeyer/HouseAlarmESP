@@ -34,7 +34,7 @@ static void buildNetworkTable(){
 // input can be edited; SAVE sends the changed rows.  ed = edits not saved yet.
 static const char netListHtml[] PROGMEM = R"HTML(
 <div style='text-align:center;font-weight:800;letter-spacing:2px;color:#0284c7;font-size:15px;margin:14px 0 4px'>DEVICES ON THE NETWORK</div>
-<style>#ipt td:first-child{white-space:nowrap;word-break:normal}#ipt th:nth-child(3),#ipt td:nth-child(3){width:3em;padding-left:2px;padding-right:2px;white-space:nowrap}</style>
+<style>#ipt td:first-child{white-space:nowrap;word-break:normal}#ipt td:nth-child(2){min-width:20ch;white-space:nowrap}#ipt th:nth-child(3),#ipt td:nth-child(3){width:3em;padding-left:2px;padding-right:2px;white-space:nowrap}</style>
 <div style='overflow-x:auto'><table class='grid compact' id='ipt'></table></div>
 <table class='info'><tr><td>Last scan</td><td id='iplast'>-</td></tr></table>
 <div class='btns'><button class='btn btn-gr' onclick='ipSave()'>SAVE</button></div>
@@ -57,20 +57,20 @@ function ipShow(t){
 	T.textContent='';
 	function row(c,tag,cls){var tr=document.createElement('tr');if(cls)tr.className=cls;
 		c.forEach(function(x){var e=document.createElement(tag);e.textContent=x;tr.appendChild(e);});T.appendChild(tr);return tr;}
-	row(['IP Address','Mac Address','Det','Date and time added','Other','User input'],'th','hd');
+	row(['IP Address','Mac Address','Det','Date and time added','User input'],'th','hd');
 	t.split('\n').forEach(function(l){
 		if(l.indexOf('Last scan: ')===0){document.getElementById('iplast').textContent=l.slice(11);return;}
 		var p=l.split('|').map(function(x){return x.trim();});
-		if(p.length<6||!/^\d+\.\d+\.\d+\.\d+$/.test(p[0]))return;
+		if(p.length<5||!/^\d+\.\d+\.\d+\.\d+$/.test(p[0]))return;
 		n++;
 		var td=document.createElement('td'),i=document.createElement('input');
 		i.type='text';i.maxLength=60;i.dataset.ip=p[0];
-		i.value=Object.prototype.hasOwnProperty.call(ed,p[0])?ed[p[0]]:p[5];
+		i.value=Object.prototype.hasOwnProperty.call(ed,p[0])?ed[p[0]]:p[4];
 		i.oninput=function(){ed[p[0]]=i.value;ipMsg('Not saved yet - press SAVE');};
-		td.appendChild(i);row(p.slice(0,5),'td').appendChild(td);
+		td.appendChild(i);row(p.slice(0,4),'td').appendChild(td);
 		if(foc===p[0])i.focus();
 	});
-	if(!n){var e=row(['No devices in the list yet'],'td').firstChild;e.colSpan=6;}
+	if(!n){var e=row(['No devices in the list yet'],'td').firstChild;e.colSpan=5;}
 }
 function ipSave(){
 	var sent=Object.assign({},ed),k=Object.keys(sent);
