@@ -1,5 +1,5 @@
 {
-  "version": "0.1.8",
+  "version": "0.1.9",
   "bin": "firmware/housealarmesp.bin",
-  "notes": "New ALARM page with Alarm Status and Switch Alarm On/Off"
+  "notes": "Update check uses less memory; ALARM heading above the table"
 }
