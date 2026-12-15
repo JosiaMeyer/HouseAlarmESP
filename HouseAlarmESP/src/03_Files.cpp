@@ -49,6 +49,7 @@ void InitFileSystem(){
 	  else FSInitLog += "ERROR: malloc failed for PageBuf\n"; }
 
 	MapHomePage();            // Home page live values (08_Home.cpp)
+	MapAlarmPage();           // Alarm page rows      (09_Alarm.cpp)
 
 	// Page buffer: PSRAM if the board has it, else DRAM (the ESP32 DevKit has none).
 	HtmlBuf = (char*)ps_malloc(HTML_BUF_SIZE);

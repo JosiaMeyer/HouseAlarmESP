@@ -138,6 +138,7 @@ void   handleReports(AsyncWebServerRequest *request);
 
 // ─── 09_Alarm.cpp ─────────────────────────────────────────────────────────────
 void   handleAlarm(AsyncWebServerRequest *request);
+void   MapAlarmPage();
 
 // ─── 11_Network.cpp ───────────────────────────────────────────────────────────
 void   handleNetwork(AsyncWebServerRequest *request);
