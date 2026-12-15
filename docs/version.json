@@ -1,5 +1,5 @@
 {
-  "version": "0.1.9",
+  "version": "0.1.10",
   "bin": "firmware/housealarmesp.bin",
-  "notes": "Update check uses less memory; ALARM heading above the table"
+  "notes": "ALARM page: Alarm/Camera status inputs, Alarm/Camera pulse and Olarm On/Off outputs"
 }
