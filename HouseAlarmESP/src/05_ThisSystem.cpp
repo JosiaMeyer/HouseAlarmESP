@@ -129,6 +129,7 @@ void AddRoutes(){
 
 	// ── Home network or logged in ─────────────────────────────────────────────
 	server.on("/settings", AccessGuard(handleSettings));  // System settings  (12_Settings.cpp)
+	server.on("/alarm",    AccessGuard(handleAlarm));     // ALARM page       (09_Alarm.cpp)
 	server.on("/reports",  AccessGuard(handleReports));   // REPORTS: General Log — has SSIDs / IPs (10_Reports.cpp)
 	server.on("/ntfy",     AccessGuard(handleNtfy));      // NTFY push        (13_Ntfy.cpp)
 	server.on("/testntfy", AccessGuard(handleTestNtfy));  // Send test NTFY   (13_Ntfy.cpp)

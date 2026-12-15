@@ -17,6 +17,10 @@
 static const char* VH_FILE = "/VersionHistory.txt";
 
 static const char VERSION_HISTORY[] PROGMEM = R"TXT(
+0.1.8  (15 Dec 2026)
+- New ALARM button between HOME and REPORTS; its page shows the
+  heading ALARM.
+
 0.1.7  (15 Dec 2026)
 - NETWORK table: the User input column is 3 characters wider.
 

@@ -28,7 +28,7 @@ void handleRoot(AsyncWebServerRequest *request){
 
 // -----------------------------------------------------------------------------
 // appendMainPageSel
-// Main row:  HOME | REPORTS | NETWORK | OTHER
+// Main row:  HOME | ALARM | REPORTS | NETWORK | OTHER
 // REPORTS opens the General Log (newest first).  A project with more reports
 // adds a second row under it, as OTHER has.
 // OTHER opens SETTINGS; on SETTINGS / FILES / NTFY / ABOUT a second row
@@ -46,6 +46,8 @@ void appendMainPageSel(int Index){
 	bool other   = (Index == PS_SETTINGS || Index == PS_FILES || Index == PS_NTFY || Index == PS_ABOUT);
 	appendHtmlStr("<div class='nav'>");
 	navTab(Index == PS_HOME, "/", "HOME");
+	if (NavAuthed)                    // alarm - not for outside visitors
+		navTab(Index == PS_ALARM, "/alarm", "ALARM");
 	if (NavAuthed)                    // REPORTS has the General Log (SSIDs, IPs) — not for outside visitors
 		appendHtmlStr(reports ? "<a class='act' href='/reports'>REPORTS</a>" : "<a href='/reports'>REPORTS</a>");
 	if (NavAuthed)                    // network details - not for outside visitors

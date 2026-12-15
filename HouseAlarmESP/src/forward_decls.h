@@ -136,6 +136,9 @@ void   MaintainHomePage();
 // ─── 10_Reports.cpp ───────────────────────────────────────────────────────────
 void   handleReports(AsyncWebServerRequest *request);
 
+// ─── 09_Alarm.cpp ─────────────────────────────────────────────────────────────
+void   handleAlarm(AsyncWebServerRequest *request);
+
 // ─── 11_Network.cpp ───────────────────────────────────────────────────────────
 void   handleNetwork(AsyncWebServerRequest *request);
 
