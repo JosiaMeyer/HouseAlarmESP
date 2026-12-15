@@ -1,5 +1,5 @@
 {
-  "version": "0.1.7",
+  "version": "0.1.8",
   "bin": "firmware/housealarmesp.bin",
-  "notes": "NETWORK table: User input column wider; Name and Other columns removed"
+  "notes": "New ALARM page with Alarm Status and Switch Alarm On/Off"
 }
