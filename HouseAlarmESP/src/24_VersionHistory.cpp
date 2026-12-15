@@ -17,6 +17,11 @@
 static const char* VH_FILE = "/VersionHistory.txt";
 
 static const char VERSION_HISTORY[] PROGMEM = R"TXT(
+0.1.10  (15 Dec 2026)
+- ALARM page: new button TOGGLE ALARM ON/OFF (like the one on HOME).
+  Switch Alarm On/Off shows ON (green) / OFF (grey) and each switch is
+  logged.  Not linked to an output yet; OFF after a restart.
+
 0.1.9  (15 Dec 2026)
 - CHECK FOR UPDATE / INSTALL use less memory: only the two Let's Encrypt
   root certificates that GitHub uses are kept (were five).  After the

@@ -103,6 +103,7 @@ void MaintainDemoIO(){
 void MaintainWebPageValues(){
 	SendSettingsPageValues();
 	if (MainPageObject)  SendHomePageValues();
+	SendAlarmPageValues();                       // 09_Alarm.cpp
 	if (NtfyPageObject)  SendNtfyPageValues();   // 13_Ntfy.cpp
 	SendFwValues();                              // ABOUT firmware update status (22_Update.cpp)
 }

@@ -122,6 +122,7 @@ void loop(){
 		MaintainWifiResetButton();     // "0" button: 10 s WiFi setup hotspot, 30 s factory reset
 		PinDebounce();                 // debounce the inputs (05_ThisSystem.cpp)
 		MaintainDemoIO();              // demo: Test Input changes + HOME output toggle
+		MaintainAlarm();               // ALARM page: TOGGLE ALARM ON/OFF
 		MaintainNtfy();                // send queued NTFY messages (AsyncClient, never blocks)
 		MaintainWsCommands();          // apply WebSocket commands queued by async_tcp
 		MaintainStartFresh();          // SETTINGS "START FRESH" — wipe data files + restart (flag from async_tcp)

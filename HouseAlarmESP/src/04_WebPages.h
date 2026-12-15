@@ -217,6 +217,12 @@ inline const char webSocketScript[] PROGMEM = R"=====(
 		Socket.send(JSON.stringify({ OUT: "toggle" }));
 	}
 
+	// ALARM button: switch the alarm on / off (09_Alarm.cpp).
+	function AlarmToggle() {
+		if (!Socket || Socket.readyState !== 1) { alert('Not connected to the device yet - try again'); return; }
+		Socket.send(JSON.stringify({ ALARM: "toggle" }));
+	}
+
 	// SETTINGS switch: General Log on / off.  The device then tells this page to reload.
 	function LogSwitch(box) {
 		var on = box.checked;

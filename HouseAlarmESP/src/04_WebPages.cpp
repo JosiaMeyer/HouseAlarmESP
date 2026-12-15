@@ -229,6 +229,7 @@ void UnpackJsonPayload(uint32_t clientId, uint8_t *payload, size_t length){
 				else if (kv.key() == "LOG") { SetLogGeneral(clientId, kv.value().as<String>() == "on"); }
 				else if (kv.key() == "SEARCH") { SetSearchDevices(clientId, kv.value().as<String>() == "on"); }
 				else if (kv.key() == "OUT" && kv.value() == "toggle") { TestOutToggleRequested = true; }   // HOME demo (05_ThisSystem.cpp)
+				else if (kv.key() == "ALARM" && kv.value() == "toggle") { RequestAlarmToggle(); }        // ALARM button (09_Alarm.cpp)
 			}
 			break;
 	}

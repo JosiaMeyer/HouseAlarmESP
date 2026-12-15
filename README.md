@@ -18,7 +18,8 @@ the page itself is in [`docs/`](docs))
 
 - **HOME**: live values over a WebSocket, including the demo Test Input
   (OPEN / CLOSED) and Test Output.
-- **ALARM**: Alarm Status and Switch Alarm On/Off (not linked to inputs / outputs yet).
+- **ALARM**: Alarm Status and Switch Alarm On/Off with a TOGGLE ALARM ON/OFF button
+  (not linked to inputs / outputs yet).
 - **REPORTS**: the general event log.
 - **NETWORK**: WiFi network, signal, IP address, gateway, mDNS name and MAC address.
   With **Search for devices on the network** on (SETTINGS, default off) also a table of

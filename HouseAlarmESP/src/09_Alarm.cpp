@@ -5,8 +5,9 @@
 // table as HOME:
 //   DESCRIPTIONS | INSTANT VALUES
 //   Alarm Status          -
-//   Switch Alarm On/Off   -
-// The inputs / outputs are assigned to these rows later; until then they show "-".
+//   Switch Alarm On/Off   ON / OFF      + button TOGGLE ALARM ON/OFF (as on HOME)
+// The inputs / outputs are assigned later: Alarm Status shows "-", and the
+// button only switches AlarmOn (no output pin yet; OFF after a restart).
 // =============================================================================
 
 #include <Arduino.h>
@@ -19,8 +20,40 @@
 
 static PageVar* AlarmList        = nullptr;
 static String   AlarmStatus      = "-";
-static String   AlarmSwitch      = "-";
+static String   AlarmSwitch      = "OFF";
 static String   AlarmStyle       = "color: black; font-size:14px";
+static String   AlarmSwitchStyle = ATT_GREY;
+
+static bool          AlarmOn               = false;
+static volatile bool AlarmToggleRequested  = false;   // WebSocket (async_tcp) -> loop()
+
+// WebSocket {"ALARM":"toggle"} from the button (04_WebPages.cpp).
+void RequestAlarmToggle(){ AlarmToggleRequested = true; }
+
+// Called every 10 ms from loop().
+void MaintainAlarm(){
+	if (!AlarmToggleRequested) return;
+	AlarmToggleRequested = false;
+	AlarmOn = !AlarmOn;
+	SaveGenReport(String("Alarm switched ") + (AlarmOn ? "ON" : "OFF") + " from ALARM");
+}
+
+static void updateAlarmValues(){
+	AlarmSwitch      = AlarmOn ? "ON" : "OFF";
+	AlarmSwitchStyle = AlarmOn ? ATT_GREEN : ATT_GREY;
+}
+
+// Called every 50 ms from MaintainWebPageValues(): pushes what changed.
+void SendAlarmPageValues(){
+	if (!AlarmList) return;
+	updateAlarmValues();
+	for (int i = 0; i < PAGE_VAR_ALARM; i++){
+		if (AlarmList[i].Var->HasChanged()){
+			webParamUpdate(AlarmList[i].Var->GetName(), AlarmList[i].Var->GetID("V"), AlarmList[i].Var->GetVarStyle());
+			AlarmList[i].Var->UpdateLast();
+		}
+	}
+}
 
 // -----------------------------------------------------------------------------
 // MapAlarmPage  — allocates AlarmList[].  Called from InitFileSystem().
@@ -28,7 +61,7 @@ static String   AlarmStyle       = "color: black; font-size:14px";
 void MapAlarmPage(){
 	AlarmList = new PageVar[PAGE_VAR_ALARM];
 	AlarmList[ALARM_STATUS].Var = new PageElement(&AlarmStatus, F("Alarm Status"),        "", &AlarmStyle, ALARM_STATUS + ID_ALARM);
-	AlarmList[ALARM_SWITCH].Var = new PageElement(&AlarmSwitch, F("Switch Alarm On/Off"), "", &AlarmStyle, ALARM_SWITCH + ID_ALARM);
+	AlarmList[ALARM_SWITCH].Var = new PageElement(&AlarmSwitch, F("Switch Alarm On/Off"), "", &AlarmSwitchStyle, ALARM_SWITCH + ID_ALARM);
 }
 
 // -----------------------------------------------------------------------------
@@ -36,6 +69,7 @@ void MapAlarmPage(){
 // -----------------------------------------------------------------------------
 void handleAlarm(AsyncWebServerRequest *request){
 	if (!beginHtmlStream(request)) return;
+	updateAlarmValues();
 	resetPageBuf();
 	WT_StartPage();
 	WT_StartTable("DESCRIPTIONS", "INSTANT VALUES", "");   // as on HOME
@@ -53,6 +87,8 @@ void handleAlarm(AsyncWebServerRequest *request){
 	appendHtmlStr("<div style='font-weight:800;letter-spacing:2px;color:#0284c7;font-size:15px;"
 	              "text-align:center;padding:14px 6px 4px'>ALARM</div>");
 	appendHtmlBuf(PageBuf, getPageBufLen());
+	// <button>, not <input>: UpdatePage() would send it (as on HOME).
+	appendHtmlStr("<div class='btns'><button class='btn btn-bl' onclick='AlarmToggle()'>TOGGLE ALARM ON/OFF</button></div>");
 	appendHtmlStr(webHTMLEnd);
 	sendHtmlPage(request);
 }
