@@ -21,6 +21,9 @@ static const char VERSION_HISTORY[] PROGMEM = R"TXT(
 - ALARM page: new button TOGGLE ALARM ON/OFF (like the one on HOME).
   Switch Alarm On/Off shows ON (green) / OFF (grey) and each switch is
   logged.  Not linked to an output yet; OFF after a restart.
+- ALARM page: Alarm Status follows input GPIO 5 (internal pull-up):
+  contact closed to GND = ARMED (green), open = DISARMED (grey).
+  Each change is written to the General Log.
 
 0.1.9  (15 Dec 2026)
 - CHECK FOR UPDATE / INSTALL use less memory: only the two Let's Encrypt

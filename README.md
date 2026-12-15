@@ -18,8 +18,8 @@ the page itself is in [`docs/`](docs))
 
 - **HOME**: live values over a WebSocket, including the demo Test Input
   (OPEN / CLOSED) and Test Output.
-- **ALARM**: Alarm Status and Switch Alarm On/Off with a TOGGLE ALARM ON/OFF button
-  (not linked to inputs / outputs yet).
+- **ALARM**: Alarm Status follows GPIO 5 (closed to GND = ARMED, open = DISARMED, logged);
+  Switch Alarm On/Off with a TOGGLE ALARM ON/OFF button (not linked to an output yet).
 - **REPORTS**: the general event log.
 - **NETWORK**: WiFi network, signal, IP address, gateway, mDNS name and MAC address.
   With **Search for devices on the network** on (SETTINGS, default off) also a table of
@@ -78,6 +78,7 @@ address. The repository must be public, with Pages serving `docs/` from `main`.
 | BOOT button | 0 | LOW = pressed; 10 s WiFi hotspot, 30 s factory reset |
 | Test Input (demo) | 4 | internal pull-up; button or wire to GND = CLOSED |
 | Test Output (demo) | 18 | HIGH = ON; LED + 330R to GND |
+| Alarm Status | 5 | internal pull-up; contact to GND closed = ARMED, open = DISARMED (3.3 V only) |
 
 Avoid GPIO 6–11 (flash); 34–39 are inputs only without pull-ups; 12 and 15 are
 strapping pins.

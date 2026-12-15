@@ -13,10 +13,13 @@
 // | Test Input  (demo)         | GPIO 4  | INPUT     | internal pull-up; a button or |
 // |                            |         |           | wire to GND = CLOSED          |
 // | Test Output (demo)         | GPIO 18 | OUTPUT    | HIGH = ON; LED + 330R to GND  |
+// | Alarm Status               | GPIO 5  | INPUT     | internal pull-up; contact to  |
+// |                            |         |           | GND closed = ARMED (ALARM)    |
 //
 // GPIO 0 is a strapping pin: the firmware only reads it while running, and
 // restarts only after the button is released.  Avoid 6-11 (flash), 34-39 are
-// inputs only (no pull-ups), 12 / 15 are strapping pins.
+// inputs only (no pull-ups), 5 / 12 / 15 are strapping pins (5 closed at
+// power-on is harmless: it only sets the SDIO timing, which is not used).
 // =============================================================================
 
 	#if defined(ARDUINO_ARCH_ESP32)
@@ -30,6 +33,7 @@
 // Input Pin Numbers  (IPIN_*)
 // =============================================================================
 	#define IPIN_TEST_IN     4   // demo Test Input, internal pull-up — LOW = CLOSED
+	#define IPIN_ALARM_STATUS 5  // Alarm Status, internal pull-up — LOW = closed = ARMED
 	#define IPIN_WIFI_RESET  0   // on-board BOOT button, LOW = pressed (05_WiFi.cpp)
 
 // =============================================================================
@@ -41,6 +45,7 @@
 // Input Array Index Aliases  (IIDX_*)  — index into InPort[]
 // =============================================================================
 	#define IIDX_TEST_IN     0
+	#define IIDX_ALARM_STATUS 1
 
 	#endif   // ARDUINO_ARCH_ESP32
 
@@ -62,11 +67,12 @@
 		String       Desc;
 	};
 
-	#define InputPorts   1
+	#define InputPorts   2
 
 	inline DebounceStruct InPort[InputPorts] =
 	{
-		{ IPIN_TEST_IN, false, false, true, 0, false, "TEST INPUT" },
+		{ IPIN_TEST_IN,      false, false, true, 0, false, "TEST INPUT" },
+		{ IPIN_ALARM_STATUS, false, false, true, 0, false, "ALARM STATUS" },
 	};
 
 	inline uint32_t TestInputChanges = 0;     // debounced changes since boot (HOME)
