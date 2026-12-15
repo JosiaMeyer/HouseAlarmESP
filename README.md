@@ -18,8 +18,8 @@ the page itself is in [`docs/`](docs))
 
 - **HOME**: live values over a WebSocket, including the demo Test Input
   (OPEN / CLOSED) and Test Output.
-- **ALARM**: Alarm Status follows GPIO 34 (closed to GND = ARMED, open = DISARMED, logged);
-  TOGGLE ALARM ON/OFF gives a pulse on GPIO 5 (Switch Alarm On/Off green while it lasts).
+- **ALARM**: Alarm Status follows GPIO 5 (closed to GND = ARMED, open = DISARMED, logged);
+  TOGGLE ALARM ON/OFF gives a pulse on GPIO 19 (Switch Alarm On/Off green while it lasts).
 - **REPORTS**: the general event log.
 - **NETWORK**: WiFi network, signal, IP address, gateway, mDNS name and MAC address.
   With **Search for devices on the network** on (SETTINGS, default off) also a table of
@@ -78,8 +78,8 @@ address. The repository must be public, with Pages serving `docs/` from `main`.
 | BOOT button | 0 | LOW = pressed; 10 s WiFi hotspot, 30 s factory reset |
 | Test Input (demo) | 4 | internal pull-up; button or wire to GND = CLOSED |
 | Test Output (demo) | 18 | HIGH = ON; LED + 330R to GND |
-| Alarm Status | 34 | no internal pull-up: 10k resistor from GPIO 34 to 3.3 V; contact to GND closed = ARMED, open = DISARMED (3.3 V only) |
-| Switch Alarm On/Off | 5 | HIGH pulse of ALARM_TOGGLE_MS (05_ThisSystem.h, 1000 ms) per TOGGLE press; short signal at power-on |
+| Alarm Status | 5 | internal pull-up; contact to GND closed = ARMED, open = DISARMED (3.3 V only) |
+| Switch Alarm On/Off | 19 | HIGH pulse of ALARM_TOGGLE_MS (05_ThisSystem.h, 1000 ms) per TOGGLE press |
 
 Avoid GPIO 6–11 (flash); 34–39 are inputs only without pull-ups; 12 and 15 are
 strapping pins.

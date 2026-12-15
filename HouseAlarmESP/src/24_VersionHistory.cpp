@@ -19,12 +19,12 @@ static const char* VH_FILE = "/VersionHistory.txt";
 static const char VERSION_HISTORY[] PROGMEM = R"TXT(
 0.1.10  (15 Dec 2026)
 - ALARM page: new button TOGGLE ALARM ON/OFF (like the one on HOME).
-  Each press gives a pulse on output GPIO 5: Switch Alarm On/Off shows
+  Each press gives a pulse on output GPIO 19: Switch Alarm On/Off shows
   ON (green) for the pulse time (ALARM_TOGGLE_MS, 1 second), then OFF
   (grey).  Each press is logged.
-- ALARM page: Alarm Status follows input GPIO 34 (needs a 10k resistor
-  to 3.3 V): contact closed to GND = ARMED (green), open = DISARMED
-  (grey).  Each change is written to the General Log.
+- ALARM page: Alarm Status follows input GPIO 5 (internal pull-up):
+  contact closed to GND = ARMED (green), open = DISARMED (grey).
+  Each change is written to the General Log.
 
 0.1.9  (15 Dec 2026)
 - CHECK FOR UPDATE / INSTALL use less memory: only the two Let's Encrypt

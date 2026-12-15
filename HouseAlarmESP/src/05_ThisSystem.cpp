@@ -10,8 +10,8 @@
 // Initialises every board I/O per the pin map in 05_ThisSystem.h:
 //   Test Output : OUTPUT, OFF at boot
 //   Test Input  : INPUT_PULLUP (OPEN = HIGH, CLOSED to GND = LOW)
-//   Alarm Switch: OUTPUT, LOW at boot;  Alarm Status (GPIO 34): INPUT, the
-//   pins 34-39 have no internal pull-up (external resistor)
+//   Alarm Switch: OUTPUT, LOW at boot;  Alarm Status: INPUT_PULLUP
+//   (a pin 34-39 would get INPUT: no pull-up inside)
 //   BOOT button : INPUT_PULLUP (05_WiFi.cpp)
 // -----------------------------------------------------------------------------
 void SetupSystemIOs()

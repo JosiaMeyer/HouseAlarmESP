@@ -13,15 +13,15 @@
 // | Test Input  (demo)         | GPIO 4  | INPUT     | internal pull-up; a button or |
 // |                            |         |           | wire to GND = CLOSED          |
 // | Test Output (demo)         | GPIO 18 | OUTPUT    | HIGH = ON; LED + 330R to GND  |
-// | Alarm Status               | GPIO 34 | INPUT     | NO internal pull-up: fit 10k  |
-// |                            |         |           | to 3.3 V; closed to GND=ARMED |
-// | Switch Alarm On/Off        | GPIO 5  | OUTPUT    | HIGH pulse ALARM_TOGGLE_MS    |
+// | Alarm Status               | GPIO 5  | INPUT     | internal pull-up; contact to  |
+// |                            |         |           | GND closed = ARMED            |
+// | Switch Alarm On/Off        | GPIO 19 | OUTPUT    | HIGH pulse ALARM_TOGGLE_MS    |
 // |                            |         |           | when TOGGLE is pressed        |
 //
 // GPIO 0 is a strapping pin: the firmware only reads it while running, and
 // restarts only after the button is released.  Avoid 6-11 (flash), 34-39 are
-// inputs only (no pull-ups), 5 / 12 / 15 are strapping pins.  GPIO 5 gives a
-// short signal while the ESP32 starts, before the firmware sets it LOW.
+// inputs only (no pull-ups), 5 / 12 / 15 are strapping pins (GPIO 5 closed at
+// power-on is harmless: it only sets the SDIO timing, which is not used).
 // =============================================================================
 
 	#if defined(ARDUINO_ARCH_ESP32)
@@ -30,9 +30,9 @@
 // Output Pin Numbers  (OPIN_*)
 // =============================================================================
 	#define OPIN_TEST_OUT   18   // demo Test Output — HIGH = ON
-	#define OPIN_ALARM_SWITCH 5  // Switch Alarm On/Off — HIGH pulse (ALARM page)
+	#define OPIN_ALARM_SWITCH 19 // Switch Alarm On/Off — HIGH pulse (ALARM page)
 
-	// How long GPIO 5 stays HIGH (and the ALARM line green) per TOGGLE press.
+	// How long GPIO 19 stays HIGH (and the ALARM line green) per TOGGLE press.
 	// Change it here and build again.
 	#define ALARM_TOGGLE_MS 1000
 
@@ -40,7 +40,7 @@
 // Input Pin Numbers  (IPIN_*)
 // =============================================================================
 	#define IPIN_TEST_IN     4   // demo Test Input, internal pull-up — LOW = CLOSED
-	#define IPIN_ALARM_STATUS 34 // Alarm Status, external 10k pull-up — LOW = closed = ARMED
+	#define IPIN_ALARM_STATUS 5  // Alarm Status, internal pull-up — LOW = closed = ARMED
 	#define IPIN_WIFI_RESET  0   // on-board BOOT button, LOW = pressed (05_WiFi.cpp)
 
 // =============================================================================
