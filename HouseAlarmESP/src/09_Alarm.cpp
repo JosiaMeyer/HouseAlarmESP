@@ -1,7 +1,8 @@
 // =============================================================================
 // 09_Alarm.cpp — Alarm Page
 // =============================================================================
-// ALARM (main row, between HOME and REPORTS).  Same table as HOME:
+// ALARM (main row, between HOME and REPORTS).  Heading ALARM, then the same
+// table as HOME:
 //   DESCRIPTIONS | INSTANT VALUES
 //   Alarm Status          -
 //   Switch Alarm On/Off   -
@@ -37,7 +38,6 @@ void handleAlarm(AsyncWebServerRequest *request){
 	if (!beginHtmlStream(request)) return;
 	resetPageBuf();
 	WT_StartPage();
-	WT_SectionTitle("ALARM");          // same heading style as NETWORK
 	WT_StartTable("DESCRIPTIONS", "INSTANT VALUES", "");   // as on HOME
 	if (AlarmList)
 		for (int i = 0; i < PAGE_VAR_ALARM; i++) WT_DisplayRow(&AlarmList[i]);
@@ -47,6 +47,11 @@ void handleAlarm(AsyncWebServerRequest *request){
 	append_FileAction(FA_MESS_06);
 	appendMainPageSel(PS_ALARM);
 	appendHtmlStr(webScriptTag);
+	// Heading above the table: a WT_SectionTitle would land under the
+	// DESCRIPTIONS / INSTANT VALUES row (the table puts that row first).
+	// Same look as the NETWORK heading.
+	appendHtmlStr("<div style='font-weight:800;letter-spacing:2px;color:#0284c7;font-size:15px;"
+	              "text-align:center;padding:14px 6px 4px'>ALARM</div>");
 	appendHtmlBuf(PageBuf, getPageBufLen());
 	appendHtmlStr(webHTMLEnd);
 	sendHtmlPage(request);

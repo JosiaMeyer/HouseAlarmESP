@@ -22,6 +22,7 @@ static const char VERSION_HISTORY[] PROGMEM = R"TXT(
   root certificates that GitHub uses are kept (were five).  After the
   device had run for some hours the check could fail with "connection
   refused"; when memory is short it now says so.
+- ALARM page: the heading ALARM is now above DESCRIPTIONS / INSTANT VALUES.
 
 0.1.8  (15 Dec 2026)
 - New ALARM button between HOME and REPORTS; its page shows the
