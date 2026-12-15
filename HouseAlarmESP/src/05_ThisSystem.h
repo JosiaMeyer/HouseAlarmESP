@@ -17,6 +17,10 @@
 // |                            |         |           | GND closed = ARMED            |
 // | Switch Alarm On/Off        | GPIO 19 | OUTPUT    | HIGH pulse ALARM_TOGGLE_MS    |
 // |                            |         |           | when TOGGLE is pressed        |
+// | Camera Status              | GPIO 17 | INPUT     | internal pull-up; contact to  |
+// |                            |         |           | GND closed = ARMED            |
+// | Camera On/Off              | GPIO 23 | OUTPUT    | HIGH pulse CAMERA_TOGGLE_MS   |
+// |                            |         |           | when TOGGLE is pressed        |
 //
 // GPIO 0 is a strapping pin: the firmware only reads it while running, and
 // restarts only after the button is released.  Avoid 6-11 (flash), 34-39 are
@@ -31,16 +35,20 @@
 // =============================================================================
 	#define OPIN_TEST_OUT   18   // demo Test Output — HIGH = ON
 	#define OPIN_ALARM_SWITCH 19 // Switch Alarm On/Off — HIGH pulse (ALARM page)
+	#define OPIN_CAMERA_SWITCH 23 // Camera On/Off — HIGH pulse (ALARM page)
 
 	// How long GPIO 19 stays HIGH (and the ALARM line green) per TOGGLE press.
 	// Change it here and build again.
 	#define ALARM_TOGGLE_MS 1000
+	// Same for GPIO 23 (Camera On/Off).
+	#define CAMERA_TOGGLE_MS 1000
 
 // =============================================================================
 // Input Pin Numbers  (IPIN_*)
 // =============================================================================
 	#define IPIN_TEST_IN     4   // demo Test Input, internal pull-up — LOW = CLOSED
 	#define IPIN_ALARM_STATUS 5  // Alarm Status, internal pull-up — LOW = closed = ARMED
+	#define IPIN_CAMERA_STATUS 17 // Camera Status, internal pull-up — LOW = closed = ARMED
 	#define IPIN_WIFI_RESET  0   // on-board BOOT button, LOW = pressed (05_WiFi.cpp)
 
 // =============================================================================
@@ -48,12 +56,14 @@
 // =============================================================================
 	#define OIDX_TEST_OUT    0
 	#define OIDX_ALARM_SWITCH 1
+	#define OIDX_CAMERA_SWITCH 2
 
 // =============================================================================
 // Input Array Index Aliases  (IIDX_*)  — index into InPort[]
 // =============================================================================
 	#define IIDX_TEST_IN     0
 	#define IIDX_ALARM_STATUS 1
+	#define IIDX_CAMERA_STATUS 2
 
 	#endif   // ARDUINO_ARCH_ESP32
 
@@ -75,12 +85,13 @@
 		String       Desc;
 	};
 
-	#define InputPorts   2
+	#define InputPorts   3
 
 	inline DebounceStruct InPort[InputPorts] =
 	{
 		{ IPIN_TEST_IN,      false, false, true, 0, false, "TEST INPUT" },
 		{ IPIN_ALARM_STATUS, false, false, true, 0, false, "ALARM STATUS" },
+		{ IPIN_CAMERA_STATUS, false, false, true, 0, false, "CAMERA STATUS" },
 	};
 
 	inline uint32_t TestInputChanges = 0;     // debounced changes since boot (HOME)
@@ -96,12 +107,13 @@
 		bool   OUTStat;
 	};
 
-	#define OutPorts   2
+	#define OutPorts   3
 
 	inline OutPortStruct OutPort[OutPorts] =
 	{
 		{ OPIN_TEST_OUT,     "TEST_OUT",     false },
 		{ OPIN_ALARM_SWITCH, "ALARM_SWITCH", false },
+		{ OPIN_CAMERA_SWITCH, "CAMERA_SWITCH", false },
 	};
 
 // =============================================================================

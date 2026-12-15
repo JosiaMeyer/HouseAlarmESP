@@ -4,69 +4,107 @@
 // ALARM (main row, between HOME and REPORTS).  Heading ALARM, then the same
 // table as HOME:
 //   DESCRIPTIONS | INSTANT VALUES
-//   Alarm Status          ARMED / DISARMED   follows GPIO 5 (closed = ARMED)
-//   Switch Alarm On/Off   ON / OFF           + button TOGGLE ALARM ON/OFF (as on HOME)
-// Alarm Status changes are written to the General Log (not to NTFY).
-// TOGGLE gives a pulse on GPIO 19: HIGH (line green, ON) for ALARM_TOGGLE_MS
-// (05_ThisSystem.h), then LOW (grey, OFF).  A press during a pulse is ignored.
+//   Alarm Status          ARMED / DISARMED   input  GPIO 5  (closed = ARMED)
+//   Switch Alarm On/Off   ON / OFF           output GPIO 19 (pulse)
+//   Camera Status         ARMED / DISARMED   input  GPIO 17 (closed = ARMED)
+//   Camera On/Off         ON / OFF           output GPIO 23 (pulse)
+// + buttons TOGGLE ALARM ON/OFF and TOGGLE CAMERA ON/OFF (as on HOME).
+//
+// Status inputs: changes are written to the General Log (not to NTFY).
+// Toggle outputs: a press gives a HIGH pulse (line green, ON) for
+// ALARM_TOGGLE_MS / CAMERA_TOGGLE_MS (05_ThisSystem.h), then LOW (grey, OFF).
+// A press during a pulse is ignored.  Pins: 05_ThisSystem.h.
 // =============================================================================
 
 #include <Arduino.h>
 #include "all_includes.h"
 
-#define ALARM_STATUS     0
-#define ALARM_SWITCH     1
-#define PAGE_VAR_ALARM   2
 #define ID_ALARM       300    // Alarm page — variables (300+)
 
-static PageVar* AlarmList        = nullptr;
-static String   AlarmStatus      = "-";
-static String   AlarmStatusStyle = ATT_GREY;
-static String   AlarmSwitch      = "OFF";
-static String   AlarmSwitchStyle = ATT_GREY;
+// ─── Status inputs (debounced, internal pull-up: LOW = closed = ARMED) ───────
+struct AlarmInput {
+	int         idx;              // InPort[] index
+	const char* name;             // row text and log text
+	String      value = "-";
+	String      style = ATT_GREY;
+	bool        last  = false;
+};
 
-static bool          AlarmPulse            = false;   // GPIO 19 HIGH now
-static uint32_t      AlarmPulseStart       = 0;
-static volatile bool AlarmToggleRequested  = false;   // WebSocket (async_tcp) -> loop()
+// ─── Toggle outputs (HIGH pulse) ─────────────────────────────────────────────
+struct AlarmOutput {
+	int           idx;            // OutPort[] index
+	const char*   name;           // row text and log text
+	uint32_t      pulseMs;
+	String        value = "OFF";
+	String        style = ATT_GREY;
+	bool          pulse = false;  // pin HIGH now
+	uint32_t      start = 0;
+	volatile bool request = false;   // WebSocket (async_tcp) -> loop()
+};
 
-// WebSocket {"ALARM":"toggle"} from the button (04_WebPages.cpp).
-void RequestAlarmToggle(){ AlarmToggleRequested = true; }
+static AlarmInput  alarmIn[]  = { { IIDX_ALARM_STATUS,  "Alarm Status"  },
+                                  { IIDX_CAMERA_STATUS, "Camera Status" } };
+static AlarmOutput alarmOut[] = { { OIDX_ALARM_SWITCH,  "Switch Alarm On/Off", ALARM_TOGGLE_MS  },
+                                  { OIDX_CAMERA_SWITCH, "Camera On/Off",       CAMERA_TOGGLE_MS } };
+#define ALARM_INS   (int)(sizeof(alarmIn)  / sizeof(alarmIn[0]))
+#define ALARM_OUTS  (int)(sizeof(alarmOut) / sizeof(alarmOut[0]))
 
-// Debounced GPIO 5 (internal pull-up): LOW = contact closed = ARMED.
-static bool alarmArmed(){ return !InPort[IIDX_ALARM_STATUS].Input; }
+// Rows on the page, top to bottom.
+#define PAGE_VAR_ALARM 4
+static PageVar* AlarmList = nullptr;
+
+static bool inArmed(const AlarmInput& in){ return !InPort[in.idx].Input; }
+
+// WebSocket {"ALARM":"toggle"} / {"CAMERA":"toggle"} from the buttons (04_WebPages.cpp).
+void RequestAlarmToggle() { alarmOut[0].request = true; }
+void RequestCameraToggle(){ alarmOut[1].request = true; }
 
 // Called every 10 ms from loop(), after PinDebounce().
 void MaintainAlarm(){
-	static bool last = alarmArmed();          // level at start: no log line at boot
-	bool armed = alarmArmed();
-	if (armed != last){
-		last = armed;
-		SaveGenReport(String("Alarm Status ") + (armed ? "ARMED" : "DISARMED"));
+	static bool started = false;
+	if (!started){                                       // level at start: no log line at boot
+		started = true;
+		for (int i = 0; i < ALARM_INS; i++) alarmIn[i].last = inArmed(alarmIn[i]);
 	}
-
-	if (AlarmToggleRequested){
-		AlarmToggleRequested = false;
-		if (!AlarmPulse){
-			AlarmPulse      = true;
-			AlarmPulseStart = millis();
-			digitalWrite(OPIN_ALARM_SWITCH, HIGH);
-			OutPort[OIDX_ALARM_SWITCH].OUTStat = true;
-			SaveGenReport("Switch Alarm On/Off pressed on ALARM (" + String(ALARM_TOGGLE_MS) + " ms pulse)");
+	for (int i = 0; i < ALARM_INS; i++){
+		AlarmInput& in = alarmIn[i];
+		bool armed = inArmed(in);
+		if (armed != in.last){
+			in.last = armed;
+			SaveGenReport(String(in.name) + (armed ? " ARMED" : " DISARMED"));
 		}
 	}
-	if (AlarmPulse && millis() - AlarmPulseStart >= ALARM_TOGGLE_MS){
-		AlarmPulse = false;
-		digitalWrite(OPIN_ALARM_SWITCH, LOW);
-		OutPort[OIDX_ALARM_SWITCH].OUTStat = false;
+	for (int i = 0; i < ALARM_OUTS; i++){
+		AlarmOutput& o = alarmOut[i];
+		int pin = OutPort[o.idx].Port;
+		if (o.request){
+			o.request = false;
+			if (!o.pulse){
+				o.pulse = true;
+				o.start = millis();
+				digitalWrite(pin, HIGH);
+				OutPort[o.idx].OUTStat = true;
+				SaveGenReport(String(o.name) + " pressed on ALARM (" + String(o.pulseMs) + " ms pulse)");
+			}
+		}
+		if (o.pulse && millis() - o.start >= o.pulseMs){
+			o.pulse = false;
+			digitalWrite(pin, LOW);
+			OutPort[o.idx].OUTStat = false;
+		}
 	}
 }
 
 static void updateAlarmValues(){
-	bool armed       = alarmArmed();
-	AlarmStatus      = armed ? "ARMED" : "DISARMED";
-	AlarmStatusStyle = armed ? ATT_GREEN : ATT_GREY;
-	AlarmSwitch      = AlarmPulse ? "ON" : "OFF";
-	AlarmSwitchStyle = AlarmPulse ? ATT_GREEN : ATT_GREY;
+	for (int i = 0; i < ALARM_INS; i++){
+		bool armed = inArmed(alarmIn[i]);
+		alarmIn[i].value = armed ? "ARMED" : "DISARMED";
+		alarmIn[i].style = armed ? ATT_GREEN : ATT_GREY;
+	}
+	for (int i = 0; i < ALARM_OUTS; i++){
+		alarmOut[i].value = alarmOut[i].pulse ? "ON" : "OFF";
+		alarmOut[i].style = alarmOut[i].pulse ? ATT_GREEN : ATT_GREY;
+	}
 }
 
 // Called every 50 ms from MaintainWebPageValues(): pushes what changed.
@@ -83,11 +121,16 @@ void SendAlarmPageValues(){
 
 // -----------------------------------------------------------------------------
 // MapAlarmPage  — allocates AlarmList[].  Called from InitFileSystem().
+// Row order: Alarm Status, Switch Alarm On/Off, Camera Status, Camera On/Off.
 // -----------------------------------------------------------------------------
 void MapAlarmPage(){
 	AlarmList = new PageVar[PAGE_VAR_ALARM];
-	AlarmList[ALARM_STATUS].Var = new PageElement(&AlarmStatus, F("Alarm Status"),        "", &AlarmStatusStyle, ALARM_STATUS + ID_ALARM);
-	AlarmList[ALARM_SWITCH].Var = new PageElement(&AlarmSwitch, F("Switch Alarm On/Off"), "", &AlarmSwitchStyle, ALARM_SWITCH + ID_ALARM);
+	for (int k = 0; k < 2; k++){
+		AlarmInput&  in = alarmIn[k];
+		AlarmOutput& o  = alarmOut[k];
+		AlarmList[2 * k].Var     = new PageElement(&in.value, String(in.name), "", &in.style, ID_ALARM + 2 * k);
+		AlarmList[2 * k + 1].Var = new PageElement(&o.value,  String(o.name),  "", &o.style,  ID_ALARM + 2 * k + 1);
+	}
 }
 
 // -----------------------------------------------------------------------------
@@ -114,7 +157,8 @@ void handleAlarm(AsyncWebServerRequest *request){
 	              "text-align:center;padding:14px 6px 4px'>ALARM</div>");
 	appendHtmlBuf(PageBuf, getPageBufLen());
 	// <button>, not <input>: UpdatePage() would send it (as on HOME).
-	appendHtmlStr("<div class='btns'><button class='btn btn-bl' onclick='AlarmToggle()'>TOGGLE ALARM ON/OFF</button></div>");
+	appendHtmlStr("<div class='btns'><button class='btn btn-bl' onclick='AlarmToggle()'>TOGGLE ALARM ON/OFF</button>"
+	              "<button class='btn btn-bl' onclick='CameraToggle()'>TOGGLE CAMERA ON/OFF</button></div>");
 	appendHtmlStr(webHTMLEnd);
 	sendHtmlPage(request);
 }

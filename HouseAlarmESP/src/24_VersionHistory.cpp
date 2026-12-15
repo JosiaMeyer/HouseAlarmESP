@@ -25,6 +25,9 @@ static const char VERSION_HISTORY[] PROGMEM = R"TXT(
 - ALARM page: Alarm Status follows input GPIO 5 (internal pull-up):
   contact closed to GND = ARMED (green), open = DISARMED (grey).
   Each change is written to the General Log.
+- ALARM page: Camera Status (input GPIO 17) and Camera On/Off (output
+  GPIO 23, button TOGGLE CAMERA ON/OFF, CAMERA_TOGGLE_MS 1 second) work
+  the same as Alarm Status and Switch Alarm On/Off.
 
 0.1.9  (15 Dec 2026)
 - CHECK FOR UPDATE / INSTALL use less memory: only the two Let's Encrypt

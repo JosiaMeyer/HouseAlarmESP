@@ -223,6 +223,12 @@ inline const char webSocketScript[] PROGMEM = R"=====(
 		Socket.send(JSON.stringify({ ALARM: "toggle" }));
 	}
 
+	// ALARM button: Camera On/Off pulse (09_Alarm.cpp).
+	function CameraToggle() {
+		if (!Socket || Socket.readyState !== 1) { alert('Not connected to the device yet - try again'); return; }
+		Socket.send(JSON.stringify({ CAMERA: "toggle" }));
+	}
+
 	// SETTINGS switch: General Log on / off.  The device then tells this page to reload.
 	function LogSwitch(box) {
 		var on = box.checked;

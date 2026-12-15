@@ -140,6 +140,7 @@ void   handleReports(AsyncWebServerRequest *request);
 void   handleAlarm(AsyncWebServerRequest *request);
 void   MapAlarmPage();
 void   RequestAlarmToggle();
+void   RequestCameraToggle();
 void   MaintainAlarm();
 void   SendAlarmPageValues();
 
