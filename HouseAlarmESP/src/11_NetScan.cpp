@@ -7,8 +7,7 @@
 //
 // The scan is its own task (about a minute), so loop() and the web pages keep
 // running.  It asks every address of the own network (the own /24 at most) for
-// its MAC with ARP, then asks the devices found for a name: mDNS, NetBIOS and
-// the router's DNS.
+// its MAC with ARP.
 //
 // File format and merge rules: 11_NetScanLogic.h.  The file is read / written
 // under listLock: the scan task and SAVE on NETWORK (async_tcp) both use it.
@@ -21,7 +20,6 @@
 #include <esp_netif.h>
 #include <esp_netif_net_stack.h>
 #include <lwip/etharp.h>
-#include <lwip/sockets.h>
 
 static const char* IPLIST_FILE = "/IPAddresslist.txt";
 static const char* IPLIST_TEMP = "/IPAddresslist.tmp";
@@ -110,56 +108,6 @@ static esp_err_t arpRead(void* ctx){
 	return ESP_OK;
 }
 
-// ─── Names ───────────────────────────────────────────────────────────────────
-struct NetNames { std::string mdns, nb, group, dns; };
-
-static void sendUdp(int s, uint32_t ip, uint16_t port, const std::string& p){
-	struct sockaddr_in to = {};
-	to.sin_family = AF_INET;
-	to.sin_port = htons(port);
-	to.sin_addr.s_addr = htonl(ip);
-	sendto(s, p.data(), p.size(), 0, (struct sockaddr*)&to, sizeof(to));
-}
-
-static void askNames(const std::vector<NetRow>& rows, std::vector<NetNames>& names, uint32_t gateway){
-	int s = socket(AF_INET, SOCK_DGRAM, 0);
-	if (s < 0) return;
-	struct timeval tv = { 0, 50000 };
-	setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
-	static uint8_t buf[600];                       // only one scan runs at a time
-	const size_t STEP = 4;                         // devices asked at once
-	for (size_t first = 0; first < rows.size(); first += STEP){
-		size_t end = std::min(rows.size(), first + STEP);
-		for (int round = 0; round < 2; round++){   // UDP: ask twice
-			for (size_t i = first; i < end; i++){
-				std::string q = netPtrQuery(i + 1, rows[i].ip);
-				if (names[i].mdns.empty()){
-					sendUdp(s, 0xE00000FBUL, 5353, q);   // 224.0.0.251
-					sendUdp(s, rows[i].ip, 5353, q);
-				}
-				if (names[i].nb.empty()) sendUdp(s, rows[i].ip, 137, netNbQuery(i + 1));
-				if (names[i].dns.empty() && gateway) sendUdp(s, gateway, 53, q);
-			}
-			uint32_t t = millis();
-			while (millis() - t < 700){
-				struct sockaddr_in from = {};
-				socklen_t fl = sizeof(from);
-				int n = recvfrom(s, buf, sizeof(buf), 0, (struct sockaddr*)&from, &fl);
-				if (n < 12){ delay(1); continue; }
-				size_t id = (size_t)buf[0] << 8 | buf[1];   // the number sent with the question
-				if (id < 1 || id > rows.size()) continue;
-				NetNames& nm = names[id - 1];
-				uint32_t src = ntohl(from.sin_addr.s_addr);
-				uint16_t port = ntohs(from.sin_port);
-				if      (port == 5353 && nm.mdns.empty())                              nm.mdns = netPtrAnswer(buf, n);
-				else if (port == 53  && src == gateway && nm.dns.empty())              nm.dns  = netPtrAnswer(buf, n);
-				else if (port == 137 && src == rows[id - 1].ip && nm.nb.empty())       netNbAnswer(buf, n, nm.nb, nm.group);
-			}
-		}
-	}
-	close(s);
-}
-
 // ─── Scan task ───────────────────────────────────────────────────────────────
 static bool runScan(){
 	esp_netif_t* en = WiFi.STA.netif();
@@ -206,20 +154,10 @@ static bool runScan(){
 	// Nobody there, or WiFi lost on the way: do not mark everything "no".
 	if (found.empty() || WiFi.status() != WL_CONNECTED || ntohl((uint32_t)WiFi.localIP()) != self) return false;
 
-	std::vector<NetNames> names(found.size());
-	askNames(found, names, gw);
-	for (size_t i = 0; i < found.size(); i++){
-		NetRow& r = found[i];
-		if (r.ip == gw) r.other = "Gateway";
-		netPutName(r, names[i].mdns, "mDNS: ");
-		netPutName(r, names[i].nb,   "NetBIOS: ");
-		netPutName(r, names[i].dns,  "DNS: ");
-		if (!names[i].group.empty()) netAddOther(r, "Workgroup: " + names[i].group);
-	}
+	for (NetRow& r : found) if (r.ip == gw) r.other = "Gateway";
 	NetRow me;
 	me.ip    = self;
 	me.mac   = WiFi.macAddress().c_str();
-	me.name  = WiFiHostName().c_str();
 	me.other = "This device";
 	found.push_back(me);
 

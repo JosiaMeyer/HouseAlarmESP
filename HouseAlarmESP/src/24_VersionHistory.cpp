@@ -22,6 +22,10 @@ static const char VERSION_HISTORY[] PROGMEM = R"TXT(
   it on and once every night after midnight.  The devices are kept in
   IPAddresslist.txt (FILES) and shown in a table on NETWORK, where you can
   type your own text under "User input" and SAVE it.
+- The Name column was removed from the table and the file, and the
+  device names are no longer looked up.
+- NETWORK table: the IP address stays on one line, and the column
+  "Detected during last scan" is now a narrow "Det" column.
 
 0.1.5  (14 Dec 2026)
 - New NETWORK button between REPORTS and OTHER.  The network details
