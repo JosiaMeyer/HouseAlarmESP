@@ -10,6 +10,8 @@
 // Initialises every board I/O per the pin map in 05_ThisSystem.h:
 //   Test Output : OUTPUT, OFF at boot
 //   Test Input  : INPUT_PULLUP (OPEN = HIGH, CLOSED to GND = LOW)
+//   Alarm Switch: OUTPUT, LOW at boot;  Alarm Status (GPIO 34): INPUT, the
+//   pins 34-39 have no internal pull-up (external resistor)
 //   BOOT button : INPUT_PULLUP (05_WiFi.cpp)
 // -----------------------------------------------------------------------------
 void SetupSystemIOs()
@@ -21,7 +23,7 @@ void SetupSystemIOs()
 	}
 
 	for (int i = 0; i < InputPorts; i++){
-		pinMode(InPort[i].PinIO, INPUT_PULLUP);
+		pinMode(InPort[i].PinIO, InPort[i].PinIO >= 34 ? INPUT : INPUT_PULLUP);   // 34-39: no pull-up inside
 		InPort[i].Input = digitalRead(InPort[i].PinIO);   // start from the real level: no change logged at boot
 	}
 

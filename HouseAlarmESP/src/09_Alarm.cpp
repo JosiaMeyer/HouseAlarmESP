@@ -4,10 +4,11 @@
 // ALARM (main row, between HOME and REPORTS).  Heading ALARM, then the same
 // table as HOME:
 //   DESCRIPTIONS | INSTANT VALUES
-//   Alarm Status          ARMED / DISARMED   follows GPIO 5 (closed = ARMED)
+//   Alarm Status          ARMED / DISARMED   follows GPIO 34 (closed = ARMED)
 //   Switch Alarm On/Off   ON / OFF           + button TOGGLE ALARM ON/OFF (as on HOME)
 // Alarm Status changes are written to the General Log (not to NTFY).
-// The button only switches AlarmOn (no output pin yet; OFF after a restart).
+// TOGGLE gives a pulse on GPIO 5: HIGH (line green, ON) for ALARM_TOGGLE_MS
+// (05_ThisSystem.h), then LOW (grey, OFF).  A press during a pulse is ignored.
 // =============================================================================
 
 #include <Arduino.h>
@@ -24,13 +25,14 @@ static String   AlarmStatusStyle = ATT_GREY;
 static String   AlarmSwitch      = "OFF";
 static String   AlarmSwitchStyle = ATT_GREY;
 
-static bool          AlarmOn               = false;
+static bool          AlarmPulse            = false;   // GPIO 5 HIGH now
+static uint32_t      AlarmPulseStart       = 0;
 static volatile bool AlarmToggleRequested  = false;   // WebSocket (async_tcp) -> loop()
 
 // WebSocket {"ALARM":"toggle"} from the button (04_WebPages.cpp).
 void RequestAlarmToggle(){ AlarmToggleRequested = true; }
 
-// Debounced GPIO 5 (pull-up): LOW = contact closed = ARMED.
+// Debounced GPIO 34 (external pull-up): LOW = contact closed = ARMED.
 static bool alarmArmed(){ return !InPort[IIDX_ALARM_STATUS].Input; }
 
 // Called every 10 ms from loop(), after PinDebounce().
@@ -44,8 +46,18 @@ void MaintainAlarm(){
 
 	if (AlarmToggleRequested){
 		AlarmToggleRequested = false;
-		AlarmOn = !AlarmOn;
-		SaveGenReport(String("Alarm switched ") + (AlarmOn ? "ON" : "OFF") + " from ALARM");
+		if (!AlarmPulse){
+			AlarmPulse      = true;
+			AlarmPulseStart = millis();
+			digitalWrite(OPIN_ALARM_SWITCH, HIGH);
+			OutPort[OIDX_ALARM_SWITCH].OUTStat = true;
+			SaveGenReport("Switch Alarm On/Off pressed on ALARM (" + String(ALARM_TOGGLE_MS) + " ms pulse)");
+		}
+	}
+	if (AlarmPulse && millis() - AlarmPulseStart >= ALARM_TOGGLE_MS){
+		AlarmPulse = false;
+		digitalWrite(OPIN_ALARM_SWITCH, LOW);
+		OutPort[OIDX_ALARM_SWITCH].OUTStat = false;
 	}
 }
 
@@ -53,8 +65,8 @@ static void updateAlarmValues(){
 	bool armed       = alarmArmed();
 	AlarmStatus      = armed ? "ARMED" : "DISARMED";
 	AlarmStatusStyle = armed ? ATT_GREEN : ATT_GREY;
-	AlarmSwitch      = AlarmOn ? "ON" : "OFF";
-	AlarmSwitchStyle = AlarmOn ? ATT_GREEN : ATT_GREY;
+	AlarmSwitch      = AlarmPulse ? "ON" : "OFF";
+	AlarmSwitchStyle = AlarmPulse ? ATT_GREEN : ATT_GREY;
 }
 
 // Called every 50 ms from MaintainWebPageValues(): pushes what changed.
