@@ -173,6 +173,16 @@ just like a switch.
 version is **not isolated**: the alarm COM must connect to the ESP GND, and
 polarity matters.
 
+**Option D: 2N2222 NPN transistor (open-collector).** The same idea as the
+transistor in Option C, with a part that is easy to find. Wire GPIO → 1 kΩ →
+base, emitter → GND (and alarm COM), collector → the zone input, plus a 10 kΩ
+pull-down from the GPIO to GND. When the GPIO is HIGH, about 2.6 mA flows into
+the base and the transistor pulls the zone to COM. The 2N2222 handles 40 V and
+600 mA, far more than a zone needs. Like Option C it is **not isolated**, and
+polarity matters. TO-92 versions differ in pin order (EBC or CBE), so check
+the datasheet of the part you buy. A 2N2222 can also replace the BC547 that
+drives the Olarm relay.
+
 **Olarm On/Off** stays ON, so if it switches the Olarm's power or an input that
 carries real current, use a relay module (Option A) sized for that current.
 
