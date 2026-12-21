@@ -89,6 +89,112 @@ address. The repository must be public, with Pages serving `docs/` from `main`.
 Avoid GPIO 6–11 (flash); 34–39 are inputs only without pull-ups; 12 and 15 are
 strapping pins.
 
+## Connecting to a 12 V alarm system
+
+The ESP32 pins work at **3.3 V**. Never connect 12 V to a GPIO pin, because it
+destroys the chip. A "12 V" alarm panel also runs at about 13.8 V, and up to
+14.5 V while its battery charges, so plan every circuit for **15 V**.
+
+Before you choose a circuit, check two things in the panel's installer manual:
+
+- **Status outputs (PGM):** how does the panel signal ARMED? It can be a relay
+  contact with no voltage on it (a "dry" contact), an open-collector output that
+  switches to 0 V (COM / negative), or an output that switches to +12 V.
+- **Arm/disarm input:** most panels arm or disarm through a zone set up as a
+  **keyswitch** zone (momentary or latching), or through a PGM input. A
+  momentary keyswitch zone matches the 1-second TOGGLE pulse.
+
+The firmware expects the following. Choose circuits that keep it this way, or
+the page will show the opposite state.
+
+| Signal | GPIO | Firmware expects |
+|---|---|---|
+| Alarm Status | 5 | pin pulled **LOW** = ARMED; left open (pull-up) = DISARMED |
+| Camera Status | 17 | pin pulled **LOW** = ARMED; left open (pull-up) = DISARMED |
+| Switch Alarm On/Off | 19 | pin goes **HIGH** for the pulse (1 s) |
+| Camera On/Off | 23 | pin goes **HIGH** for the pulse (1 s) |
+| Olarm On/Off | 25 | pin **HIGH** = ON, stays on |
+
+### Inputs (alarm → ESP32): Alarm Status, Camera Status
+
+**Option A: optocoupler (recommended).** Use a PC817 or similar, or a ready-made
+"PC817 12 V to 3.3 V isolation board". The 12 V side and the ESP side share no
+wires, so spikes and wiring faults on the long alarm cables can't reach the ESP.
+It works with every PGM type.
+
+```
+ Alarm side (12 V)                         ESP side (3.3 V)
+ +12V / PGM ──[ 2.2k ]──┬──► LED anode     collector ──── GPIO 5  (internal pull-up,
+                        │   PC817                         or 10k to 3V3)
+                 1N4148 ┴ (reverse)        emitter  ──── ESP GND
+ PGM / COM ─────────────┴──► LED cathode
+```
+
+- 2.2 kΩ gives about 5 mA at 13.8 V, enough for the PC817 and only about 0.1 W
+  in the resistor.
+- The 1N4148 across the LED, cathode to the anode, protects the LED if the wires
+  are swapped.
+- For a PGM that switches to 0 V, wire +12 V (AUX) → resistor → LED → PGM. For a
+  PGM that switches to +12 V, wire PGM → resistor → LED → COM.
+- When the PGM is active, the LED is on, the transistor conducts and the GPIO
+  reads **LOW = ARMED**. This matches the firmware.
+
+**Option B: dry relay contact.** If the panel has a relay PGM, or you add a
+small 12 V relay driven by the PGM, wire the relay's normally open (NO) contact
+between the GPIO and the ESP GND. That is exactly what the firmware expects
+today. Add 1 kΩ in series and 100 nF from the GPIO to GND to filter noise on long
+wires.
+
+**Option C: voltage divider (cheapest, not isolated).** Use 12 kΩ from the PGM
+to the GPIO and 3.3 kΩ from the GPIO to GND. That gives about 3.0 V at 13.8 V,
+and a 3.3 V zener across the 3.3 kΩ adds protection. The alarm COM must connect
+to the ESP GND. This needs a +12 V-switching PGM, and the logic is **inverted**:
+12 V present reads HIGH, which the firmware shows as DISARMED. Use it only if
+you change the firmware.
+
+### Outputs (ESP32 → alarm): Switch Alarm On/Off, Camera On/Off, Olarm On/Off
+
+**Option A: relay module (simple, isolated).** The relay's NO contact goes
+across the keyswitch zone (zone input and COM, with the panel's end-of-line
+resistor wired the way the manual describes). Use a module that is
+**active-HIGH** and works from **3.3 V**. Many cheap "5 V relay modules" are
+active-LOW: they switch ON while the pin is LOW, which would arm or disarm the
+alarm at every restart. Others don't switch reliably from 3.3 V. A 1 s pulse
+gives a relay contact very little wear.
+
+**Option B: PhotoMOS solid-state relay (recommended for a keyswitch zone).** For
+example an AQY212, TLP222A or G3VM-61A1. It is silent, has no contact wear, is
+isolated, and works either way round on the zone wires. Wire GPIO → 470 Ω → LED
+anode, and LED cathode → ESP GND. The output pins go across the keyswitch zone,
+just like a switch.
+
+**Option C: optocoupler or NPN transistor (open-collector).** A PC817, or a
+2N7000 / BC547 that pulls the zone to COM. It is cheap, but the transistor
+version is **not isolated**: the alarm COM must connect to the ESP GND, and
+polarity matters.
+
+**Olarm On/Off** stays ON, so if it switches the Olarm's power or an input that
+carries real current, use a relay module (Option A) sized for that current.
+
+### Good practice for all outputs
+
+- Put a **10 kΩ pull-down** from each output GPIO to GND (or use a module that
+  has one). While the ESP32 starts or updates, its pins float for a moment, and
+  without the pull-down a relay can click and arm or disarm the alarm.
+- Keep the ESP32 and the alarm wiring in one enclosure, and run the long cables
+  only on the alarm side of the isolation.
+
+### Powering the ESP32 from the alarm panel
+
+The panel's **AUX 12 V** has battery backup, so the ESP keeps working during a
+power failure. Use a small 12 V → 5 V buck converter (for example MP1584 or
+LM2596 modules) into the board's **5V** and **GND** pins, which draws about
+1 W. This connects the ESP GND to the alarm COM, so the optocoupler inputs are
+then only protected, not isolated. If you need full isolation, use an isolated
+DC-DC converter of at least **2 W**, such as a B1205S-2W (12 V → 5 V), plus
+470 µF on its output. The Wi-Fi draws short current peaks that a 1 W converter
+can't supply.
+
 ## Building the firmware yourself
 
 ```
