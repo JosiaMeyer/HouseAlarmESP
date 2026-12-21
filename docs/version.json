@@ -1,5 +1,5 @@
 {
   "version": "0.1.10",
   "bin": "firmware/housealarmesp.bin",
-  "notes": "ALARM page: Alarm/Camera status inputs, Alarm/Camera pulse and Olarm On/Off outputs"
+  "notes": "ALARM page: each row shows Input or Output and its GPIO pin"
 }
