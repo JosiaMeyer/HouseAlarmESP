@@ -1,5 +1,5 @@
 {
-  "version": "0.1.11",
+  "version": "0.1.12",
   "bin": "firmware/housealarmesp.bin",
-  "notes": "ALARM page: each row shows Input or Output and its GPIO pin"
+  "notes": "ABOUT page reloads itself when the device is back after an install"
 }
