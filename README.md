@@ -200,6 +200,12 @@ can't supply.
 The options above show what is possible. This section is the wiring for this
 alarm system:
 
+The KiCad schematic `Hardware/AlarmInterface/AlarmInterface.kicad_sch`
+(also as `AlarmInterface.pdf`, with the parts list in
+`AlarmInterface_BOM.csv`) shows this build, with all its components marked
+FITTED. It also shows the alternative options from above, marked DNP (do not
+populate).
+
 - **Status to the ESP:** a PGM output on the alarm panel switches a **relay**.
   That relay's **C / NO / NC** contacts are free (dry: no voltage from the
   panel on them) and go to the ESP as its input.
