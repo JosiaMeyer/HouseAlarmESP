@@ -17,6 +17,11 @@
 static const char* VH_FILE = "/VersionHistory.txt";
 
 static const char VERSION_HISTORY[] PROGMEM = R"TXT(
+0.1.11  (21 Dec 2026)
+- ALARM page: each row shows Input or Output and its GPIO pin in
+  brackets, e.g. "Alarm Status (Input GPIO 5)",
+  "Olarm On/Off (Output GPIO 25)".
+
 0.1.10  (15 Dec 2026)
 - ALARM page: new button TOGGLE ALARM ON/OFF (like the one on HOME).
   Each press gives a pulse on output GPIO 19: Switch Alarm On/Off shows
@@ -31,9 +36,6 @@ static const char VERSION_HISTORY[] PROGMEM = R"TXT(
 - ALARM page: Olarm On/Off (output GPIO 25, button TOGGLE OLARM ON/OFF):
   each press switches it ON (green) or OFF (grey) and it stays so;
   OFF after a restart.  Each switch is logged.
-- ALARM page: each row shows Input or Output and its GPIO pin in
-  brackets, e.g.
-  "Alarm Status (Input GPIO 5)", "Olarm On/Off (Output GPIO 25)".
 
 0.1.9  (15 Dec 2026)
 - CHECK FOR UPDATE / INSTALL use less memory: only the two Let's Encrypt
