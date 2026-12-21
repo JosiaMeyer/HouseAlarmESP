@@ -278,6 +278,40 @@ that as one keyswitch press.
   safe. If the panel misses a press, make it longer. For the camera output it
   is `CAMERA_TOGGLE_MS`.
 
+### PhotoMOS relays: TLP222A and AQY212EH compared
+
+Either part can be used for U2 and U3 in the schematic. They have the same
+DIP-4 pin layout: 1 = LED +, 2 = LED −, 3 and 4 = output. The datasheets are in
+`docs/datasheets/`:
+
+- `TLP222A_Toshiba_datasheet.pdf` (Toshiba, revision 2002-04-25)
+- `AQY21xEH_AQY212EH_Panasonic_datasheet.pdf` (Panasonic GU-E family,
+  ASCTB126E 2012-01; the AQY212EH is the 60 V part)
+
+| Item | TLP222A (Toshiba) | AQY212EH (Panasonic) | Needed here |
+|---|---|---|---|
+| Type | Photorelay, 1 Form A (normally open) | PhotoMOS, 1 Form A (normally open) | Normally open |
+| Package | DIP-4 | DIP-4 (AQY212EHA = surface mount) | DIP-4 for the schematic footprint |
+| Output voltage, max | 60 V | 60 V (peak AC / DC) | Zone voltage, about 12–14 V |
+| Output current, max | 500 mA | 550 mA continuous, 1.5 A peak (100 ms) | A few mA for a zone input |
+| On resistance | 1 Ω typical, 2 Ω max | 0.85 Ω typical, 2.5 Ω max | Low enough for any zone |
+| LED current to switch on | 1.6 mA typical, **3 mA max** | 1.2 mA typical, **3 mA max** | About 4 mA from GPIO 19/23 through 470 Ω |
+| Recommended LED current | 5–25 mA | 5–10 mA | 470 Ω gives about 4 mA; use 330 Ω (about 6 mA) for more margin |
+| LED forward voltage | 1.15 V typical (10 mA) | 1.25 V typical, 1.5 V max | Fine for 3.3 V |
+| LED current, absolute max | 50 mA | 50 mA | About 4 mA |
+| Turn-on / turn-off time | 0.8 ms / 0.1 ms typical | 1 ms / 0.05 ms typical | Much faster than the 1 s pulse |
+| Off-state leakage | 1 µA max | 1 µA max | Too small for a zone to notice |
+| Isolation, input to output | 2,500 Vrms | 5,000 V AC (reinforced) | Both isolate the ESP from the alarm |
+| Operating temperature | −40 to +85 °C | −40 to +85 °C | Indoor alarm box |
+| Availability | Toshiba lists it as **end of life** | In production | Prefer the AQY212EH for new builds |
+
+**Choice:** both work in this circuit. The **AQY212EH** is the better buy: it
+is still in production, has more isolation and slightly lower on resistance.
+With 470 Ω the LED gets about 4 mA, which is above the 3 mA both parts need
+to switch, but below the 5 mA both makers recommend. For extra margin you can
+use **330 Ω** for R8 and R10, giving about 6 mA, which is still well within
+what an ESP32 pin can supply.
+
 ### 3. Steps to put it into use
 
 1. **Program the panel** (installer menu):
