@@ -21,6 +21,10 @@ static const char VERSION_HISTORY[] PROGMEM = R"TXT(
 - ALARM page: each row shows Input or Output and its GPIO pin in
   brackets, e.g. "Alarm Status (Input GPIO 5)",
   "Olarm On/Off (Output GPIO 25)".
+- ABOUT page: after INSTALL FROM GITHUB (or GO BACK) the status said
+  "restarting" and kept saying so, although the device had restarted.
+  The page now waits for the device to come back and reloads itself,
+  so it shows the new Installed Firmware.
 
 0.1.10  (15 Dec 2026)
 - ALARM page: new button TOGGLE ALARM ON/OFF (like the one on HOME).

@@ -280,4 +280,15 @@ void appendFwUpdateBlock(){
 		appendHtmlStr("</button></div>");
 	}
 	appendHtmlStr("<div style='font-size:12px;color:#475569;text-align:center;margin:6px 0'>To see what changed in each version, go to the FILES page and view <b>VersionHistory.txt</b>.</div>");
+	// After INSTALL / GO BACK the status says "... restarting".  The page itself
+	// is not reloaded by the device, so it kept showing the old version and
+	// "restarting" after the device was long back up (0.1.11).  Wait 8 s, then
+	// ask the device every 3 s; as soon as it answers, reload the page.
+	appendHtmlStr("<script>(function(){var w=0;setInterval(function(){"
+	              "var s=document.getElementById('FWSTAT');"
+	              "if(w||!s||s.textContent.indexOf('restarting')<0)return;w=1;"
+	              "s.textContent+=' (page reloads when the device is back)';"
+	              "setTimeout(function t(){fetch('/about',{cache:'no-store'})"
+	              ".then(function(r){if(r.ok)location.reload();else setTimeout(t,3000);})"
+	              ".catch(function(){setTimeout(t,3000);});},8000);},1000);})();</script>");
 }
