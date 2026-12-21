@@ -184,68 +184,6 @@ carries real current, use a relay module (Option A) sized for that current.
 - Keep the ESP32 and the alarm wiring in one enclosure, and run the long cables
   only on the alarm side of the isolation.
 
-### Wiring chosen for this installation
-
-The panel's status outputs are **dry contacts** (relay contacts with no voltage
-on them). Arm/disarm uses a zone set up as a **momentary keyswitch**, driven by a
-**1-second pulse**.
-
-**Status inputs: wire the dry contact directly (Input Option B).** A dry contact
-is already isolated from the panel, so no optocoupler is needed.
-
-```
- Panel status relay                         ESP32
-  C (common) ──────────────────────────────  GND
-  NO ────────[ 1k ]───────────┬────────────  GPIO 5  (Alarm Status)
-                              ├──[ 2.2k ]──  3V3     (extra pull-up)
-                              └──[ 100n ]──  GND
-```
-
-- Use the contact that **closes when the system is ARMED**. That is usually C
-  and NO, when the relay pulls in on arm. Closed reads LOW, which shows ARMED.
-  If your panel's relay works the other way round, use C and NC.
-- The **2.2 kΩ pull-up** gives the contact about 1.5 mA. The ESP's internal
-  pull-up gives only about 0.07 mA, which is too little for many relay contacts
-  to make reliable contact, and too weak for a long cable.
-- The **1 kΩ and 100 nF** filter spikes picked up on the cable. Keep the cable
-  short, or use twisted pair. For runs longer than about 10 m, use the
-  optocoupler circuit instead.
-- Camera Status (GPIO 17) is wired the same way.
-- GPIO 5 is a strapping pin. If it is held LOW while the ESP starts (when the
-  system is armed), this only changes an SDIO timing setting that this project
-  doesn't use, so the ESP still starts normally.
-
-**Arm/disarm outputs: use a PhotoMOS relay across the keyswitch zone (Output
-Option B).**
-
-```
- ESP32                         AQY212EH / TLP222A                Panel
- GPIO 19 ──[ 470R ]──┬── 1 LED +         out 4 ─────────────  Zone Z (keyswitch)
-                     │                                         (EOL resistor as the
-         10k pull-down                                          panel manual shows)
-                     │
- GND ────────────────┴── 2 LED -         out 3 ─────────────  Zone COM
-```
-
-- The PhotoMOS takes the place of the keyswitch, so wire it, and the
-  end-of-line resistor, exactly as the panel manual shows for a keyswitch.
-- 470 Ω gives about 4 mA, and the AQY212 or TLP222A needs only about 3 mA to
-  switch on.
-- The **10 kΩ pull-down** keeps the zone from triggering while the ESP restarts
-  or updates.
-- The 1-second pulse is `ALARM_TOGGLE_MS` in `05_ThisSystem.h`. Most panels need
-  a keyswitch to be closed for about 0.3–0.5 s, so 1 s is safe. If the panel
-  misses a press, make it longer.
-- Camera On/Off (GPIO 23) is wired the same way, if the camera system also has
-  a momentary input.
-
-**Olarm On/Off (GPIO 25)** stays ON. Choose its circuit once you know what it
-switches: a PhotoMOS for a signal input, or an active-HIGH relay module for
-power.
-
-**Parts per connection:** 2 status inputs × (1 kΩ, 2.2 kΩ, 100 nF), and
-2 keyswitch outputs × (AQY212EH or TLP222A, 470 Ω, 10 kΩ).
-
 ### Powering the ESP32 from the alarm panel
 
 The panel's **AUX 12 V** has battery backup, so the ESP keeps working during a
@@ -256,6 +194,109 @@ then only protected, not isolated. If you need full isolation, use an isolated
 DC-DC converter of at least **2 W**, such as a B1205S-2W (12 V → 5 V), plus
 470 µF on its output. The Wi-Fi draws short current peaks that a 1 W converter
 can't supply.
+
+## How it is implemented for this alarm system
+
+The options above show what is possible. This section is the wiring for this
+alarm system:
+
+- **Status to the ESP:** a PGM output on the alarm panel switches a **relay**.
+  That relay's **C / NO / NC** contacts are free (dry: no voltage from the
+  panel on them) and go to the ESP as its input.
+- **Arm/disarm from the ESP:** the ESP sends a **1-second pulse** to a zone on
+  the alarm panel. The panel reads that zone, set up as a **momentary
+  keyswitch** zone, and arms or disarms at each pulse.
+
+```
+ Alarm panel                                         ESP32
+ PGM ──► relay coil     relay C / NO ──[input]──►   GPIO 5  Alarm Status   (Input)
+ Zone (keyswitch) ◄──[PhotoMOS output]──────────    GPIO 19 Switch Alarm   (Output, 1 s pulse)
+```
+
+Camera Status (GPIO 17) and Camera On/Off (GPIO 23) are wired the same way if
+the camera system works like this too.
+
+### 1. Status input: relay contact → GPIO 5 (Input Option B)
+
+The relay contacts carry no voltage from the panel, so they can go straight to
+the ESP. No optocoupler is needed: the relay itself separates the panel from
+the ESP.
+
+```
+ Relay (switched by the PGM)                 ESP32
+  C ─────────────────────────────────────────  GND
+  NO ────────[ 1k ]───────────┬──────────────  GPIO 5  (Alarm Status)
+                              ├──[ 2.2k ]────  3V3     (extra pull-up)
+                              └──[ 100 nF ]──  GND
+```
+
+- **NO or NC?** The firmware shows **ARMED when the contact is closed**. Use
+  the contact that is closed while the system is armed:
+  - if the PGM switches the relay **on** when armed, use **C and NO**;
+  - if the PGM switches the relay **off** when armed, use **C and NC**.
+- **2.2 kΩ pull-up:** gives the contact about 1.5 mA. The ESP's internal
+  pull-up gives only about 0.07 mA, which is too little for many relay contacts
+  to make reliable contact, and too weak for a long cable.
+- **1 kΩ and 100 nF:** filter spikes picked up on the cable. Keep the cable
+  short, or use twisted pair. For runs longer than about 10 m, use the
+  optocoupler circuit (Input Option A) instead.
+- **Relay coil:** if the relay is a separate relay and not a ready-made relay
+  module, put a 1N4007 diode across its coil (cathode to the + side). It stops
+  the voltage spike when the PGM switches the coil off.
+- GPIO 5 is a strapping pin. If it is held LOW while the ESP starts (when the
+  system is armed), this only changes an SDIO timing setting that this project
+  doesn't use, so the ESP still starts normally.
+
+### 2. Arm/disarm output: GPIO 19 → 1-second pulse → zone (Output Option B)
+
+A **PhotoMOS** solid-state relay takes the place of a keyswitch on the zone.
+While GPIO 19 is HIGH (1 s), its output closes the zone, and the panel reads
+that as one keyswitch press.
+
+```
+ ESP32                          AQY212EH / TLP222A                 Alarm panel
+ GPIO 19 ──[ 470R ]──┬── 1 LED +          out 4 ──────────────  Zone Z
+                   [ 10k ]                                       (EOL resistor as the
+ GND ────────────────┴── 2 LED -          out 3 ──────────────  Zone COM   manual shows)
+```
+
+- Wire the PhotoMOS output, and the zone's end-of-line (EOL) resistor, exactly
+  as the panel's installer manual shows for a keyswitch. The PhotoMOS works
+  either way round on the zone wires.
+- **470 Ω:** gives about 4 mA, and the AQY212EH or TLP222A needs only about
+  3 mA to switch on.
+- **10 kΩ pull-down:** keeps the zone from triggering while the ESP restarts or
+  updates, so a restart can never arm or disarm the alarm.
+- **Pulse length:** set by `ALARM_TOGGLE_MS` in `05_ThisSystem.h` (1000 ms).
+  Most panels need a keyswitch to be closed for about 0.3–0.5 s, so 1 s is
+  safe. If the panel misses a press, make it longer. For the camera output it
+  is `CAMERA_TOGGLE_MS`.
+
+### 3. Steps to put it into use
+
+1. **Program the panel** (installer menu):
+   - set the PGM to switch the relay when the system is **armed**;
+   - set the zone used by the ESP as a **momentary keyswitch** zone, with the
+     EOL resistor the panel uses.
+2. **Wire the status input** (section 1) and check the ALARM page: arm the
+   panel by keypad, and *Alarm Status (Input GPIO 5)* should show **ARMED**.
+   Disarm it, and it should show **DISARMED**. If it shows the opposite, move
+   the wire from NO to NC (or NC to NO).
+3. **Wire the arm/disarm output** (section 2). Press **TOGGLE ALARM ON/OFF** on
+   the ALARM page: the panel should arm, and Alarm Status should change to
+   ARMED a moment later. Press it again to disarm.
+4. Check the **General Log**: every press ("Switch Alarm On/Off pressed on
+   ALARM") and every status change ("Alarm Status ARMED / DISARMED") is
+   recorded.
+
+**Parts for alarm and camera:**
+- for each of the 2 status inputs: 1 kΩ, 2.2 kΩ, 100 nF (and a 1N4007 if the
+  relay is a separate relay);
+- for each of the 2 pulse outputs: an AQY212EH or TLP222A, 470 Ω, 10 kΩ.
+
+**Olarm On/Off (GPIO 25)** stays switched ON. Its circuit depends on what it
+controls: a PhotoMOS for a signal input, or an active-HIGH relay module for
+power.
 
 ## Building the firmware yourself
 
