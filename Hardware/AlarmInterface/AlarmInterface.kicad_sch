@@ -2,7 +2,7 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "70390f8a-3181-4ad9-b791-623c8d30a769")
+	(uuid "5b3c3edb-04cc-43ac-a613-035e4b503979")
 	(paper "A3")
 	(title_block
 		(title "HouseAlarmESP - 12 V alarm interface")
@@ -5192,6 +5192,380 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x02"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x02"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x02_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector_Generic:Conn_01x04"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x04"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x04_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "POWER: alarm AUX 12 V -> 5 V"
 		(exclude_from_sim no)
@@ -5203,7 +5577,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9e5657d3-a459-4b0a-997d-cc01838ae687")
+		(uuid "bf4133c2-7e39-4848-9fac-68c9affe071a")
 	)
 	(text "FITTED. Or use a ready-made LM2596 / MP1584 5 V buck\nmodule instead of U1, L1, D2, C1, C2."
 		(exclude_from_sim no)
@@ -5214,7 +5588,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "10e51eea-32ce-4fcc-86b7-7adc1bcd6d05")
+		(uuid "78af7d0a-4f58-402a-af02-5963dcfe0f93")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -5224,7 +5598,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cdd95e03-d9e6-4c2b-9ad3-9035aa854c72")
+		(uuid "986a07b1-9538-4aa8-b259-2b5fd2d2e6e1")
 		(property "Reference" "J1"
 			(at 38.64 57 0)
 			(effects
@@ -5269,14 +5643,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "cfb45250-4444-44c6-811e-0f3810040e1f")
+			(uuid "da36c11c-b796-4513-9ca2-74943ba60d05")
 		)
 		(pin "2"
-			(uuid "04740c01-5e1a-48ff-b69c-b010ae2fbee8")
+			(uuid "574e7e1b-7c70-414d-ad59-ad129af3a925")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "J1")
 					(unit 1)
 				)
@@ -5291,7 +5665,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "77febfd3-6ece-4a38-823d-4f9a75457e47")
+		(uuid "bad463b3-af80-4a2b-9583-c2d84202e882")
 		(property "Reference" "F1"
 			(at 53.34 58.1 90)
 			(effects
@@ -5336,14 +5710,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "608f180c-6d0b-4f31-830f-2fb76ac9a480")
+			(uuid "3d7abbaf-8d09-47e9-ab69-0f846291dee5")
 		)
 		(pin "2"
-			(uuid "e89fef25-10e2-40b6-948f-c7c16487d871")
+			(uuid "f9cb14a3-c173-43dc-9a1a-012c2b8b5015")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "F1")
 					(unit 1)
 				)
@@ -5358,7 +5732,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "48dcbe6a-2c60-4587-8730-679809093629")
+		(uuid "ee383382-1807-4e4a-a057-324c8af586f5")
 		(property "Reference" "D1"
 			(at 63.5 55.7 0)
 			(effects
@@ -5403,14 +5777,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "1ac075d7-e587-428d-aa0a-afaf212d353e")
+			(uuid "ede3b14b-2cd8-4dd1-ab48-f7f80e563a10")
 		)
 		(pin "2"
-			(uuid "e400ab00-9080-4867-b4c0-0b2b3f5bca41")
+			(uuid "ca681e43-8d46-4c40-9102-935481b4df9e")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "D1")
 					(unit 1)
 				)
@@ -5425,7 +5799,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7aa08858-cda1-4402-8a87-52ff324de199")
+		(uuid "b7c9ce52-a613-49f2-b6b8-bdd09e42a01e")
 	)
 	(wire
 		(pts
@@ -5435,7 +5809,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7bcbd23a-fe44-4abd-83bf-f8f9fb81847c")
+		(uuid "96c8c3e8-af9e-45da-b180-51024698ecf7")
 	)
 	(wire
 		(pts
@@ -5445,7 +5819,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1da02467-13b6-40f8-8243-59860bfe6e41")
+		(uuid "eaed0994-5bc0-4c12-9902-fad630fe90b9")
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
@@ -5455,7 +5829,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b5222663-4ada-47d4-a6b6-d29b0cf0e28d")
+		(uuid "7227d55f-98cb-4b7d-8625-9949db5e9c1d")
 		(property "Reference" "C1"
 			(at 65.14 63.8 0)
 			(effects
@@ -5500,14 +5874,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "4bf4853a-852c-4b05-8247-46ff7e7f7bea")
+			(uuid "263eb004-d7cd-4f43-a492-51df9325e262")
 		)
 		(pin "2"
-			(uuid "146b49c4-2ce1-4a6d-ac83-0f16ea0ad1ea")
+			(uuid "b2cf5d7b-0df1-4c10-8501-cbd5a441a3f1")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "C1")
 					(unit 1)
 				)
@@ -5522,7 +5896,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5256f752-ad6d-41cf-b19d-4e6a96148fd0")
+		(uuid "48c4078e-e47c-49eb-9439-41f1dfe42690")
 		(property "Reference" "U1"
 			(at 96.64 55.5 0)
 			(effects
@@ -5567,23 +5941,23 @@
 			)
 		)
 		(pin "1"
-			(uuid "b928fc92-f8d0-419e-ab14-43a123323ffd")
+			(uuid "d985ff55-9202-4438-bd9c-cf3472d02561")
 		)
 		(pin "2"
-			(uuid "17972cbd-c469-450e-8e4b-74c6b24abf69")
+			(uuid "4e20172a-335d-457f-b5d0-8fef7ebb149c")
 		)
 		(pin "3"
-			(uuid "a2ffa217-4203-4869-ab84-4348c174bf55")
+			(uuid "6020ee22-d408-4232-9181-102cb5229e39")
 		)
 		(pin "4"
-			(uuid "ffb5cd1d-b947-4d4d-aef5-516d9b28c9ba")
+			(uuid "439683cf-39cb-4f0f-8ffc-002a786e2593")
 		)
 		(pin "5"
-			(uuid "d749abf3-1d86-4160-994c-f1aaea75b462")
+			(uuid "1a7c6a35-7b52-4f63-abab-a118ef69c4d0")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "U1")
 					(unit 1)
 				)
@@ -5598,13 +5972,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bf1197a2-4c12-420f-9fc1-587a2dc19a4e")
+		(uuid "3c9258a6-1244-495d-a12f-5491ec9969e5")
 	)
 	(junction
 		(at 71.12 60.96)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "64f909ea-ce22-471c-91c0-357d7a58a02b")
+		(uuid "56d52461-5ffc-45a2-ac96-76b9b7a5be27")
 	)
 	(wire
 		(pts
@@ -5614,7 +5988,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5591beef-9749-4b7d-9cd6-51058f22d2e7")
+		(uuid "d2f32bc8-4e01-49b8-b83e-071d66cd7930")
 	)
 	(wire
 		(pts
@@ -5624,7 +5998,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "49f56a33-436f-4540-9420-b4bd30eef04d")
+		(uuid "5a0a347a-16b0-4396-b9f2-193eb5ccec66")
 	)
 	(symbol
 		(lib_id "power:+12V")
@@ -5634,7 +6008,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "b0ec7572-0be9-4c09-832f-ca06d7905a77")
+		(uuid "73a44ab0-59f3-4f2e-9501-6fca28c10996")
 		(property "Reference" "#PWR1"
 			(at 71.12 45.2 0)
 			(hide yes)
@@ -5680,11 +6054,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "8acc44f1-0b5e-49d5-9e85-c69c430e748f")
+			(uuid "6aa474a6-61f0-4eb7-93a3-1250d31baa88")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR1")
 					(unit 1)
 				)
@@ -5695,7 +6069,7 @@
 		(at 71.12 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "49caf88b-2e31-4ca3-a30f-02eba43085a0")
+		(uuid "84a25a00-5d96-4b82-a3e0-ead03a3cd049")
 	)
 	(wire
 		(pts
@@ -5705,7 +6079,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "75bb89c1-fcb9-47a2-9533-28251350a720")
+		(uuid "508dde8f-b92d-4e60-80d9-4656c86a6a9f")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -5715,7 +6089,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "1e02b98b-28ff-467b-8d76-633f464d1a25")
+		(uuid "7ee34d0e-0e70-4d45-a384-b69f08c0e850")
 		(property "Reference" "#FLG1"
 			(at 78.74 47.74 0)
 			(hide yes)
@@ -5761,11 +6135,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "11da3986-111c-45d6-8ad0-4660366ffbf5")
+			(uuid "c099d7ee-5c1a-40b5-8407-aaed1b687161")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#FLG1")
 					(unit 1)
 				)
@@ -5780,7 +6154,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "a603f475-d092-454f-9f0c-c08312ba2939")
+		(uuid "44e40301-159a-4134-9f8b-87c3353781f7")
 		(property "Reference" "#PWR2"
 			(at 71.12 62.98 0)
 			(hide yes)
@@ -5826,11 +6200,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "98e0a8d1-9f00-4d21-a66d-ede933cda60e")
+			(uuid "7b38618c-9478-4d49-b229-73e54baf2905")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR2")
 					(unit 1)
 				)
@@ -5845,7 +6219,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3182f4c2-bfe1-4f2f-8179-240f9ff24105")
+		(uuid "6351bb92-3c54-4603-8fc7-eebfe1ec9b40")
 	)
 	(wire
 		(pts
@@ -5855,7 +6229,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f329cadd-390c-46bf-871a-578762e9e948")
+		(uuid "a77f8822-ed52-4baf-8117-229a6628e669")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5865,7 +6239,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "aee42d12-b77d-402e-bf91-349259cad9c1")
+		(uuid "ad1aa052-f4dd-403a-9ef1-d1e2f99ff4a6")
 		(property "Reference" "#PWR3"
 			(at 48.26 65.52 0)
 			(hide yes)
@@ -5911,11 +6285,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "d893ad3f-1843-4c3c-862f-fabbc5da6790")
+			(uuid "778af476-24f3-4cb0-be2e-daaba2143144")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR3")
 					(unit 1)
 				)
@@ -5930,7 +6304,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "92ef9f43-516c-4155-9d44-101816950915")
+		(uuid "568f9e42-0efc-428a-98a1-6850373ffb94")
 		(property "Reference" "#FLG2"
 			(at 35.56 65.52 0)
 			(hide yes)
@@ -5976,11 +6350,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "16ea13b4-19e5-4a3b-a85a-9b358019f3b4")
+			(uuid "aaf9ab9d-98d1-49a3-aa8d-eae6d2ae3e4a")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#FLG2")
 					(unit 1)
 				)
@@ -5995,13 +6369,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "30f667ff-86df-4258-83f8-46d815aaafb7")
+		(uuid "403e4f5a-35a5-473d-9945-eaa95cd3938a")
 	)
 	(junction
 		(at 48.26 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8e8970d7-4a4b-4663-be44-e702a73625d7")
+		(uuid "7e96a455-45d5-4582-8cc3-4c3c1fc5df33")
 	)
 	(wire
 		(pts
@@ -6011,7 +6385,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bafaac67-4255-4694-8a8c-cdacd7b3efac")
+		(uuid "4adf2f3b-f410-47e5-8f64-87c8adeaf178")
 	)
 	(wire
 		(pts
@@ -6021,7 +6395,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "665b6c0d-4479-4c8e-92dd-1fd909ff914b")
+		(uuid "7fe97ed1-5153-4079-8161-2a2d8accd0b9")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6031,7 +6405,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "62c93ed0-dce3-462e-bf09-edb03af1ea57")
+		(uuid "88f62118-45b5-4a4a-aaa7-a8caa9c09a2f")
 		(property "Reference" "#PWR4"
 			(at 76.2 65.52 0)
 			(hide yes)
@@ -6077,11 +6451,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "9da2a48b-4fc9-492b-9399-c816e566785a")
+			(uuid "e0f15c52-c9fe-462e-9244-3fc43c99961e")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR4")
 					(unit 1)
 				)
@@ -6096,7 +6470,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "7aaf8496-5933-4f96-94af-f2b407c8883d")
+		(uuid "1dfd508b-dd70-421d-b01b-9d51a1221fc1")
 		(property "Reference" "#PWR5"
 			(at 91.44 65.52 0)
 			(hide yes)
@@ -6142,11 +6516,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "bfb61a95-aac2-4505-9c98-224e4fca210d")
+			(uuid "d2740f3c-255c-4e80-ab21-6ae78f568270")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR5")
 					(unit 1)
 				)
@@ -6161,7 +6535,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "837c8e70-2626-440f-b51e-360e986e0ee6")
+		(uuid "3d4f92b9-c104-440f-8d5f-ab9690e6fd47")
 	)
 	(symbol
 		(lib_id "Diode:1N5822")
@@ -6171,7 +6545,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1d884ca3-e897-47a8-b0c0-e6b6f91bab1b")
+		(uuid "d18b6e75-1fd5-40b8-9c7d-8dccdce78a98")
 		(property "Reference" "D2"
 			(at 103.64 68.9 90)
 			(effects
@@ -6216,14 +6590,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "bf7ea60f-d24d-4a46-887c-b488e1f2b7dd")
+			(uuid "68b389c4-4c13-410b-ac79-239cdfa8de7e")
 		)
 		(pin "2"
-			(uuid "98b41f0f-fdd2-4b5c-84bc-664a774abcdd")
+			(uuid "d759bc1e-3a49-4e52-9c69-d82e3411cb5c")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "D2")
 					(unit 1)
 				)
@@ -6238,7 +6612,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "194e936d-0b16-482f-9e7d-1f9a2debcb51")
+		(uuid "023fa2b4-afe5-4e17-9957-a01f3d62733e")
 		(property "Reference" "#PWR6"
 			(at 109.22 68.06 0)
 			(hide yes)
@@ -6284,11 +6658,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "7f1b94a8-f7d0-4209-841e-a594aacc9a5e")
+			(uuid "39b6fc1d-c8ac-4a32-a43d-4a63c9939ec3")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR6")
 					(unit 1)
 				)
@@ -6303,7 +6677,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e6faebac-b0f0-49c2-8c90-bc0382309e81")
+		(uuid "3c208c44-7be6-4786-8b24-ed75f9716624")
 		(property "Reference" "L1"
 			(at 115.57 63.3 90)
 			(effects
@@ -6348,14 +6722,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "ff5cd0dc-9cb2-46c3-afd4-d72b60b4451e")
+			(uuid "3fed5f22-f344-4e46-ac2e-8a21373c5328")
 		)
 		(pin "2"
-			(uuid "cbc5558f-1a82-4e80-bf9d-bd80646395aa")
+			(uuid "6717a010-a5a6-4179-b424-5f595815e5f1")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "L1")
 					(unit 1)
 				)
@@ -6370,13 +6744,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "076a8aa4-9e3a-465c-a9d9-c66a7306e72a")
+		(uuid "ddd11ea5-c7df-4eff-b818-e430ffd2d582")
 	)
 	(junction
 		(at 109.22 66.04)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4260bccd-b85e-4e82-ac71-76bdcf6d8987")
+		(uuid "47e47146-c1ed-4082-af30-9b8f8810c1bd")
 	)
 	(wire
 		(pts
@@ -6386,7 +6760,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d6572135-8590-4358-bf66-e72cef882554")
+		(uuid "745e1ac8-3288-4e22-8d41-a7f8437ebd79")
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
@@ -6396,7 +6770,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e76da81a-d462-4ceb-8072-14792afdcc5e")
+		(uuid "ff4d5fcc-7315-4c0e-bcfc-f88c4830c247")
 		(property "Reference" "C2"
 			(at 127.46 68.58 0)
 			(effects
@@ -6443,14 +6817,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "68e1b856-c8b4-4822-8fe3-ffdf4fe024cb")
+			(uuid "575c99b8-d0ae-4278-b7fd-4afc2f7cb8fc")
 		)
 		(pin "2"
-			(uuid "36c251cb-4871-407e-99c0-35db66960697")
+			(uuid "884f7512-daad-4580-8551-f980e51257a4")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "C2")
 					(unit 1)
 				)
@@ -6465,7 +6839,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "8604bf85-eaff-4eea-9a25-a70c5c80714a")
+		(uuid "efe4c759-655c-4031-9c20-25f282d1185f")
 		(property "Reference" "#PWR7"
 			(at 124.46 68.06 0)
 			(hide yes)
@@ -6511,11 +6885,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "f34e074d-6b49-400b-90f8-4f3edd69183b")
+			(uuid "a8ec8dab-a0bb-42b3-90fd-eaef8fc80608")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR7")
 					(unit 1)
 				)
@@ -6530,7 +6904,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a656083f-9fc7-4bbb-874c-243e9eed85dc")
+		(uuid "2945448e-ab3f-4a64-9ae7-e53a09a81816")
 	)
 	(wire
 		(pts
@@ -6540,13 +6914,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8a8abfae-d8bf-4a29-a638-b2b1c474cfd8")
+		(uuid "7a6658a6-9831-4f67-a424-4f18c353d35e")
 	)
 	(junction
 		(at 124.46 66.04)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e83f9cf4-6a3b-4ba9-84d9-d903ad43c71e")
+		(uuid "7e4d3d3e-4ca1-4caf-81c0-8c7142b76ddc")
 	)
 	(wire
 		(pts
@@ -6556,7 +6930,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c602eea9-19d1-4cf3-bbe7-5f1343e21f6e")
+		(uuid "8ff2441d-b1fa-4c87-ad9e-b0eccd78ef8d")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -6566,7 +6940,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "3e701bdf-0157-43ce-964d-ae533cbf7f12")
+		(uuid "74953dfd-0aa8-425d-b2da-a71de7b73947")
 		(property "Reference" "#PWR8"
 			(at 134.62 60.44 0)
 			(hide yes)
@@ -6612,11 +6986,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "278019e1-840c-4048-857f-c8970674cd39")
+			(uuid "4bd457e3-fd88-48e0-804c-a03af5896dbe")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR8")
 					(unit 1)
 				)
@@ -6631,7 +7005,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "146e0f63-e1f9-4ab2-967f-2459fc5b4dd0")
+		(uuid "47d8a0d6-e18a-4b6f-8734-7d83d3c2e371")
 		(property "Reference" "#FLG3"
 			(at 147.32 60.44 0)
 			(hide yes)
@@ -6677,11 +7051,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "da9e0008-1435-4a5c-8a0b-1423e2b12acd")
+			(uuid "31d90e5a-32e5-4699-9739-0182ec143d91")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#FLG3")
 					(unit 1)
 				)
@@ -6696,7 +7070,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "19f3d344-7c9a-4d49-87fc-1af5b6644575")
+		(uuid "6b735033-1e41-46f2-88ae-627369f595cc")
 	)
 	(text "TO THE ESP32 DevKit"
 		(exclude_from_sim no)
@@ -6708,7 +7082,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "86a52098-8914-48bd-9280-7a2738db06da")
+		(uuid "4f461bc2-29d1-4cf4-9f88-490719bfca47")
 	)
 	(text "Short wires or a 1x8 header to the DevKit pins."
 		(exclude_from_sim no)
@@ -6719,7 +7093,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "e6bbdd7c-ff1b-465a-a9e1-d4959ec74831")
+		(uuid "e6289262-3ed0-4524-b74b-293228af436c")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x08")
@@ -6729,7 +7103,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b10714d2-708c-4e8f-8cb2-52c965e3c17a")
+		(uuid "bf0d3925-07f5-4092-ba99-419a5eea4fb3")
 		(property "Reference" "J2"
 			(at 193.58 53.5 0)
 			(effects
@@ -6774,32 +7148,32 @@
 			)
 		)
 		(pin "1"
-			(uuid "54989f07-12c6-4e09-ac65-a9b7445e80ba")
+			(uuid "2288a560-23fe-4b8a-a02a-7f73f93eca04")
 		)
 		(pin "2"
-			(uuid "7a8a7cb0-c878-442c-81d5-0b64d7c63b24")
+			(uuid "2b0a606d-6234-4f12-b855-249c5dda937b")
 		)
 		(pin "3"
-			(uuid "2b3a4ea8-7e63-40fc-9628-24022f4d310d")
+			(uuid "fce707a9-b2b8-421d-a658-6b27be1a178c")
 		)
 		(pin "4"
-			(uuid "3a1a4195-9631-4790-94ec-00557a8830e7")
+			(uuid "852013e4-536f-43cb-a5d5-b0fe1a095904")
 		)
 		(pin "5"
-			(uuid "e9515ea7-2e2e-4952-b1b9-a64b1e2b3caf")
+			(uuid "c68b0b2f-ba0d-42f3-9572-76e763f912fd")
 		)
 		(pin "6"
-			(uuid "74cb6753-f4ba-4b14-9d4b-60d81f2c37a8")
+			(uuid "688f23de-06a9-4c7f-9658-b99d0bbb2def")
 		)
 		(pin "7"
-			(uuid "ad6bf699-5bd8-4528-9e19-4d1b09f09fa6")
+			(uuid "ddb4c98f-82aa-47a2-b7ae-5f1e89581af8")
 		)
 		(pin "8"
-			(uuid "2405110e-c8bd-4c16-96ad-e07ddad37b21")
+			(uuid "6dc8fc3d-ad9f-4213-9b7d-3e9a94141984")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "J2")
 					(unit 1)
 				)
@@ -6814,7 +7188,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0d3f3ccb-34bf-4ca0-ba2f-50cf4fec48eb")
+		(uuid "a7511821-154b-443b-9a68-e180c41363a2")
 	)
 	(label "ALARM_STATUS_GPIO5"
 		(at 182.88 55.88 180)
@@ -6824,7 +7198,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "fc07b1b9-660f-4725-aafc-b0a06d2a319b")
+		(uuid "54898552-fccb-4516-a243-e2ef7f7dbd27")
 	)
 	(wire
 		(pts
@@ -6834,7 +7208,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3d52dcc1-07d0-4def-9fc9-05d427fb8e84")
+		(uuid "0da1591e-7131-4af9-a06d-d6597890885c")
 	)
 	(label "CAMERA_STATUS_GPIO17"
 		(at 182.88 58.42 180)
@@ -6844,7 +7218,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "9b8044dc-ec96-4ed7-8c3b-95847e1504b8")
+		(uuid "c3487ba8-32b3-41f0-8bad-10887976f5f4")
 	)
 	(wire
 		(pts
@@ -6854,7 +7228,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "325e7203-8f52-4059-bd93-a6068a8b721d")
+		(uuid "3523d091-a8e1-4ef1-9493-738001f0109b")
 	)
 	(label "ALARM_PULSE_GPIO19"
 		(at 182.88 60.96 180)
@@ -6864,7 +7238,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "57836772-d24a-4bea-b612-1a48a1d1fd47")
+		(uuid "b99b66b4-8211-4872-b57c-23f09c4d252f")
 	)
 	(wire
 		(pts
@@ -6874,7 +7248,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "69e99e77-fa76-415c-8498-5ad0f192e6a9")
+		(uuid "03227a01-0477-4b68-92ae-d79ed39e5b49")
 	)
 	(label "CAMERA_PULSE_GPIO23"
 		(at 182.88 63.5 180)
@@ -6884,7 +7258,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e9e12b20-271d-4cb3-a5a8-5771b3609c00")
+		(uuid "b1edb088-b9f7-449c-82c5-e3f99dc8c787")
 	)
 	(wire
 		(pts
@@ -6894,7 +7268,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dc7ff840-33b5-4604-800c-8a5ad936ea91")
+		(uuid "d81d4982-320c-4efd-99e7-d4d75c702d5f")
 	)
 	(label "OLARM_OUT_GPIO25"
 		(at 182.88 66.04 180)
@@ -6904,7 +7278,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e7cf2f55-8b11-4da0-b400-46de96ee9a8a")
+		(uuid "7bd26600-0d39-4c1e-bc72-1d7d09772029")
 	)
 	(wire
 		(pts
@@ -6914,7 +7288,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a84d066e-adab-460a-8f57-5f4a3f18aaf1")
+		(uuid "2defe3cc-a5d2-44c8-8a28-ffc5caaf2238")
 	)
 	(wire
 		(pts
@@ -6924,7 +7298,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5be70f53-cce9-40c9-a104-1a6446feb850")
+		(uuid "b2aacc82-c38c-4d82-a69d-d2a1dc78ea44")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -6934,7 +7308,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "987074e4-ba3c-4489-b796-e37a5f452b02")
+		(uuid "f2b514f7-6328-421c-888a-c4da474c67d2")
 		(property "Reference" "#PWR9"
 			(at 172.72 75.68 0)
 			(hide yes)
@@ -6980,11 +7354,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "7abbafee-e873-4516-9a77-0e0525518414")
+			(uuid "34596b9b-70ab-43fd-8bbe-4095bbf70517")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR9")
 					(unit 1)
 				)
@@ -6999,7 +7373,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "092cb5c0-5bbe-4f58-891f-3664f79931f2")
+		(uuid "6003ca77-174c-4e37-b13b-c3727566405d")
 	)
 	(wire
 		(pts
@@ -7009,7 +7383,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "11034e91-3f69-45c3-aba3-c5104ae4c47e")
+		(uuid "dad509c0-6a94-4ba1-bbf7-3c1203ae909d")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -7019,7 +7393,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "d9770de6-dae7-4ddb-b8fa-b7288cf2c0dd")
+		(uuid "ac54d67e-e4ef-4912-94ea-17651db310ba")
 		(property "Reference" "#PWR10"
 			(at 180.34 75.68 0)
 			(hide yes)
@@ -7065,11 +7439,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "c1fafd24-71b2-4997-93cc-7fff5c4a0987")
+			(uuid "f067c921-233d-419f-b780-071988e5f4e5")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR10")
 					(unit 1)
 				)
@@ -7084,7 +7458,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "433eafa9-5bdc-4bbb-ac99-4756f974ec95")
+		(uuid "5bc26474-1bfa-4a9b-8fa2-30a080585478")
 	)
 	(wire
 		(pts
@@ -7094,7 +7468,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f3cf47f2-3561-4723-bdb2-1ec4726fa550")
+		(uuid "3f42309d-efbc-4235-8be6-8b6c72dce5e0")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7104,7 +7478,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "c2a55a51-ddb7-4f62-8d38-f0ef6da6060a")
+		(uuid "68d9b176-7b87-4f94-98cb-f0ab1f1c0d64")
 		(property "Reference" "#PWR11"
 			(at 187.96 75.68 0)
 			(hide yes)
@@ -7150,11 +7524,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "852b2801-648a-48fb-8612-23c2830926e3")
+			(uuid "53b4a9eb-b852-41ce-a760-9a1c186d8576")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR11")
 					(unit 1)
 				)
@@ -7170,7 +7544,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "a5db1be2-f431-427e-bac5-c8e8fb710328")
+		(uuid "6aa97007-de61-4214-a55d-c124207b8780")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -7180,7 +7554,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "053b6e15-aad4-4feb-8623-2198cc031907")
+		(uuid "58eda47a-350b-4ceb-b26b-914814b056cd")
 		(property "Reference" "#PWR12"
 			(at 139.7 80.76 0)
 			(hide yes)
@@ -7226,11 +7600,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b8bcc017-1e76-4d8b-8994-b851e17a5181")
+			(uuid "1cf6e4fc-b28f-49ba-9504-0b0ae9f793ef")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR12")
 					(unit 1)
 				)
@@ -7245,7 +7619,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "12ddf9cc-a716-4177-9c1a-bfe6256a0cdb")
+		(uuid "20820b25-0a64-4d45-8db6-434e29468e92")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -7255,7 +7629,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "8454a5fd-a96a-484b-aeb1-0ef275a2e386")
+		(uuid "2450925f-d0c0-46d9-b9e8-c2d36f22294d")
 		(property "Reference" "#FLG4"
 			(at 149.86 80.76 0)
 			(hide yes)
@@ -7301,11 +7675,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "0a3e5e49-36f0-4b77-9346-9d8ad5b7fba8")
+			(uuid "705b8d5c-0b77-4036-9df7-e5b68d31e88a")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#FLG4")
 					(unit 1)
 				)
@@ -7322,7 +7696,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "de8e46ce-55ab-4ecb-923b-eed3a8541c23")
+		(uuid "13a1bcf3-ba17-4ca4-b6f6-effe7cb835d2")
 	)
 	(text "Output Option A - FITTED - relay, stays on / off\nRelay contacts C / NO / NC switch what the Olarm needs.\nGPIO HIGH = transistor on = relay on."
 		(exclude_from_sim no)
@@ -7333,7 +7707,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "7bb1bf38-18d4-4403-9ac7-0e6fde67eb19")
+		(uuid "c104a39e-ea36-4b14-9abf-8f8d285c29d7")
 	)
 	(label "OLARM_OUT_GPIO25"
 		(at 299.72 91.44 180)
@@ -7343,7 +7717,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "cb5f19cf-492b-4492-aa99-c055e37fe1eb")
+		(uuid "962bd4bb-c749-4141-8073-05d395fa1ce9")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -7353,7 +7727,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "953f3536-a85a-4b4c-8ec2-34c12d44c9af")
+		(uuid "7b089fd3-4ef3-4eb3-837e-42a01ce654dd")
 		(property "Reference" "R1"
 			(at 307.34 89.14 90)
 			(effects
@@ -7398,14 +7772,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "4c08753f-477a-4387-9052-854b13df81ab")
+			(uuid "447dca6a-2a21-47ee-8d5f-ebfad64c6070")
 		)
 		(pin "2"
-			(uuid "436b2053-1808-4aae-a553-88b8a2f84b1f")
+			(uuid "ba1c5e4d-7db0-4757-805c-3d0ec539807b")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R1")
 					(unit 1)
 				)
@@ -7420,7 +7794,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5083a55c-9baa-4a9a-b107-be6794285cfc")
+		(uuid "1660db41-2f73-4c88-b8bd-8dd3e05d315e")
 	)
 	(wire
 		(pts
@@ -7430,7 +7804,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "34b904eb-baf0-435e-9248-a5d4a9dab549")
+		(uuid "12d5fa59-2b81-495a-b1fc-9abaf2513c8a")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -7440,7 +7814,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "36889f0c-543f-4a30-a2bf-32d7863ac8c3")
+		(uuid "2c2e0049-a44b-40f1-80ac-24c4c90f68e9")
 		(property "Reference" "R2"
 			(at 317.96 93.98 0)
 			(effects
@@ -7487,14 +7861,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c99232d-bdaf-4892-983c-1adc3def4b53")
+			(uuid "0e8dbb4e-ab0e-4a3d-8cdb-2542cb4be5f4")
 		)
 		(pin "2"
-			(uuid "71f397ee-510f-4685-a82d-cb28f8634f5d")
+			(uuid "d8a629f4-3b20-431d-a869-bbe827eb6b3e")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R2")
 					(unit 1)
 				)
@@ -7509,7 +7883,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "30293838-2149-4e12-96c7-0a77ca4b3b0e")
+		(uuid "1a1e813b-ef2a-4855-bca2-f181d5a041e0")
 		(property "Reference" "#PWR13"
 			(at 314.96 93.46 0)
 			(hide yes)
@@ -7555,11 +7929,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "37556691-0166-480e-a68a-6a67bd07e7eb")
+			(uuid "6e87f0e3-3662-4e66-b02f-06c621b36603")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR13")
 					(unit 1)
 				)
@@ -7570,7 +7944,7 @@
 		(at 314.96 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "626c0f2f-4381-43a1-a816-04375d0bbc1b")
+		(uuid "34e50ad9-1c8e-471f-92a2-860a8f73740e")
 	)
 	(symbol
 		(lib_id "Transistor_BJT:BC547")
@@ -7580,7 +7954,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d0d8bb57-0261-4b1e-8f65-4a0caeeb2513")
+		(uuid "ddabff4e-5eda-4ab1-8d43-6c821b3e32e9")
 		(property "Reference" "Q1"
 			(at 329.72 90.17 0)
 			(effects
@@ -7625,17 +7999,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "3cdddaff-9df1-47d1-ae56-2aa65dd10379")
+			(uuid "b148053d-7661-4835-b226-3c2f25784a32")
 		)
 		(pin "2"
-			(uuid "926d0575-d641-4b34-a07c-39785c72f3fd")
+			(uuid "4c908405-fa47-4628-9d8a-3902c262e85d")
 		)
 		(pin "3"
-			(uuid "bc4682bd-0722-4bab-877b-da0005aa0339")
+			(uuid "b15a1049-7d83-4eb5-9e40-abf10a1d2b63")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "Q1")
 					(unit 1)
 				)
@@ -7650,7 +8024,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cd83be52-1ad1-4939-8af6-1c0de90cad9c")
+		(uuid "253485c8-a024-4dc8-869f-a5edf4c24197")
 	)
 	(wire
 		(pts
@@ -7660,7 +8034,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1867f060-1223-4bea-b314-5836275b8a14")
+		(uuid "f8e5dffa-9f59-49c5-87f0-317e13913c1b")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7670,7 +8044,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "663118e9-a0fe-4707-870b-38b4e62ce1b0")
+		(uuid "c67ea98a-4d11-42b1-b431-fad9129ae1d3")
 		(property "Reference" "#PWR14"
 			(at 325.12 93.46 0)
 			(hide yes)
@@ -7716,11 +8090,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "79588efe-f29d-4cbe-a13c-2c912949e94d")
+			(uuid "d59bac9d-ccdd-4316-bd16-67fafe3e5444")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR14")
 					(unit 1)
 				)
@@ -7735,7 +8109,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "10a35453-da99-4346-8228-ec35a5ac7173")
+		(uuid "983b7ec0-57c5-4eb0-9522-a754b58ccbf9")
 		(property "Reference" "K1"
 			(at 307.72 77.44 0)
 			(effects
@@ -7780,23 +8154,23 @@
 			)
 		)
 		(pin "11"
-			(uuid "901800bf-df31-4340-ae19-b6c05653ac48")
+			(uuid "2e0f04fc-9aea-43d6-8ba7-7ba483eaa968")
 		)
 		(pin "12"
-			(uuid "158de448-003f-4f66-b0fe-e7518dd0fd87")
+			(uuid "10f23d91-8055-4324-90b7-fcac4cc92adf")
 		)
 		(pin "14"
-			(uuid "cf542982-049b-444b-931e-a6e7f4db68f3")
+			(uuid "940a897f-2d2e-44d3-953a-24d1cab34283")
 		)
 		(pin "A1"
-			(uuid "345e38fa-6012-4f78-95b3-93afbee9ca3b")
+			(uuid "08a609de-051e-4540-8d03-d168e6dafe6d")
 		)
 		(pin "A2"
-			(uuid "573a07d9-c0c5-4024-a63d-89065c5f17dc")
+			(uuid "7413fbeb-bb62-4ab1-9095-72e7f52cdb4f")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "K1")
 					(unit 1)
 				)
@@ -7811,7 +8185,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b69c1f8a-cc07-4365-bdd9-19829266460e")
+		(uuid "6fdd0c8b-bcc9-4838-8c16-f5eb8ca5efe7")
 	)
 	(wire
 		(pts
@@ -7821,7 +8195,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0b8994fa-02f4-4410-827c-17213b03d441")
+		(uuid "ec0dfdd8-4f7d-4a68-b588-d6ba6955419f")
 	)
 	(wire
 		(pts
@@ -7831,13 +8205,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8ed2b15b-db9d-4539-a7f3-fa7f325e8fe4")
+		(uuid "86f72468-0a17-4781-96f8-69b40b0ae619")
 	)
 	(junction
 		(at 330.2 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b2dce790-f349-4079-824e-096b1efc4388")
+		(uuid "9cdad79e-8bcd-4b16-b432-2aca1e4c2f24")
 	)
 	(wire
 		(pts
@@ -7847,7 +8221,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b0a0acf3-d6e5-48a1-a24e-3c566c209736")
+		(uuid "967dde19-ee59-43a2-a1fc-f95b05f53d8c")
 	)
 	(wire
 		(pts
@@ -7857,13 +8231,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c4a39b2b-b137-4906-a6e1-e2833544d94a")
+		(uuid "51b3ea9a-8046-4a17-9156-a5210ca40c7a")
 	)
 	(junction
 		(at 330.2 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "fe4261f5-b128-4072-adfc-2584823588af")
+		(uuid "c9bec0a0-6632-41d3-8cd0-1e415dad924c")
 	)
 	(symbol
 		(lib_id "Diode:1N4007")
@@ -7873,7 +8247,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e0f68dae-61d7-4d7f-8de1-be7a5c4068d2")
+		(uuid "63f33e77-1dad-4bb7-94d1-21ff9442c47a")
 		(property "Reference" "D3"
 			(at 323.72 71.14 90)
 			(effects
@@ -7918,14 +8292,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "c70c03ea-6662-4c7e-bd20-1f6d75268f59")
+			(uuid "a0c77744-8f0c-4ebf-9280-97cb969211c6")
 		)
 		(pin "2"
-			(uuid "00db9084-aefb-41ab-830f-dc072dfb832a")
+			(uuid "eb47b6d6-86af-43c0-ab83-49857209dac7")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "D3")
 					(unit 1)
 				)
@@ -7940,7 +8314,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c3e602ad-33f9-49c5-95ab-bab430bf49bf")
+		(uuid "bb93662d-9291-40b0-a5e9-b408730e1c15")
 	)
 	(wire
 		(pts
@@ -7950,7 +8324,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9f696601-0cd0-402b-b342-6fc320ecc97d")
+		(uuid "58507fdd-567c-470f-8dd3-90ac0d4e2a2e")
 	)
 	(wire
 		(pts
@@ -7960,7 +8334,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2061880e-2888-40c7-a14b-66888c8f19d1")
+		(uuid "e76f4040-c329-44f0-b0d7-e06023b50c82")
 	)
 	(symbol
 		(lib_id "power:+12V")
@@ -7970,7 +8344,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "5e4e0d31-e26f-4232-90fc-581f1037e49a")
+		(uuid "a2e81d25-48d1-4cf7-9d9a-b17537ac5a6c")
 		(property "Reference" "#PWR15"
 			(at 330.2 55.36 0)
 			(hide yes)
@@ -8016,11 +8390,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "1ab9626e-c0a7-479e-8036-45ec86bee36a")
+			(uuid "0deac665-b58d-45b2-9a76-65ff40a7a547")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR15")
 					(unit 1)
 				)
@@ -8035,7 +8409,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7e06624b-1af0-4bc0-b0e4-676d1ab66df5")
+		(uuid "1974dbb9-bad7-4e16-b10b-e690f76251af")
 		(property "Reference" "J3"
 			(at 363.22 67.44 0)
 			(effects
@@ -8080,17 +8454,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "f124f3d0-77c7-4c17-bf96-59c2c928c7e3")
+			(uuid "f9cb28a5-53c9-415e-84eb-03db2c13284c")
 		)
 		(pin "2"
-			(uuid "7186f545-52f0-4b40-aac4-4431d2a1457b")
+			(uuid "dc989b54-62a3-4439-9f40-d6b47dee0eb0")
 		)
 		(pin "3"
-			(uuid "dc66542d-a9a3-48b1-ac8c-00d249a7a036")
+			(uuid "b50ffea9-ba2e-41c9-914a-26803f20d72e")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "J3")
 					(unit 1)
 				)
@@ -8105,7 +8479,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b25779e9-87d9-477e-b7de-f1b039a9bf58")
+		(uuid "532fa8b2-40d3-4963-9970-c19ffff14157")
 	)
 	(wire
 		(pts
@@ -8115,7 +8489,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "988d26f5-bf19-41b1-bcfc-ea8b096c4fd3")
+		(uuid "07d2230f-2ca3-41d5-aabd-8b69a98993a0")
 	)
 	(wire
 		(pts
@@ -8125,7 +8499,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3cca2a0f-a412-41ff-96ae-b541ce96cd0c")
+		(uuid "e2dc362c-fc6b-410b-a8db-daccb2066777")
 	)
 	(wire
 		(pts
@@ -8135,7 +8509,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "529276cf-36a8-4350-9aff-ba5d9b412753")
+		(uuid "d0e5a5b0-0ed5-4b90-8963-718a69f16cb1")
 	)
 	(wire
 		(pts
@@ -8145,7 +8519,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a04817d8-cb11-4d64-b3a4-4e2d33859fe6")
+		(uuid "dee9c7ec-4bc3-4542-b019-6504829e3efa")
 	)
 	(wire
 		(pts
@@ -8155,7 +8529,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ff580ae6-6cee-41f4-8fea-63cc0e1aba59")
+		(uuid "a4f8b4f5-7254-434d-a0be-89946718d2e0")
 	)
 	(wire
 		(pts
@@ -8165,7 +8539,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "594a7cd0-f909-40d4-ba80-1294ac0862c9")
+		(uuid "84bf5bab-c1f2-42a6-b27b-b4ace665bf58")
 	)
 	(wire
 		(pts
@@ -8175,7 +8549,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cb691dfd-ebe4-436d-82e8-fa3ea08f5ef8")
+		(uuid "598f0934-84f4-4477-a1be-09665db53e22")
 	)
 	(wire
 		(pts
@@ -8185,7 +8559,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "753dcd3f-4d18-469e-bb51-b97329762a27")
+		(uuid "09030d68-69cf-444c-8fed-b400ec2cd5fd")
 	)
 	(wire
 		(pts
@@ -8195,7 +8569,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7c740358-573c-4a18-b907-4576d7c858f1")
+		(uuid "8d709cd4-8e5a-4c37-b5a4-8a1c007144f7")
 	)
 	(wire
 		(pts
@@ -8205,7 +8579,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "33cc7919-8a6d-41e4-9fd9-5d40da5c70a2")
+		(uuid "1e351b2b-5a34-4194-acca-eae5f5b6454d")
 	)
 	(wire
 		(pts
@@ -8215,7 +8589,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3b365ed8-6668-4334-9307-9ae480f0c506")
+		(uuid "8a24d906-a422-4b89-a1c0-7fede0943210")
 	)
 	(text "INPUT: ALARM STATUS (GPIO 5)"
 		(exclude_from_sim no)
@@ -8227,7 +8601,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "6c50d08d-976a-424a-a74e-b9edd35c6664")
+		(uuid "d7cc411b-0575-4a7c-86dc-133b49879bcb")
 	)
 	(text "Input Option B - FITTED - relay contact\nUse the contact that is CLOSED when armed:\nPGM on when armed -> C + NO\nPGM off when armed -> C + NC"
 		(exclude_from_sim no)
@@ -8238,7 +8612,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "49f0fd3c-7a4f-4e0f-9915-1cf824c8eef8")
+		(uuid "d0048057-758d-414d-8dd1-15772f5e4b23")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -8248,7 +8622,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ed2f23c0-a184-414b-8b31-19b6777e37dc")
+		(uuid "6f309168-ccef-4ebf-a551-e801000f3ad1")
 		(property "Reference" "J4"
 			(at 41.18 135.74 0)
 			(effects
@@ -8293,14 +8667,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "f8747bf8-bba2-426b-af51-0faff3d257a5")
+			(uuid "41deea17-678f-425a-8890-b62e466278d3")
 		)
 		(pin "2"
-			(uuid "1c2b6160-ce8d-441b-ad8b-2ec3d70d7c51")
+			(uuid "13f775e9-6867-44e8-bde8-80404623bfd2")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "J4")
 					(unit 1)
 				)
@@ -8315,7 +8689,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "559ce8cc-d023-4a89-96fd-769211dc510d")
+		(uuid "99b526d3-ca6d-49a3-bcb3-519a60c98c7f")
 	)
 	(wire
 		(pts
@@ -8325,7 +8699,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "729564ee-a9e0-4113-9462-ce17ae4bd264")
+		(uuid "6e253529-b507-4a68-95f1-f9b3c98176ac")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8335,7 +8709,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "05c1ff3d-f8a9-417b-a797-ca9e589b68d9")
+		(uuid "4724d2b2-8e37-4ff7-a1ce-567c2e9b6c72")
 		(property "Reference" "#PWR16"
 			(at 50.8 141.72 0)
 			(hide yes)
@@ -8381,11 +8755,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "dbb482f6-18b5-4e2d-a23e-86c323c5588f")
+			(uuid "c143bbd4-0f28-42f7-8a07-1ef6304e1cf8")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR16")
 					(unit 1)
 				)
@@ -8400,7 +8774,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4ecb3ffa-0cb1-4a3b-b2d2-24d2c2dfefa4")
+		(uuid "3cd5804a-ce5e-4b73-af70-fcd5d34add2d")
 		(property "Reference" "R3"
 			(at 63.5 137.4 90)
 			(effects
@@ -8445,14 +8819,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "ea0596da-eefd-4a3e-8ab3-d406f019ae9f")
+			(uuid "c96cc22c-1416-4101-879a-30752010ab15")
 		)
 		(pin "2"
-			(uuid "2e622ae0-fbec-478c-b5d8-3aef5b80714d")
+			(uuid "e03279ad-b44d-4b2b-82b8-190f429675f9")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R3")
 					(unit 1)
 				)
@@ -8467,7 +8841,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0f9d62da-c2b7-4d13-a934-d0b35427af8b")
+		(uuid "f312a24f-8019-4412-89fe-e9d9521410f0")
 	)
 	(wire
 		(pts
@@ -8477,7 +8851,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "172af868-b7c0-4cc6-989a-b98f5a07145a")
+		(uuid "82f0fa25-d283-449b-a6c3-2aa2eeb56ffe")
 	)
 	(wire
 		(pts
@@ -8487,7 +8861,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f0af1e16-a800-4f26-bbd9-ddc0a7daea31")
+		(uuid "054bc586-7fd4-4353-99e9-b4d279e9c114")
 	)
 	(wire
 		(pts
@@ -8497,19 +8871,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3a8fa412-aa97-433b-bf48-20afe5a851e9")
+		(uuid "d643499a-0063-4647-b0cf-6ee7a33b06f0")
 	)
 	(junction
 		(at 73.66 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4737321a-7e85-40e4-b219-c1ce656e6028")
+		(uuid "3112232c-638e-4897-a920-b1297ad958d2")
 	)
 	(junction
 		(at 78.74 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a7eef148-b145-4fef-a864-c1bec76d7aef")
+		(uuid "040f94d0-63c7-4a03-afb3-640f1ef414d8")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -8519,7 +8893,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ae647b88-f89d-4613-b3a9-9d5b88fe5a8c")
+		(uuid "c6fa6adb-233e-4148-933c-ab2749e89a47")
 		(property "Reference" "R4"
 			(at 76.66 130.81 0)
 			(effects
@@ -8566,14 +8940,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "d9e37965-43cd-4741-9ab4-1a90f684d5f7")
+			(uuid "44a8915a-603b-41a4-a9ae-d82a74bed8ff")
 		)
 		(pin "2"
-			(uuid "acaf3fc4-b82e-45ac-bada-b49f32f2a245")
+			(uuid "b5ff1b46-b799-44cb-bc61-51cac28c8a3b")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R4")
 					(unit 1)
 				)
@@ -8588,7 +8962,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "1815d205-c45b-40e1-9caf-45866f955a1d")
+		(uuid "74356012-8c67-497e-ac2a-2efc7bea3141")
 		(property "Reference" "#PWR17"
 			(at 73.66 122.67 0)
 			(hide yes)
@@ -8634,11 +9008,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "9dd66b39-3845-4ba6-aa16-b8f81e1d400c")
+			(uuid "2f5ba482-6fd4-43b5-a644-785c81241fbd")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR17")
 					(unit 1)
 				)
@@ -8653,7 +9027,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2809330d-8381-4920-a7a2-0d82b98e9f2e")
+		(uuid "299acbc7-4a2e-4d7f-a07c-c2f82d6b07a0")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -8663,7 +9037,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "361ec15a-d67f-4ccd-9cca-48d8ea6c3983")
+		(uuid "896567dc-b805-46f2-84ec-ea55a1f61801")
 		(property "Reference" "C3"
 			(at 81.74 142.24 0)
 			(effects
@@ -8710,14 +9084,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "5d057a56-ea51-4db6-8463-274d15ed6df6")
+			(uuid "27f925f0-e453-4c73-a8c8-f4618e1fb20b")
 		)
 		(pin "2"
-			(uuid "9d045f99-c780-4b9c-9642-ac98948543a7")
+			(uuid "9bdca940-0055-48c9-9d97-dab5156225b5")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "C3")
 					(unit 1)
 				)
@@ -8732,7 +9106,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "c60ab795-16f0-4164-b5c6-eeff1fdb6750")
+		(uuid "85c53270-8459-4de0-95bd-583f3103ada7")
 		(property "Reference" "#PWR18"
 			(at 78.74 141.72 0)
 			(hide yes)
@@ -8778,11 +9152,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "88099332-3485-4384-b926-5e22e299e747")
+			(uuid "d7b77c93-a7c3-4ce1-b701-b4d6c0cfb951")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR18")
 					(unit 1)
 				)
@@ -8797,7 +9171,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d9d9643b-b07e-492b-8b6e-99a920ad1876")
+		(uuid "861b2e9b-d991-4b4d-8866-bbfd73fb47e1")
 	)
 	(text "INPUT: CAMERA STATUS (GPIO 17)"
 		(exclude_from_sim no)
@@ -8809,7 +9183,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "713547a5-2535-4404-bb51-5b7caaae08a8")
+		(uuid "d00e6b0f-0f12-4d6e-ac7c-09710355293e")
 	)
 	(text "Input Option B - FITTED - relay contact\nSame as Alarm Status."
 		(exclude_from_sim no)
@@ -8820,7 +9194,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "487b04fe-51c6-4b14-80a0-cc0c26d483be")
+		(uuid "6aa6ee15-dd6a-4069-b18c-c257edd98aa2")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -8830,7 +9204,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "047cd612-25b1-4373-9af6-9b766b64cc27")
+		(uuid "37b14edf-9532-4519-a12b-c9e36fbf89db")
 		(property "Reference" "J5"
 			(at 130.08 135.74 0)
 			(effects
@@ -8875,14 +9249,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "b50b63d7-2930-4529-9fcf-3b2f603b80c5")
+			(uuid "39e126b8-d738-47e6-b39f-273ee02551cf")
 		)
 		(pin "2"
-			(uuid "85e42ef6-119d-4514-a2a2-0db1d9fa6f37")
+			(uuid "386dc231-1ad8-4da3-9874-b89c63428a6d")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "J5")
 					(unit 1)
 				)
@@ -8897,7 +9271,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "014443e0-ff46-4eb3-b1a5-5e811e477dab")
+		(uuid "01973e03-06c6-4e9c-bbf2-683a85408b5a")
 	)
 	(wire
 		(pts
@@ -8907,7 +9281,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d114a11e-4714-4c39-9902-c136096ac88b")
+		(uuid "10881355-4a02-4abf-a546-e613dc8bc2b7")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8917,7 +9291,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "f17b240b-d11a-402d-a4f0-203642bf5b34")
+		(uuid "bb1db7bb-c6a8-4669-a344-2ebba84e92de")
 		(property "Reference" "#PWR19"
 			(at 139.7 141.72 0)
 			(hide yes)
@@ -8963,11 +9337,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b26d44fd-a7ec-45f9-9af4-5ca4b40d038d")
+			(uuid "e05356b6-3c11-4562-9c8c-ff3a6a0b46ea")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR19")
 					(unit 1)
 				)
@@ -8982,7 +9356,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "41c64df8-a6a5-4124-bbbf-bf712cafb8aa")
+		(uuid "09c38129-61bc-4dbd-a2fa-0c91c8d40a9f")
 		(property "Reference" "R5"
 			(at 152.4 137.4 90)
 			(effects
@@ -9027,14 +9401,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "4f748c75-5114-4270-81df-1db7c5eb36cb")
+			(uuid "a630bb73-5a94-4291-9929-3831793d4527")
 		)
 		(pin "2"
-			(uuid "67d222a4-755e-4c9c-a497-90b4b889f0e4")
+			(uuid "50abbd46-8c77-40db-9efe-a2c76314c183")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R5")
 					(unit 1)
 				)
@@ -9049,7 +9423,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "25e85fb1-24eb-4ff1-b973-1fa54896acc6")
+		(uuid "3edc8fa1-897a-4f7d-9cb8-b3d458a0a82e")
 	)
 	(wire
 		(pts
@@ -9059,7 +9433,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6d8dde56-01bb-481f-b569-173474b8ec39")
+		(uuid "01cb32df-313d-4274-ad6c-a13841923859")
 	)
 	(wire
 		(pts
@@ -9069,7 +9443,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4211577b-8030-4aa1-a14e-6a3de1d9e95d")
+		(uuid "b4505f9f-228f-4620-9a5b-f781ab5fbb2a")
 	)
 	(wire
 		(pts
@@ -9079,19 +9453,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "05da6630-efba-4c93-8e8a-9866ff914c06")
+		(uuid "ac74b2f1-ad37-4404-8156-c6bf52156325")
 	)
 	(junction
 		(at 162.56 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b415d81a-fd11-4641-b1cb-02f43d644bbd")
+		(uuid "76872881-2479-4d5d-b910-b767e7775b17")
 	)
 	(junction
 		(at 167.64 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c1cff7da-290a-4d28-9359-434e6f7b222d")
+		(uuid "3617640c-910a-4968-a484-fd60369369f0")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -9101,7 +9475,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a6a8d896-6521-436e-b2fe-40d5caa8f2b0")
+		(uuid "a7338ce3-5b67-436c-be75-da4b9b252bc6")
 		(property "Reference" "R6"
 			(at 165.56 130.81 0)
 			(effects
@@ -9148,14 +9522,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "a32d89cb-1597-4f35-9163-1622cb9f5045")
+			(uuid "b14456b5-3ec5-430e-b395-182187b32fd2")
 		)
 		(pin "2"
-			(uuid "06d84925-025d-4f12-a2a1-2e082e2a35b3")
+			(uuid "dd1bf153-2ef4-4499-a029-7e403fc01357")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R6")
 					(unit 1)
 				)
@@ -9170,7 +9544,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "c5f52542-79db-4e00-9500-95615ee47527")
+		(uuid "37b7c083-9981-4747-9749-aa31a51869e9")
 		(property "Reference" "#PWR20"
 			(at 162.56 122.67 0)
 			(hide yes)
@@ -9216,11 +9590,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "e6b8c676-39f3-496e-a128-2130e1948865")
+			(uuid "2348e2e3-0a13-459f-8ee9-c45cd60526a5")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR20")
 					(unit 1)
 				)
@@ -9235,7 +9609,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "15e241f0-26e1-49f1-ab15-c84078b289a7")
+		(uuid "d407ea36-d882-4784-9860-d392d69fe51c")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -9245,7 +9619,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7e57c285-1216-403d-81d8-a145c5f33f0d")
+		(uuid "5b78828c-4cd9-4bcb-8f72-ff59e64a7354")
 		(property "Reference" "C4"
 			(at 170.64 142.24 0)
 			(effects
@@ -9292,14 +9666,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "9cca27f4-d5f4-4e24-8c6e-ca8c874a7604")
+			(uuid "643d8cbe-d205-463e-a099-dc590b642ed8")
 		)
 		(pin "2"
-			(uuid "81a495f3-d627-49a5-80da-d7da39df1b0e")
+			(uuid "5908912a-acdb-4d46-a801-f74568008905")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "C4")
 					(unit 1)
 				)
@@ -9314,7 +9688,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "a7bc3a0a-91c7-45f9-99e2-bde509203fbc")
+		(uuid "ae065f19-ce78-4440-bd7f-d2c739794521")
 		(property "Reference" "#PWR21"
 			(at 167.64 141.72 0)
 			(hide yes)
@@ -9360,11 +9734,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "0ff92659-e98e-4fdd-a898-2afe2d20a433")
+			(uuid "fdabe041-193b-4ca5-9bfb-e75ecefdac7c")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR21")
 					(unit 1)
 				)
@@ -9379,7 +9753,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "72d498ab-4a58-493a-ac54-1544b12ad314")
+		(uuid "d3f29153-09e6-4d01-8cb3-cbb36b598674")
 	)
 	(text "OUTPUT: SWITCH ALARM (GPIO 19)"
 		(exclude_from_sim no)
@@ -9391,7 +9765,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "3405274f-19b3-4270-8118-286db2095077")
+		(uuid "c5e10fb1-cc92-4c3a-8451-c23c0dbc031e")
 	)
 	(text "Output Option B - FITTED - PhotoMOS\n1 s pulse closes the keyswitch zone.\nWire the zone EOL resistor as the\npanel manual shows."
 		(exclude_from_sim no)
@@ -9402,7 +9776,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "0c379e88-74e9-47c7-89d6-c614d29ffdb6")
+		(uuid "c7261f3d-effb-432f-8547-85feaf812b98")
 	)
 	(label "ALARM_PULSE_GPIO19"
 		(at 220.98 142.24 180)
@@ -9412,7 +9786,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f020137f-ad57-4fc2-9961-5c5822c4f8f6")
+		(uuid "3b2dd8cb-9759-4ccb-b1fb-ae1b16392ccd")
 	)
 	(wire
 		(pts
@@ -9422,7 +9796,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "58a19d5a-cd71-4fab-b066-b378f8508da2")
+		(uuid "a15548a1-eefd-45b9-a7cb-637345facb44")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -9432,7 +9806,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cd4f3a1e-74eb-4263-87fe-21c5d716c501")
+		(uuid "429fb232-8195-4301-80ca-3a585257533c")
 		(property "Reference" "R7"
 			(at 225 144.78 0)
 			(effects
@@ -9477,14 +9851,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "c6de49e3-ff58-42e5-a5f7-29f7a51da9a1")
+			(uuid "390cc5af-9fe2-4681-adf4-a9ea148831a1")
 		)
 		(pin "2"
-			(uuid "684a7759-cd89-446e-b059-f0e40e29ecac")
+			(uuid "39f27e5f-54d9-4708-8232-8d113a746053")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R7")
 					(unit 1)
 				)
@@ -9499,7 +9873,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "40f12a32-3a5e-4529-90d1-e2b4b3c6b21f")
+		(uuid "fc872d38-5988-41a8-9846-074077967183")
 		(property "Reference" "#PWR22"
 			(at 228.6 144.26 0)
 			(hide yes)
@@ -9545,11 +9919,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "ec931bfb-6747-4ce1-845c-5ee527c856a4")
+			(uuid "9364c69e-a703-4ee1-b6ce-ca999966cd39")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR22")
 					(unit 1)
 				)
@@ -9560,7 +9934,7 @@
 		(at 228.6 142.24)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "568eed7e-7b1b-46e9-8144-be9384bbd611")
+		(uuid "631856df-1751-4873-87bc-10bdebe41177")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -9570,7 +9944,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a319ede2-2d8b-4825-bc2a-8daf03208470")
+		(uuid "e2014a9d-73df-44fb-9fdb-4036f4446c2d")
 		(property "Reference" "R8"
 			(at 236.22 139.94 90)
 			(effects
@@ -9615,14 +9989,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "b76978cb-f50f-4e9d-b9fc-585e5d009d30")
+			(uuid "8d90a414-4503-454b-8af6-f685e67ea25c")
 		)
 		(pin "2"
-			(uuid "9ceceef0-405f-496f-a244-a12d1e88dc74")
+			(uuid "655d9219-74b0-443c-bf81-6130fd77c82a")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R8")
 					(unit 1)
 				)
@@ -9637,7 +10011,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c34e26fa-2239-441f-8385-f5584315202e")
+		(uuid "7fff7c52-8486-49bb-ba93-db07e6ad6586")
 	)
 	(symbol
 		(lib_id "Relay_SolidState:TLP222A")
@@ -9647,7 +10021,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "55473c73-f8a5-40b4-b28a-3cb40033322f")
+		(uuid "26f9de70-7a78-493f-87c8-c54f67478192")
 		(property "Reference" "U2"
 			(at 251.46 135.64 0)
 			(effects
@@ -9692,20 +10066,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "833753d3-cfe8-45b3-bd1d-b424f00130be")
+			(uuid "365873eb-3897-4c7b-8769-4e3f5f554b08")
 		)
 		(pin "2"
-			(uuid "11f913f4-c2ee-452f-8f82-8f18ec4b30cb")
+			(uuid "ceead267-4509-4642-b737-6598b82dae6b")
 		)
 		(pin "3"
-			(uuid "ba6fe2a7-c00e-4a9f-8c8e-10f793ed84c1")
+			(uuid "8bf23eb4-dbcc-4dd8-952a-7a80dacb2a45")
 		)
 		(pin "4"
-			(uuid "a9b97a42-189e-48b4-916d-007bf4047972")
+			(uuid "70eaf20b-32f7-438c-8644-15a6047ad3c3")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "U2")
 					(unit 1)
 				)
@@ -9720,7 +10094,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bf8065ca-64ee-4b46-983a-6f4283a42822")
+		(uuid "536e2d8a-a4cc-4be4-bc6b-038e6a9709e3")
 	)
 	(wire
 		(pts
@@ -9730,7 +10104,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b9e1cfa9-0086-4d94-9c82-1ccbd73846bc")
+		(uuid "b5997867-4754-45c0-ad3c-ae3779791f5d")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -9740,7 +10114,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "d3ec6dad-24be-4439-b350-487007d53bbc")
+		(uuid "080284cc-011c-483e-a793-13279a76601f")
 		(property "Reference" "#PWR23"
 			(at 243.84 144.26 0)
 			(hide yes)
@@ -9786,11 +10160,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "1d8ff5f8-a1ac-40eb-9dde-2771f6790e0f")
+			(uuid "70acc534-3bbe-41c3-a115-854ecfe75b94")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR23")
 					(unit 1)
 				)
@@ -9805,7 +10179,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "bed57f2c-7358-4a25-b472-57fc9652a73d")
+		(uuid "4f6b09b4-661e-47f4-873d-5a80c1eae141")
 		(property "Reference" "J6"
 			(at 271.78 138.74 0)
 			(effects
@@ -9850,14 +10224,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "21b95807-967a-43e6-b1a8-cb12b2b8bb0b")
+			(uuid "05be2d63-a324-4bb7-8fee-0613db99a483")
 		)
 		(pin "2"
-			(uuid "90870654-0039-49dc-ab26-14df786d318f")
+			(uuid "7aa67a07-efa8-40f4-9597-6435e30c93f3")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "J6")
 					(unit 1)
 				)
@@ -9872,7 +10246,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6443c7c6-5533-48fa-b775-1a4eb01825bf")
+		(uuid "fd4ae0d3-b8ee-46ec-920c-460336b57b1c")
 	)
 	(wire
 		(pts
@@ -9882,7 +10256,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "10b23d77-d6cf-4f30-ab9f-d2cc9371ed18")
+		(uuid "7d5ec5ca-a76a-43da-98a6-4b24c6a01921")
 	)
 	(wire
 		(pts
@@ -9892,7 +10266,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4a6aa0c1-c69a-473b-beb0-d1a4c3563cc8")
+		(uuid "86d07c2c-7eb7-4c11-9125-cec6ac8fcd00")
 	)
 	(wire
 		(pts
@@ -9902,7 +10276,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6c34d19f-502f-4243-bf8c-d2889027e963")
+		(uuid "d74fb1ef-4f1b-49c3-9886-199670561d64")
 	)
 	(text "OUTPUT: CAMERA On/Off (GPIO 23)"
 		(exclude_from_sim no)
@@ -9914,7 +10288,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "6328976a-a954-49ce-9f12-54a04e4f9ccb")
+		(uuid "827f3b69-b568-4055-9c4f-326ad0de1d91")
 	)
 	(text "Output Option B - FITTED - PhotoMOS\nSame as Switch Alarm."
 		(exclude_from_sim no)
@@ -9925,7 +10299,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "8b0de9e0-e38f-4eec-8bea-69a51270ed70")
+		(uuid "14bdd4f6-b24a-4721-bf0a-38f6e2104e6a")
 	)
 	(label "CAMERA_PULSE_GPIO23"
 		(at 325.12 142.24 180)
@@ -9935,7 +10309,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ae12d3c2-7a44-41a5-91fa-f2a39c678192")
+		(uuid "60abcc9c-7edf-4b2c-8177-5306775a0634")
 	)
 	(wire
 		(pts
@@ -9945,7 +10319,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bb018614-9352-4026-b46f-57dd1c4f6cf1")
+		(uuid "246ceaa0-ed17-4bf3-a88b-7494ab4f4e5b")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -9955,7 +10329,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "44cad32f-60f7-4cc2-bd22-569329a70b5a")
+		(uuid "21180ef9-6bd5-4976-90d2-5c3c0b874ced")
 		(property "Reference" "R9"
 			(at 329.14 144.78 0)
 			(effects
@@ -10000,14 +10374,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "ed7b789e-0b25-4fde-945a-5b18466aa7e7")
+			(uuid "250fa2f4-5b74-41a7-aae1-e00fa72f2f23")
 		)
 		(pin "2"
-			(uuid "d2e5f67d-7840-46f7-b608-373527a0ea8f")
+			(uuid "fd016cc3-c738-404a-bde2-aa69c1eaacb3")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R9")
 					(unit 1)
 				)
@@ -10022,7 +10396,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "e1e2ef3c-ae8f-484b-a95e-7f9a57d9044b")
+		(uuid "5c83c841-2e05-4f19-b0a9-9eeecf961a48")
 		(property "Reference" "#PWR24"
 			(at 332.74 144.26 0)
 			(hide yes)
@@ -10068,11 +10442,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "fb757d3e-a665-4e07-8356-c578b8a4f332")
+			(uuid "819b2fc4-b9bc-4dc9-8304-6344b846f01e")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR24")
 					(unit 1)
 				)
@@ -10083,7 +10457,7 @@
 		(at 332.74 142.24)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "eaabaaa9-ad29-4fa8-a492-fb6af9670fab")
+		(uuid "1bc4eaf3-224e-4b5d-87c0-c53204cd617d")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -10093,7 +10467,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "71dad6dc-41b4-4d51-9647-95a1abcf3912")
+		(uuid "ea35017e-d721-4cb2-a1cf-1c5714dce193")
 		(property "Reference" "R10"
 			(at 340.36 139.94 90)
 			(effects
@@ -10138,14 +10512,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "3795c265-0c79-4832-9cdc-5f2d4bb3ef55")
+			(uuid "0f8a34e8-5357-4862-b8c6-e6fb79b12c9e")
 		)
 		(pin "2"
-			(uuid "a29ea875-eeeb-4280-9dd3-118689d6b0b5")
+			(uuid "31c18a4b-45d1-4233-94ea-b7c665c5808c")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R10")
 					(unit 1)
 				)
@@ -10160,7 +10534,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "480d8952-a612-473f-9e9d-b67120121ec6")
+		(uuid "48bb11d2-a7ed-4513-92e4-9cdbd14f49f4")
 	)
 	(symbol
 		(lib_id "Relay_SolidState:TLP222A")
@@ -10170,7 +10544,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "750366eb-9eab-463e-974b-0ccc5863ecdc")
+		(uuid "1fa4f26d-a24d-4bb4-8a3d-0b6df6863de3")
 		(property "Reference" "U3"
 			(at 355.6 135.64 0)
 			(effects
@@ -10215,20 +10589,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "9ad169df-d999-4d5f-aeea-38e0356c3a2b")
+			(uuid "8f5da6e8-a2c1-4b40-9ffa-4a3b679dafaa")
 		)
 		(pin "2"
-			(uuid "f5ef92d8-fad8-4157-bca8-e5815711c778")
+			(uuid "5581d58c-af07-4d95-b17c-d825baa5ecba")
 		)
 		(pin "3"
-			(uuid "f55c171e-2736-4ce8-bf96-923bb7dfe54a")
+			(uuid "620be8d2-af45-4e39-892d-42f801ff52b2")
 		)
 		(pin "4"
-			(uuid "ecc95cba-3d71-4e8d-9d64-584bc394cb55")
+			(uuid "a107921b-5eb0-4a8e-b03b-862606c17f80")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "U3")
 					(unit 1)
 				)
@@ -10243,7 +10617,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "30c415f7-d4a9-42fa-a211-3f6b4550e6e4")
+		(uuid "0ae3680c-3d4a-4eef-9137-f8c49b40c36b")
 	)
 	(wire
 		(pts
@@ -10253,7 +10627,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f1e4d1b7-f922-4159-93b6-99bb50940438")
+		(uuid "84eef832-23a7-4830-b76e-c41f6d33f3a1")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10263,7 +10637,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "ff5d45ee-ab4d-4d5b-aad9-f4a3535b8495")
+		(uuid "3c9f25ab-f0ac-4dad-a824-d6f5592e22e1")
 		(property "Reference" "#PWR25"
 			(at 347.98 144.26 0)
 			(hide yes)
@@ -10309,11 +10683,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "349fb69e-a867-43b6-9a28-9f3e18a658ef")
+			(uuid "adb9d75d-f9a7-4377-821a-703e210d3aab")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR25")
 					(unit 1)
 				)
@@ -10328,7 +10702,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1c7a0512-980c-4da7-9e0c-b252856e1e5a")
+		(uuid "9ebce308-5bfe-4c3b-8d2a-a05c464e7d58")
 		(property "Reference" "J7"
 			(at 375.92 138.74 0)
 			(effects
@@ -10373,14 +10747,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "afe76839-f42d-4a38-8113-de00e9575fb4")
+			(uuid "40c65862-cd49-493d-bb55-5f81d5ad6329")
 		)
 		(pin "2"
-			(uuid "b1dedf2e-d2ae-498f-bf32-e56bed082f71")
+			(uuid "247a4679-0bab-4722-81c1-b3747459e5f4")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "J7")
 					(unit 1)
 				)
@@ -10395,7 +10769,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b9c00a0c-5675-464e-abac-f24d35536331")
+		(uuid "de9f56c0-af22-4d83-943a-1e0cf5749bbc")
 	)
 	(wire
 		(pts
@@ -10405,7 +10779,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a23bcd36-2dbb-4d51-a020-d3621f2eafca")
+		(uuid "4c0f1e4a-ce9a-48bc-afe9-e003fa5c7e65")
 	)
 	(wire
 		(pts
@@ -10415,7 +10789,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8bfec4b6-b4d8-45ed-b20d-949f2adb5226")
+		(uuid "075ed914-5daf-4bd8-b7cb-d5a7ace88da9")
 	)
 	(wire
 		(pts
@@ -10425,7 +10799,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d6c83562-f4ea-4f84-9a7e-5b9b587174e7")
+		(uuid "52bec39b-7c07-4013-8b87-57ba3515dc24")
 	)
 	(text "ALTERNATIVE: Input Option A"
 		(exclude_from_sim no)
@@ -10437,7 +10811,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "ccecccd2-300c-4301-b1c0-5aacae8946fd")
+		(uuid "53f0f9ab-a09d-4487-bb6a-ad6212962091")
 	)
 	(text "Optocoupler - DNP (fit instead of Option B)\nFor a PGM that gives a voltage, or cables > 10 m.\nPGM to 0 V: 1 = PGM, 2 = +12V.\nPGM to +12 V: 1 = COM, 2 = PGM."
 		(exclude_from_sim no)
@@ -10448,7 +10822,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9b6fa9a5-bd46-43f4-b865-364e9f7451d6")
+		(uuid "67847e0b-8654-4177-bc10-1b4af3de8710")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -10458,7 +10832,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "d9258ffc-d582-4060-87e6-4614384236b7")
+		(uuid "ffd8d1d7-4a66-45e4-9aa4-615b2a1beccb")
 		(property "Reference" "J8"
 			(at 41.18 217.02 0)
 			(effects
@@ -10503,14 +10877,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "bdc458c1-11e4-4aee-a695-48c132227ec2")
+			(uuid "73abaee6-8f67-4988-8993-548d3c5c7184")
 		)
 		(pin "2"
-			(uuid "05378892-665c-4f59-8f51-c5b52af01263")
+			(uuid "fa6a1e2f-bbd3-415d-b6cd-baa746cc6d95")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "J8")
 					(unit 1)
 				)
@@ -10525,7 +10899,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "3dd56407-8fae-482f-8074-5ffe7d2b95b2")
+		(uuid "03d5e1d2-e524-4955-aee2-807ef82114b0")
 		(property "Reference" "R11"
 			(at 55.88 216.18 90)
 			(effects
@@ -10570,14 +10944,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "b4d849ab-106e-4378-af6a-e7c67c5caeac")
+			(uuid "5e5f258f-bfea-4929-a01e-97165ea97b4e")
 		)
 		(pin "2"
-			(uuid "fa859ff3-7c70-4ce4-aa19-90e707429aa9")
+			(uuid "d93919a8-1a71-4c69-a3e1-1bc3e76f1b5f")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R11")
 					(unit 1)
 				)
@@ -10592,7 +10966,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "33521dae-c9ce-44cb-8107-e59cf1339127")
+		(uuid "25d02ee5-5da0-458c-968a-980d6e61fea6")
 	)
 	(wire
 		(pts
@@ -10602,7 +10976,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "97cf50ee-c981-4568-90ae-8a211de07006")
+		(uuid "b0f860db-5089-4f65-948d-62213e56aadd")
 	)
 	(wire
 		(pts
@@ -10612,13 +10986,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "866be9e1-db1a-4ff8-910b-68a4eddd28fa")
+		(uuid "336cfd9f-e426-43c5-8653-0f0d5902a36a")
 	)
 	(junction
 		(at 60.96 220.98)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "98fbb47d-eead-4ea9-b631-662e0ff49732")
+		(uuid "fc95aa67-d5ad-4c1f-9f09-418ed32a9ad9")
 	)
 	(symbol
 		(lib_id "Isolator:PC817")
@@ -10628,7 +11002,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "e4c668ea-b926-4381-8d9c-49ce2cd6e11f")
+		(uuid "4750b83f-12f9-4a26-b065-dd53c9a876f4")
 		(property "Reference" "U4"
 			(at 68.18 217.52 0)
 			(effects
@@ -10673,20 +11047,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "deb3ffc2-ac97-4248-8a4e-4bf458baa72b")
+			(uuid "868dc6af-2ce8-46fa-a492-85ea51a50296")
 		)
 		(pin "2"
-			(uuid "17c6872c-fcba-4072-96d8-f81c061afc27")
+			(uuid "7d55138a-821e-47ee-9a66-67954be60215")
 		)
 		(pin "3"
-			(uuid "5a0a06e6-6f01-4cb5-b8cd-795d70e83690")
+			(uuid "2ecca679-9769-4bc2-8a21-4d0012470d79")
 		)
 		(pin "4"
-			(uuid "e4125384-183f-414e-878c-999edb2447e5")
+			(uuid "425c8dae-4844-460f-b5b7-cf0debda9d05")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "U4")
 					(unit 1)
 				)
@@ -10701,7 +11075,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "6356aa4d-9f6b-4685-8435-52240f3f61a9")
+		(uuid "9f0fd565-0663-4def-86b5-d766a6f513b5")
 		(property "Reference" "D4"
 			(at 55.68 225.02 90)
 			(effects
@@ -10746,14 +11120,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "ebb2619b-9692-44b8-92fc-14aa2e309051")
+			(uuid "9c4a6a10-8b82-49e1-95fa-f908baeda98d")
 		)
 		(pin "2"
-			(uuid "ffc4123e-ff42-4806-96f6-0b9945da0ca8")
+			(uuid "1994ae05-8778-4970-94aa-fb26b042f684")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "D4")
 					(unit 1)
 				)
@@ -10768,7 +11142,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "87799d9e-b9da-45a4-88ff-981cfb037549")
+		(uuid "f156f3e1-e0f3-4b05-9900-7c5b5c48f791")
 	)
 	(wire
 		(pts
@@ -10778,7 +11152,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "98cb7af9-02c4-4669-98f7-49d522ebd1b4")
+		(uuid "6154c369-48e5-4ea4-bce5-76d449d68bdb")
 	)
 	(wire
 		(pts
@@ -10788,7 +11162,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7a23ba7f-0b96-4a8a-aec4-210367945a48")
+		(uuid "49dbf57c-4786-4291-95b4-9f1bb3eca16a")
 	)
 	(wire
 		(pts
@@ -10798,7 +11172,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0e46eaf3-5831-4d10-8e1f-5eaadb94909d")
+		(uuid "d653f2e0-c7d1-4ec1-9f31-dd136a8bc767")
 	)
 	(wire
 		(pts
@@ -10808,7 +11182,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eb95b062-847a-4d5f-bc6e-e21333813396")
+		(uuid "8ab9a38d-1531-4082-8b41-8b4853602b88")
 	)
 	(wire
 		(pts
@@ -10818,13 +11192,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2161c6c7-08a8-422c-bebe-e3eb5408a3c5")
+		(uuid "3016dbf9-7dcf-4d37-8d86-a36ba901dcad")
 	)
 	(junction
 		(at 60.96 228.6)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a23e95f5-f3e1-4ffa-88e1-c138ce784e53")
+		(uuid "92e01842-59c0-4d54-8b8b-bd2e17e6fe4c")
 	)
 	(wire
 		(pts
@@ -10834,7 +11208,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9e6c4be9-203a-496c-a6a7-501d3017d6fd")
+		(uuid "990a7d6b-ab3f-44c9-b646-8591e42217a0")
 	)
 	(label "ALARM_STATUS_GPIO5"
 		(at 88.9 220.98 0)
@@ -10844,7 +11218,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "830859c8-4a6e-4807-b54a-d4e39bc982dc")
+		(uuid "1466b1bd-46e9-4cba-86a6-b431ed17ba4f")
 	)
 	(wire
 		(pts
@@ -10854,7 +11228,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8b30887e-6563-4998-8686-8f8ccd425f02")
+		(uuid "e70f96f4-889b-4d7b-8f77-47c14cab05ba")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10864,7 +11238,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "2936080c-a2a5-401d-b956-82f763a1107d")
+		(uuid "941da128-786e-413f-a401-5f16fe229735")
 		(property "Reference" "#PWR26"
 			(at 78.74 223 0)
 			(hide yes)
@@ -10910,11 +11284,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "d566bad4-276c-4fb3-abc8-d8db4ba5ba6b")
+			(uuid "a3853b96-1e8c-44cb-9e7b-97757fe7e977")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR26")
 					(unit 1)
 				)
@@ -10931,7 +11305,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "0ed9fb84-cb0a-4bb9-9f07-744d1b6ac276")
+		(uuid "0193c0e5-ed47-4cdf-abae-e85115fcb893")
 	)
 	(text "Voltage divider - DNP\nNot isolated: alarm COM joins ESP GND.\n+12 V = HIGH = shown as DISARMED\n(inverted, needs a firmware change)."
 		(exclude_from_sim no)
@@ -10942,7 +11316,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "4f6e9c3b-36c9-4d09-a069-754f171802b2")
+		(uuid "d06e1e50-f06f-400d-bfe6-16156edba587")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -10952,7 +11326,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "1b7ecf4a-d080-4e5a-ba60-daf3469fbdb2")
+		(uuid "84f58a8a-b79e-4366-9167-f72236764912")
 		(property "Reference" "J9"
 			(at 130.08 217.02 0)
 			(effects
@@ -10997,14 +11371,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "a60f2256-168c-44a7-8f46-37edb80a6910")
+			(uuid "c837b7d8-ab20-4b00-8920-14e42245c5a1")
 		)
 		(pin "2"
-			(uuid "035a78bb-01c2-491f-94ab-7d82b2e258ac")
+			(uuid "bcfff100-31a4-4dde-8dc6-b73767bd0efe")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "J9")
 					(unit 1)
 				)
@@ -11019,7 +11393,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "6efdb840-3e3c-4d88-9656-b1b4a78335eb")
+		(uuid "68d950cb-ac78-46cd-9767-acc8a99d0d1a")
 		(property "Reference" "R12"
 			(at 144.78 216.18 90)
 			(effects
@@ -11064,14 +11438,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "62f9912e-2536-4592-bbbf-e21219a64784")
+			(uuid "84fbddf3-e933-4bff-80e2-ba2a1432a87c")
 		)
 		(pin "2"
-			(uuid "b8ee2c72-e527-484a-9666-9dce3c116a12")
+			(uuid "7edd1227-ed64-4f6b-b084-a70a4de6bcfe")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R12")
 					(unit 1)
 				)
@@ -11086,7 +11460,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "60b2ce11-8239-44c6-bedb-18d58fbd504c")
+		(uuid "901ee217-8be4-46ed-9ac8-5dbe28539106")
 	)
 	(wire
 		(pts
@@ -11096,7 +11470,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ffd96097-74e4-418b-a4f1-cd29b9af2d1b")
+		(uuid "248be31e-360a-415e-ab14-c28de6e7d6c9")
 	)
 	(wire
 		(pts
@@ -11106,7 +11480,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0858ee8a-fef1-485d-acfc-344eedfcfae9")
+		(uuid "48f68e5a-8121-4d4a-a11a-4ba7a294ec42")
 	)
 	(wire
 		(pts
@@ -11116,19 +11490,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6cca866f-86bb-48a7-a354-ab85fd39199e")
+		(uuid "f1925f43-c146-4cd4-b2d3-a50e8a84bcb3")
 	)
 	(junction
 		(at 154.94 220.98)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a9bc95b0-0725-4216-8192-af63e25c4cc4")
+		(uuid "f98b6624-69ce-493a-8cdb-ff1bdb1c9d5b")
 	)
 	(junction
 		(at 165.1 220.98)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5b7d8993-70e6-4e50-af24-1d9aecfe1841")
+		(uuid "85623323-f560-4cbf-b218-4b7dd6097bbe")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -11138,7 +11512,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "4acf28ec-9cf9-480c-9e53-477f38f1ce10")
+		(uuid "f57e879d-c114-460d-af72-ad09ff966891")
 		(property "Reference" "R13"
 			(at 157.94 223.52 0)
 			(effects
@@ -11185,14 +11559,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "a9268af5-7feb-49ca-8b92-a5d2e248a4c1")
+			(uuid "205a6225-b992-48c6-9ed7-fd715bab9906")
 		)
 		(pin "2"
-			(uuid "98d63f52-70e4-4d94-845d-f6827404d3e4")
+			(uuid "e2ef0880-b3c0-4d85-be62-77cb0072568d")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R13")
 					(unit 1)
 				)
@@ -11207,7 +11581,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "9072e003-51e6-4908-b5d8-9b57c1f9b69d")
+		(uuid "4bee5172-8806-42b3-b904-e8cd46a3bce3")
 		(property "Reference" "#PWR27"
 			(at 154.94 223 0)
 			(hide yes)
@@ -11253,11 +11627,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "c62804fb-842e-4e8c-885a-2c51635fc98f")
+			(uuid "9682f9b1-e4c5-44f4-a242-8e3f2b3fb580")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR27")
 					(unit 1)
 				)
@@ -11272,7 +11646,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "8616bd3c-3e36-42d4-910b-9ca6d7fc9752")
+		(uuid "858d425a-b7ee-43a1-9bb1-d37772c7b5ed")
 		(property "Reference" "D5"
 			(at 171.08 223.82 90)
 			(effects
@@ -11317,14 +11691,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "9dcf1f43-de3d-4bae-a244-59694f8cec8e")
+			(uuid "9d04597e-cdf2-41c1-bb09-dc89450f3367")
 		)
 		(pin "2"
-			(uuid "4a74bccd-313f-483e-8b44-4bf9b3cf878a")
+			(uuid "6e15b87d-a868-45f9-9180-72868992d579")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "D5")
 					(unit 1)
 				)
@@ -11339,7 +11713,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "62a9a4d7-c7be-4eac-a954-8ba892205423")
+		(uuid "2b163d9a-5101-4ba1-9001-a51104bc5a78")
 		(property "Reference" "#PWR28"
 			(at 165.1 223 0)
 			(hide yes)
@@ -11385,11 +11759,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "a722dedf-2336-4d8a-a835-192fbb5505e4")
+			(uuid "95f79535-dd39-418f-9554-4d4456a9dd13")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR28")
 					(unit 1)
 				)
@@ -11404,7 +11778,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8dfe755e-6603-4ec2-b68f-a93df6c0c5fd")
+		(uuid "8205785b-9be0-4ea5-8a13-0b70e8e67d94")
 	)
 	(wire
 		(pts
@@ -11414,7 +11788,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1e571a01-8e2f-4c3d-bec9-d58b5bc84d5b")
+		(uuid "589f32df-b4fc-4580-8669-08329946f834")
 	)
 	(wire
 		(pts
@@ -11424,7 +11798,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1446d561-482a-4654-96d6-3398d026ca6d")
+		(uuid "862d0393-6396-4e63-bcd0-a13e044d1bd1")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -11434,7 +11808,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "6ca609bc-ddc7-492f-89b4-98ac13cb88fa")
+		(uuid "c1004593-6b03-47a4-ab96-0b808371034f")
 		(property "Reference" "#PWR29"
 			(at 139.7 223 0)
 			(hide yes)
@@ -11480,11 +11854,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "c1542230-babe-4ae9-8ccd-0e3eb24b679a")
+			(uuid "a74ea438-e439-485c-a59f-7ea2938dff74")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR29")
 					(unit 1)
 				)
@@ -11501,7 +11875,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "d75e92c7-5ec9-45f9-abfb-1543eaad52e3")
+		(uuid "164b9329-de3e-40c6-a675-00bc6d9ed7c3")
 	)
 	(text "MOSFET open drain - DNP (fit instead of Option B)\nNot isolated: zone COM joins ESP GND,\npolarity matters."
 		(exclude_from_sim no)
@@ -11512,7 +11886,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "ca165ce0-6912-4da5-84e9-016cf5cde69d")
+		(uuid "992b591c-edb4-4d26-82fe-d2939a7c4724")
 	)
 	(label "ALARM_PULSE_GPIO19"
 		(at 220.98 223.52 180)
@@ -11522,7 +11896,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "08d14bbd-6517-4c53-831f-ed71e214e7b7")
+		(uuid "f2bc92a8-9490-470b-9a28-30a87162b297")
 	)
 	(wire
 		(pts
@@ -11532,7 +11906,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2a28b95c-6102-45f4-8f29-40241a1823a3")
+		(uuid "bbe750b7-bb77-45dc-98c5-7a7549ee59f9")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -11542,7 +11916,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "a861332f-88c3-4f3b-84bc-cd155632b121")
+		(uuid "dc878170-366e-47ab-b0d4-ec7ee9b23eac")
 		(property "Reference" "R14"
 			(at 225 226.06 0)
 			(effects
@@ -11587,14 +11961,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "baa57b9e-a9df-4991-abd5-c7761f88c336")
+			(uuid "9198c2a4-b22c-4ce0-9e14-600ef153a7bf")
 		)
 		(pin "2"
-			(uuid "4cbc52fb-92e0-4a71-85dc-0bb12bc8a06a")
+			(uuid "97bfa91a-d894-4895-8023-dfb217e3cac3")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R14")
 					(unit 1)
 				)
@@ -11609,7 +11983,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "3170593f-44d2-4aa4-a311-e93660f1dfdc")
+		(uuid "f4d7faf8-5adf-41ac-ac63-e700d752b05b")
 		(property "Reference" "#PWR30"
 			(at 228.6 225.54 0)
 			(hide yes)
@@ -11655,11 +12029,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "d76ee26b-0210-448d-9a07-894c6b543d62")
+			(uuid "702a6588-b58b-4a68-869a-8fee00f1d82a")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR30")
 					(unit 1)
 				)
@@ -11670,7 +12044,7 @@
 		(at 228.6 223.52)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5d003a85-49be-4609-9f0f-a9408e938501")
+		(uuid "351b0de1-2856-498e-a0d8-0b44ee8b9503")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -11680,7 +12054,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "58cbb3d5-9406-4796-83f9-0138f6445bdb")
+		(uuid "acdbb9b8-8aa3-4d12-a687-026493249db2")
 		(property "Reference" "R15"
 			(at 236.22 218.72 90)
 			(effects
@@ -11725,14 +12099,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "4dd009df-fa1e-40d5-a7b3-410d73242c16")
+			(uuid "f4b51455-0602-4498-aa34-41330794fcea")
 		)
 		(pin "2"
-			(uuid "8c0da9d3-14bf-4c12-a4fd-d1d8a07a8df8")
+			(uuid "bea61c37-5d22-4ac9-8125-b0a6e95422c3")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R15")
 					(unit 1)
 				)
@@ -11747,7 +12121,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "126fcea9-7ca3-4295-be65-685c1a312b71")
+		(uuid "8990b68d-8e88-4d5c-a76a-43e9ada911b6")
 	)
 	(symbol
 		(lib_id "Transistor_FET:2N7000")
@@ -11757,7 +12131,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "e30d4b32-6a46-4490-9ccf-818e28ec5a94")
+		(uuid "f9e769e2-c835-40dc-b4b4-92eee6d3bc09")
 		(property "Reference" "Q2"
 			(at 253.98 226.52 0)
 			(effects
@@ -11802,17 +12176,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "8d0fd69d-ced6-4613-9159-0e98d52be1fa")
+			(uuid "0333bd1e-3192-46ca-8c2c-4b631bba5573")
 		)
 		(pin "2"
-			(uuid "75de98e8-032b-4be8-8880-28c49f762754")
+			(uuid "0671f468-d83d-4f08-87d6-6a85e79446d9")
 		)
 		(pin "3"
-			(uuid "ffc69ca3-0ec4-4cab-96d2-649c53b29bd2")
+			(uuid "cd887961-8da8-44be-bdcb-8a47b284ab46")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "Q2")
 					(unit 1)
 				)
@@ -11827,7 +12201,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "18cb7136-c050-40ef-9337-fe582780cf5d")
+		(uuid "ebe02b30-c5ab-48fd-86c2-30c4d3d50995")
 	)
 	(wire
 		(pts
@@ -11837,7 +12211,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6344eb44-748f-4d5d-9595-91cb767ce309")
+		(uuid "abd93a6c-bdb3-4491-86a1-a5ac16769135")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -11847,7 +12221,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "5e58611f-cac2-454d-b3e3-c2da85af0d5e")
+		(uuid "d31dd39c-7721-42f8-8cb6-9f2e63cfd0ec")
 		(property "Reference" "#PWR31"
 			(at 247.65 225.54 0)
 			(hide yes)
@@ -11893,11 +12267,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "60970700-92b2-489e-9cb8-c44c53481439")
+			(uuid "a2ccf275-2101-43de-858b-ab3e9057ce8b")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR31")
 					(unit 1)
 				)
@@ -11912,7 +12286,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "a639424b-b08c-4de2-a075-0e45bd5c4169")
+		(uuid "2d38a4a1-1d1a-479e-9555-5397723599fb")
 		(property "Reference" "J10"
 			(at 261.62 215.02 0)
 			(effects
@@ -11957,14 +12331,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "69dbc5bd-941b-4fee-83d0-04d940687ad8")
+			(uuid "a1c071d6-fbed-4e32-ad4c-101b159b5626")
 		)
 		(pin "2"
-			(uuid "8cc02df7-0055-48c4-bcaa-43a0c748c2b5")
+			(uuid "59eb6416-f836-43f0-97bb-65507d319ec5")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "J10")
 					(unit 1)
 				)
@@ -11979,7 +12353,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8fca01ff-a37f-4e95-8b72-ad74bfd3aa8d")
+		(uuid "d71877b3-1411-4226-bbd5-91c7290e22f7")
 	)
 	(wire
 		(pts
@@ -11989,7 +12363,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "62840f9d-4efb-4ad6-9eb8-05a3f8274b68")
+		(uuid "c51ce347-8e4b-4eb3-98cf-b5ac5f3ced6c")
 	)
 	(wire
 		(pts
@@ -11999,7 +12373,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bbeb17ab-7873-43ce-b2f7-0db571045272")
+		(uuid "032053df-2c20-41f9-b8ef-a71a0ee245bd")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12009,7 +12383,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "e0a61aee-e0ad-4871-a97f-42a4c0364753")
+		(uuid "d906e2ba-57c5-457a-839f-27a5e35a6dc4")
 		(property "Reference" "#PWR32"
 			(at 254 225.54 0)
 			(hide yes)
@@ -12055,11 +12429,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "6a642783-f972-479d-b259-d07820589de9")
+			(uuid "f2eaadee-9d64-46a3-a3ab-756ca1cbb8aa")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR32")
 					(unit 1)
 				)
@@ -12076,7 +12450,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "6b4fb7ca-8179-4e4a-8ff6-968259270331")
+		(uuid "94611f68-f449-44ec-a6ce-cf88e8d91c57")
 	)
 	(text "NPN transistor open collector, 2N2222 - DNP (fit instead of Option B)\nNot isolated: zone COM joins ESP GND, polarity matters.\nGPIO HIGH -> about 2.6 mA base current -> zone pulled to COM.\nTO-92 pin order differs between makers (EBC or CBE): check yours."
 		(exclude_from_sim no)
@@ -12087,7 +12461,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "f129c05e-1fc4-472b-b015-bfaa493ef572")
+		(uuid "ad4f18a5-c403-4a7e-9003-a935636f67c0")
 	)
 	(label "ALARM_PULSE_GPIO19"
 		(at 43.18 264.16 180)
@@ -12097,7 +12471,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "396683f7-454d-4b31-ad0c-ad112713533e")
+		(uuid "f6a5e287-ef45-4c6e-92ad-62d90a18b71b")
 	)
 	(wire
 		(pts
@@ -12107,7 +12481,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "59f68849-5d66-4416-8948-2d358ac72f3d")
+		(uuid "c942ec8c-127b-4970-b8b0-30ec6129070d")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -12117,7 +12491,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "56bec561-6c80-4055-887e-e9c0f8f28cd2")
+		(uuid "559c2ef7-0c3f-452f-86e3-5d8ff02e98f8")
 		(property "Reference" "R16"
 			(at 47.2 266.7 0)
 			(effects
@@ -12162,14 +12536,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "bf1215f5-ac63-48c9-b983-d114a06204ce")
+			(uuid "4e28f781-6ce0-4972-b1e2-f8e0f8b9a457")
 		)
 		(pin "2"
-			(uuid "33545c72-7e8b-4975-9bd8-08b6e4f41c9b")
+			(uuid "0f9a1270-9066-4814-90a9-0cd86e1d312b")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R16")
 					(unit 1)
 				)
@@ -12184,7 +12558,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "cc53d648-d622-460e-9227-c8ce31590c8a")
+		(uuid "6439514d-2f59-401f-bb08-b6b0b4011e04")
 		(property "Reference" "#PWR33"
 			(at 50.8 266.18 0)
 			(hide yes)
@@ -12230,11 +12604,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "f8060b75-51dd-4a09-92bb-877fe9861cbf")
+			(uuid "7ca52d3d-9167-4e17-aced-bb05c7ede4db")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR33")
 					(unit 1)
 				)
@@ -12245,7 +12619,7 @@
 		(at 50.8 264.16)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "3bb3f520-fd06-4937-826d-a2a4da29a7d0")
+		(uuid "79799eaa-ad54-4a07-9e2b-6bf0b0f54224")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -12255,7 +12629,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "8fd0e34b-1751-4b3b-96b8-1019fe50384c")
+		(uuid "3cc86a88-6eb2-4ea8-a005-ed2609d2fd21")
 		(property "Reference" "R17"
 			(at 58.42 259.36 90)
 			(effects
@@ -12300,14 +12674,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "a6a8862d-0a20-4705-b84a-bcbb4fc733bf")
+			(uuid "4a322018-fc4f-4c3a-824c-4d62bd748aa6")
 		)
 		(pin "2"
-			(uuid "96077061-9230-43d6-b5dd-64f95e7bb273")
+			(uuid "7b0f0ae4-8c08-408c-a7af-bda4b8e0319b")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "R17")
 					(unit 1)
 				)
@@ -12322,7 +12696,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "05626480-7393-464a-904e-544b88195126")
+		(uuid "c3d0f3e0-312a-4ca9-b35c-5bde035744fc")
 	)
 	(symbol
 		(lib_id "Transistor_BJT:PN2222A")
@@ -12332,7 +12706,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "a4d19d8f-ccf5-4d52-87f0-4c67bd81c4ef")
+		(uuid "00b8ed95-476c-4574-a7ce-626174be4de9")
 		(property "Reference" "Q3"
 			(at 87.63 266.7 0)
 			(effects
@@ -12377,17 +12751,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "23eaecfc-703e-411b-9f5b-e2d0d60693d8")
+			(uuid "62dc6541-689c-4074-93b3-9c13ab6675a2")
 		)
 		(pin "2"
-			(uuid "09262da7-4422-41a2-bb58-b4be054f5e4b")
+			(uuid "2ddc6ca3-bc3c-41b5-9af7-0fb862c736ce")
 		)
 		(pin "3"
-			(uuid "e0dacc90-2173-46c7-b686-5b8a6e95c168")
+			(uuid "2ac96c72-d463-4bde-ba54-7a7cc4fa301a")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "Q3")
 					(unit 1)
 				)
@@ -12402,7 +12776,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9db1327d-1cbd-49ae-892b-a92e74afea8c")
+		(uuid "c4d1cfb2-2469-4f7c-a6d1-6073ecdf6f6c")
 	)
 	(wire
 		(pts
@@ -12412,7 +12786,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a1db65d9-918a-46d3-ba5c-7e5bac9ffccd")
+		(uuid "c9fa3e3a-5e1d-4d2c-acf5-1de2db67c7ad")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12422,7 +12796,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "aa90ba55-22e0-4139-8041-38248eaf4063")
+		(uuid "501625d3-fc63-4fb1-bfac-c9ea1a7eeb82")
 		(property "Reference" "#PWR34"
 			(at 69.85 266.18 0)
 			(hide yes)
@@ -12468,11 +12842,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b110af89-71de-43f0-99db-d74997c9ccaf")
+			(uuid "937de456-c690-4c36-806f-ebd92453da70")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR34")
 					(unit 1)
 				)
@@ -12487,7 +12861,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "28fb8cf6-8c05-4b3a-9208-c9ea0df7fe33")
+		(uuid "9471a03a-9f33-46bb-ad2b-5eee022b83e7")
 		(property "Reference" "J11"
 			(at 83.82 255.66 0)
 			(effects
@@ -12532,14 +12906,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "cd9ee6ba-4f22-47b2-834a-283000e62602")
+			(uuid "9f2d0565-89b7-4738-b613-3719ddd1ca91")
 		)
 		(pin "2"
-			(uuid "fb3f44df-4743-40b9-bd38-995a2117480b")
+			(uuid "6213a98a-d9d7-4278-8350-3fc088bf4793")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "J11")
 					(unit 1)
 				)
@@ -12554,7 +12928,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "31de2dfe-4ec8-459b-8923-b07d4c669dd6")
+		(uuid "696a264c-9e26-4075-8880-e9574b19380d")
 	)
 	(wire
 		(pts
@@ -12564,7 +12938,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "12759073-d6e1-4f22-87cb-b369e77989f6")
+		(uuid "8a9508b9-561a-4ad0-8523-ec93cb845ae7")
 	)
 	(wire
 		(pts
@@ -12574,7 +12948,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e6e4e5df-515c-4cc9-aff4-ea9d9b8d059e")
+		(uuid "92b3cc6c-94fd-4f47-9de0-3bd21e6807ea")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12584,7 +12958,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "b007b43e-166d-42ed-900f-4ef3acad495f")
+		(uuid "3cb9ef38-be7f-4140-9431-5d6ee3c8b8bf")
 		(property "Reference" "#PWR35"
 			(at 76.2 266.18 0)
 			(hide yes)
@@ -12630,12 +13004,636 @@
 			)
 		)
 		(pin "1"
-			(uuid "ee747840-af91-47ee-b5de-3ec84b898337")
+			(uuid "c1eb6919-6324-4108-881b-aa347d85783d")
 		)
 		(instances
 			(project "AlarmInterface"
-				(path "/70390f8a-3181-4ad9-b791-623c8d30a769"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
 					(reference "#PWR35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "ALTERNATIVE: Output Option E"
+		(exclude_from_sim no)
+		(at 139.78 237.16 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "6873a020-80e6-4cd1-a896-293702f75bbc")
+	)
+	(text "DC-SSR_200912 MOSFET module - DNP (fit instead of Option B)\nTwo D4184 MOSFETs in parallel switch OUT- to DC-.\nNot isolated: Signal GND = DC- = zone COM = ESP GND.\nPolarity matters. DC+ / OUT+ not needed for a zone."
+		(exclude_from_sim no)
+		(at 139.78 240.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "5618d99d-a1cb-45ff-8194-27e3fba35ac7")
+	)
+	(label "ALARM_PULSE_GPIO19"
+		(at 144.78 264.16 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "de483d5c-442b-41c2-958a-dab37f7c27ac")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 152.4 267.97 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "3e4d83a8-94d4-493a-afa8-fef76bf6fc17")
+		(property "Reference" "R18"
+			(at 148.8 266.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 148.8 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 152.4 267.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 267.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 267.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "25b158db-8e9e-4c83-9149-9a949f688bcc")
+		)
+		(pin "2"
+			(uuid "a009c18f-11d9-43fe-b069-a498705f5f3f")
+		)
+		(instances
+			(project "AlarmInterface"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
+					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 152.4 271.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "f7d04333-bd90-42da-af7e-c5b080fc7358")
+		(property "Reference" "#PWR36"
+			(at 152.4 266.18 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 152.4 276.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 271.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 271.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 271.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8d9449f9-2a3c-4621-ad33-5b4809366a45")
+		)
+		(instances
+			(project "AlarmInterface"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
+					(reference "#PWR36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 152.4 264.16)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b7d13778-fa21-4bc5-a65b-9a0e0525eaa8")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 165.1 264.16 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "5db4abc4-d7c3-4008-8230-e6b2e120480b")
+		(property "Reference" "J12"
+			(at 165.1 258.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DC-SSR_200912 module"
+			(at 165.1 260.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 264.16 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 264.16 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 165.1 264.16 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "73494482-f5ca-4696-8e81-9dd9a02813f9")
+		)
+		(pin "2"
+			(uuid "2d7bdc58-20de-4f2d-bb00-7c9d11333ca7")
+		)
+		(instances
+			(project "AlarmInterface"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
+					(reference "J12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 144.78 264.16) (xy 152.4 264.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e9a9292-5912-45f8-b473-ee87fe0b11ac")
+	)
+	(wire
+		(pts
+			(xy 152.4 264.16) (xy 160.02 264.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5d2b45f-813a-4c64-bae4-80223368047f")
+	)
+	(wire
+		(pts
+			(xy 160.02 266.7) (xy 157.48 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17314f07-a9fa-4101-8437-57cd4ab5e011")
+	)
+	(wire
+		(pts
+			(xy 157.48 266.7) (xy 157.48 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcad3135-ed71-4130-9126-c9d3daa39391")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 157.48 271.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "7757bc04-3033-4582-8f75-9f9058c8bcbe")
+		(property "Reference" "#PWR37"
+			(at 157.48 266.18 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 157.48 276.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 157.48 271.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 157.48 271.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 157.48 271.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4297966c-290e-489d-b261-1af4d046bdf4")
+		)
+		(instances
+			(project "AlarmInterface"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
+					(reference "#PWR37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "1 Signal +\n2 GND"
+		(exclude_from_sim no)
+		(at 168.91 263.16 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left top)
+		)
+		(uuid "e5c86e50-6cf5-4b54-a3c8-ada8c77cda16")
+	)
+	(symbol
+		(lib_id "Connector:Screw_Terminal_01x02")
+		(at 187.96 269.24 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "6723702b-3c67-4635-8c33-1a063921d008")
+		(property "Reference" "J13"
+			(at 185.42 274.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ZONE wires: 1 = COM, 2 = Z"
+			(at 181.61 276.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 187.96 269.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 269.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 187.96 269.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dcead96d-8690-447b-a275-09b03cd79d3b")
+		)
+		(pin "2"
+			(uuid "f7f10326-e71b-434a-9c05-7b29137ac2e3")
+		)
+		(instances
+			(project "AlarmInterface"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
+					(reference "J13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 205.74 266.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp yes)
+		(uuid "5cf11456-db99-434f-8d39-83bd180876a6")
+		(property "Reference" "J14"
+			(at 205.74 257.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DC-SSR_200912 screw terminals"
+			(at 205.74 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 205.74 266.7 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 266.7 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 205.74 266.7 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9af1fdb2-652e-460d-ac25-f545d7e9fe7f")
+		)
+		(pin "2"
+			(uuid "5cc4c1b5-7e00-4b79-a2f9-f765e142d182")
+		)
+		(pin "3"
+			(uuid "42394d7a-7ad9-4996-bc34-6de045e7ee8d")
+		)
+		(pin "4"
+			(uuid "9e849e09-5a94-45b1-a12c-3d90d75bb414")
+		)
+		(instances
+			(project "AlarmInterface"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
+					(reference "J14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "1 OUT+ (= DC+)\n2 OUT-  (MOSFET drain)\n3 DC-   (source, = Signal GND)\n4 DC+"
+		(exclude_from_sim no)
+		(at 209.55 263.16 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left top)
+		)
+		(uuid "812f5816-12fa-449b-ba49-22dffaad741f")
+	)
+	(no_connect
+		(at 200.66 264.16)
+		(uuid "87337482-48e2-4b4a-91b5-e0b982b3ed6e")
+	)
+	(no_connect
+		(at 200.66 271.78)
+		(uuid "3e6b03ed-3cd5-421a-b372-f2f0b410144a")
+	)
+	(wire
+		(pts
+			(xy 193.04 266.7) (xy 200.66 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9ebebce-c10c-47c5-930a-9004ae405d6f")
+	)
+	(wire
+		(pts
+			(xy 193.04 269.24) (xy 196.85 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ebb96a2a-0a43-4188-8266-b11172239706")
+	)
+	(wire
+		(pts
+			(xy 196.85 269.24) (xy 200.66 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1232e494-f303-409d-8d27-32ad46b64ecf")
+	)
+	(junction
+		(at 196.85 269.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e69b7990-ef15-4422-9ab0-826b98881b52")
+	)
+	(wire
+		(pts
+			(xy 196.85 269.24) (xy 196.85 274.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c1eaaca-ba6e-4d63-b129-5601c5f806de")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 196.85 274.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "7512825d-5630-489a-933f-a12a7a15391c")
+		(property "Reference" "#PWR38"
+			(at 196.85 268.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 196.85 279.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 196.85 274.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 196.85 274.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 196.85 274.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b9a8e952-8ff1-4573-b320-fa16ef653a16")
+		)
+		(instances
+			(project "AlarmInterface"
+				(path "/5b3c3edb-04cc-43ac-a613-035e4b503979"
+					(reference "#PWR38")
 					(unit 1)
 				)
 			)
@@ -12650,7 +13648,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "51d73d15-a663-40de-9a3d-13c232432ff7")
+		(uuid "6c564a99-79cd-48f8-8007-a95f7eacf0a9")
 	)
 	(sheet_instances
 		(path "/"

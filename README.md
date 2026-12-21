@@ -183,6 +183,15 @@ polarity matters. TO-92 versions differ in pin order (EBC or CBE), so check
 the datasheet of the part you buy. A 2N2222 can also replace the BC547 that
 drives the Olarm relay.
 
+**Option E: DC-SSR_200912 MOSFET module.** A ready-made board with two D4184
+MOSFETs in parallel that connect **OUT−** to **DC−** when the signal pin is
+HIGH (3.3–15 V). Wire GPIO → **Signal +**, ESP GND → **Signal GND**, zone Z →
+**OUT−** and zone COM → **DC−**. Leave DC+ and OUT+ unconnected, because a zone
+needs no load supply. Keep the 10 kΩ pull-down on the GPIO. It works the same
+way as Options C and D, so it is also **not isolated**, and polarity matters.
+It is built for 15 A loads, which is far more than a zone needs. It is a good
+fit for switching 12 V DC power, for example the Olarm's supply.
+
 **Olarm On/Off** stays ON, so if it switches the Olarm's power or an input that
 carries real current, use a relay module (Option A) sized for that current.
 
