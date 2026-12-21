@@ -135,10 +135,11 @@ void SendAlarmPageValues(){
 // Row order: Alarm Status, Switch Alarm On/Off, Camera Status, Camera On/Off,
 // Olarm On/Off.
 // -----------------------------------------------------------------------------
-// Row text: name plus the GPIO pin in brackets, e.g. "Alarm Status (GPIO 5)".
+// Row text: name, Input/Output and the GPIO pin in brackets,
+// e.g. "Alarm Status (Input GPIO 5)", "Olarm On/Off (Output GPIO 25)".
 // The pin comes from InPort[] / OutPort[], so it follows 05_ThisSystem.h.
-static String inLabel (const AlarmInput&  in){ return String(in.name) + " (GPIO " + String(InPort[in.idx].PinIO) + ")"; }
-static String outLabel(const AlarmOutput& o) { return String(o.name)  + " (GPIO " + String(OutPort[o.idx].Port)  + ")"; }
+static String inLabel (const AlarmInput&  in){ return String(in.name) + " (Input GPIO " + String(InPort[in.idx].PinIO) + ")"; }
+static String outLabel(const AlarmOutput& o) { return String(o.name) + " (Output GPIO " + String(OutPort[o.idx].Port)  + ")"; }
 
 void MapAlarmPage(){
 	AlarmList = new PageVar[PAGE_VAR_ALARM];

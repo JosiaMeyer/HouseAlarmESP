@@ -31,8 +31,9 @@ static const char VERSION_HISTORY[] PROGMEM = R"TXT(
 - ALARM page: Olarm On/Off (output GPIO 25, button TOGGLE OLARM ON/OFF):
   each press switches it ON (green) or OFF (grey) and it stays so;
   OFF after a restart.  Each switch is logged.
-- ALARM page: each row shows its GPIO pin in brackets, e.g.
-  "Alarm Status (GPIO 5)", "Olarm On/Off (GPIO 25)".
+- ALARM page: each row shows Input or Output and its GPIO pin in
+  brackets, e.g.
+  "Alarm Status (Input GPIO 5)", "Olarm On/Off (Output GPIO 25)".
 
 0.1.9  (15 Dec 2026)
 - CHECK FOR UPDATE / INSTALL use less memory: only the two Let's Encrypt
