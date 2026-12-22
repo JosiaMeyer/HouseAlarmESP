@@ -32,5 +32,5 @@
 "R15","100R","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","1","DNP"
 "R17","1k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","1","DNP"
 "U1","LM2596T-5","Package_TO_SOT_THT:TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical","1",""
-"U2,U3","AQY212EH (or TLP222A)","Package_DIP:DIP-4_W7.62mm","2",""
+"U2,U3","AQY412EH (normally closed)","Package_DIP:DIP-4_W7.62mm","2",""
 "U4","PC817","Package_DIP:DIP-4_W7.62mm","1","DNP"

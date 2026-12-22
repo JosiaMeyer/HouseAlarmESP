@@ -102,7 +102,9 @@ Before you choose a circuit, check two things in the panel's installer manual:
   switches to 0 V (COM / negative), or an output that switches to +12 V.
 - **Arm/disarm input:** most panels arm or disarm through a zone set up as a
   **keyswitch** zone (momentary or latching), or through a PGM input. A
-  momentary keyswitch zone matches the 1-second TOGGLE pulse.
+  momentary keyswitch zone matches the TOGGLE pulse. On the Paradox SP6000+
+  used here, the zone is closed at rest and the pulse must **open** it for
+  3 seconds (see "The alarm panel: Paradox SP6000+" below).
 
 The firmware expects the following. Choose circuits that keep it this way, or
 the page will show the opposite state.
@@ -111,8 +113,8 @@ the page will show the opposite state.
 |---|---|---|
 | Alarm Status | 5 | pin pulled **LOW** = ARMED; left open (pull-up) = DISARMED |
 | Camera Status | 17 | pin pulled **LOW** = ARMED; left open (pull-up) = DISARMED |
-| Switch Alarm On/Off | 19 | pin goes **HIGH** for the pulse (1 s) |
-| Camera On/Off | 23 | pin goes **HIGH** for the pulse (1 s) |
+| Switch Alarm On/Off | 19 | pin goes **HIGH** for the pulse (3.5 s) |
+| Camera On/Off | 23 | pin goes **HIGH** for the pulse (3.5 s) |
 | Olarm On/Off | 25 | pin **HIGH** = ON, stays on |
 
 ### Inputs (alarm → ESP32): Alarm Status, Camera Status
@@ -161,12 +163,16 @@ across the keyswitch zone (zone input and COM, with the panel's end-of-line
 resistor wired the way the manual describes). Use a module that is
 **active-HIGH** and works from **3.3 V**. Many cheap "5 V relay modules" are
 active-LOW: they switch ON while the pin is LOW, which would arm or disarm the
-alarm at every restart. Others don't switch reliably from 3.3 V. A 1 s pulse
-gives a relay contact very little wear.
+alarm at every restart. Others don't switch reliably from 3.3 V. A short pulse
+gives a relay contact very little wear. On the Paradox SP6000+, use the **NC**
+contact instead of NO, so that the pulse opens the zone.
 
-**Option B: PhotoMOS solid-state relay (recommended for a keyswitch zone).** For
-example an AQY212, TLP222A or G3VM-61A1. It is silent, has no contact wear, is
-isolated, and works either way round on the zone wires. Wire GPIO → 330 Ω → LED
+**Option B: PhotoMOS solid-state relay (recommended for a keyswitch zone).** It
+comes in two types. A **normally open** (1 Form A) part, such as the AQY212EH,
+TLP222A or G3VM-61A1, closes the zone during the pulse. A **normally closed**
+(1 Form B) part, such as the **AQY412EH**, opens the zone during the pulse:
+this is the one the Paradox SP6000+ needs. Both are silent, have no contact
+wear, are isolated, and work either way round on the zone wires. Wire GPIO → 330 Ω → LED
 anode, and LED cathode → ESP GND. The output pins go across the keyswitch zone,
 just like a switch.
 
@@ -205,6 +211,11 @@ MODULE: circuit inside"), from the tracing by
 TRIG → 100 Ω → both gates, 10 kΩ gate pull-down, 1.8 kΩ + LED to GND, drains to
 OUT−, sources to VIN− (DC−), and OUT+ joined to VIN+. It has no flyback diode.
 
+**Paradox SP6000+:** Options C, D and E, and the NO contact of Option A, all
+**close** the zone. The SP6000+ keyswitch zone is closed at rest and must
+**open** for the key press, so use Option B with the normally closed
+**AQY412EH**, or the **NC** contact of a relay module (Option A).
+
 **Olarm On/Off** stays ON, so if it switches the Olarm's power or an input that
 carries real current, use a relay module (Option A) sized for that current.
 
@@ -241,18 +252,89 @@ populate).
 - **Status to the ESP:** a PGM output on the alarm panel switches a **relay**.
   That relay's **C / NO / NC** contacts are free (dry: no voltage from the
   panel on them) and go to the ESP as its input.
-- **Arm/disarm from the ESP:** the ESP sends a **1-second pulse** to a zone on
-  the alarm panel. The panel reads that zone, set up as a **momentary
-  keyswitch** zone, and arms or disarms at each pulse.
+- **Arm/disarm from the ESP:** the ESP sends a **3.5-second pulse** to a zone
+  on the alarm panel. The zone is closed at rest, and the pulse opens it. The
+  panel reads that zone, set up as a **momentary keyswitch** zone, and arms or
+  disarms at each pulse.
 
 ```
  Alarm panel                                         ESP32
  PGM ──► relay coil     relay C / NO ──[input]──►   GPIO 5  Alarm Status   (Input)
- Zone (keyswitch) ◄──[PhotoMOS output]──────────    GPIO 19 Switch Alarm   (Output, 1 s pulse)
+ Zone (keyswitch) ◄──[PhotoMOS, N.C.]───────────    GPIO 19 Switch Alarm   (Output, 3.5 s pulse)
 ```
 
 Camera Status (GPIO 17) and Camera On/Off (GPIO 23) are wired the same way if
 the camera system works like this too.
+
+### The alarm panel: Paradox SP6000+
+
+The alarm system is a **Paradox SP6000+** with:
+
+- one **TM70** touch keypad and two **K32LCD+** keypads;
+- three **ZX8SP** zone expanders, which take it to **32 zones** (8 on the
+  panel board plus 3 × 8);
+- one **PGM82** module, which adds **8 relay outputs** (PGMs).
+
+The Paradox manuals are kept in `Hardware/Paradox/` on the computer only.
+They are Paradox's documents, so they are not in git. The page numbers below
+refer to the *SP+ Series Installation Guide* and *Programming Guide*.
+
+**The keyswitch zone (for Switch Alarm On/Off):**
+
+- The panel's zones are **closed at rest** (all the wiring in Figure 1, p. 12,
+  uses normally closed contacts), and the panel reacts when a zone **opens**
+  (Zone Timers, p. 27). That is why the output uses the normally closed
+  **AQY412EH**: the zone stays closed, and the 3.5 s pulse opens it.
+- **Momentary keyswitch** (p. 28): "turn the keyswitch to the ON position for
+  **three seconds**, then turn it to the OFF position." The pulse is 3.5 s:
+  the 3 s plus the default 600 ms zone timer (sections [041]–[044]).
+- A keyswitch zone must be one of the **8 zones on the panel board
+  (Z1–Z8)**. Keypad zones, ZX8SP zones and wireless zones can't be keyswitch
+  zones (zone definitions, p. 22). The ZX8SP also doesn't support ATZ
+  (its manual). Don't use an ATZ (doubled) zone for the keyswitch.
+- Program the zone with **zone definition 26 = Keyswitch Momentary** in its
+  section [001]–[032], and set its keyswitch options (Stay, Sleep, Arm only)
+  as needed (p. 28).
+- **End-of-line resistors** are **1 kΩ**. They are off by default, and are
+  switched on for **all** hardwired zones at once in section [706] option 2
+  (p. 27). If they are on, wire the 1 kΩ in series with the PhotoMOS output,
+  as in "N.C., With EOL" in Figure 1.
+
+**The status input (for Alarm Status), choices to be made:**
+
+- The panel's own PGMs are **solid-state outputs**, not relay contacts. Jumper
+  JP2 sets them to switch to ground (−) or to give out +12 V (+). They are
+  rated 100 mA (PGM1 and PGM2: 150 mA), which is enough for a 12 V relay coil
+  (about 30–40 mA) or the optocoupler of Input Option A.
+- The **PGM82** has 8 **Form C relays** (24 V, 4 A) with free C / NO / NC
+  contacts. One of them, programmed to follow "system armed", can go
+  **straight** to Input Option B, with no extra relay.
+- The panel board also has a **RELAY** terminal (the "+1 optional" PGM). If the
+  relay is fitted on your board, it can be used the same way.
+- Whichever output is used, program it as **steady** (PGM option 4 OFF), with
+  **system armed** as its activation event (PGM options, Programming Guide
+  p. 25).
+
+**Power from the panel's AUX 12 V:** the SP6000+ supplies at most **1 A** from
+AUX, and shuts down at 1.5 A (p. 8). BELL and AUX together must stay under
+1.6 A. The keypads and expanders also run from AUX. Their maximum currents,
+from the manuals:
+
+| Load | Maximum current |
+|---|---|
+| TM70 touch keypad (full brightness, with sounder) | 250 mA + 80 mA |
+| 2 × K32LCD+ keypad | 2 × 86 mA (the K32LCD+ manual says up to 150 mA each) |
+| 3 × ZX8SP zone expander | 3 × 28 mA |
+| PGM82 (all 8 relays on) | 315 mA (about 40 mA per relay that is on) |
+| ESP32 interface (ESP32 through the buck converter, plus 2 relays) | about 170 mA |
+| **Total, everything at maximum** | **about 1,070 mA** |
+
+Everything at maximum at the same time is just over 1 A. In normal use, with
+the TM70 dimmed and only one or two PGM82 relays on, it is about 0.8 A. The
+general text of the guide (p. 11) also advises keeping AUX loads under 700 mA.
+To keep a safe margin, power the ESP32 interface (or the PGM82, which accepts
+11–16 V) from a separate 12 V supply with its own battery, or measure the
+real AUX current once everything is connected.
 
 ### 1. Status input: relay contact → GPIO 5 (Input Option B)
 
@@ -292,39 +374,62 @@ the ESP.
   system is armed), this only changes an SDIO timing setting that this project
   doesn't use, so the ESP still starts normally.
 
-### 2. Arm/disarm output: GPIO 19 → 1-second pulse → zone (Output Option B)
+### 2. Arm/disarm output: GPIO 19 → 3.5-second pulse → zone (Output Option B)
 
-A **PhotoMOS** solid-state relay takes the place of a keyswitch on the zone.
-While GPIO 19 is HIGH (1 s), its output closes the zone, and the panel reads
-that as one keyswitch press.
+A **normally closed PhotoMOS** solid-state relay takes the place of a
+keyswitch on the zone. At rest its output is closed, so the zone is closed
+(normal). While GPIO 19 is HIGH (3.5 s), its output opens the zone, and the
+panel reads that as one keyswitch press.
 
 ```
- ESP32                          AQY212EH / TLP222A                 Alarm panel
- GPIO 19 ──[ 330R ]──┬── 1 LED +          out 4 ──────────────  Zone Z
-                   [ 10k ]                                       (EOL resistor as the
- GND ────────────────┴── 2 LED -          out 3 ──────────────  Zone COM   manual shows)
+ ESP32                          AQY412EH (normally closed)        Alarm panel (SP6000+)
+ GPIO 19 ──[ 330R ]──┬── 1 LED +          out 4 ──────────────  Zone Z1..Z8
+                   [ 10k ]                                       (on the panel board)
+ GND ────────────────┴── 2 LED -          out 3 ──────────────  Zone COM (C)
 ```
 
-- Wire the PhotoMOS output, and the zone's end-of-line (EOL) resistor, exactly
-  as the panel's installer manual shows for a keyswitch. The PhotoMOS works
-  either way round on the zone wires.
-- **330 Ω:** gives about 6 mA, inside the 5–10 mA Panasonic recommends for
-  the AQY212EH (it needs at most 3 mA to switch on).
-- **Part to order:** **AQY212EH** (DIP-4, through-hole). AQY212EHA, -EHAX and
-  -EHAZ are the surface-mount versions. Omron G3VM-61A1 and Toshiba TLP222A
-  (end of life) fit the same footprint.
-- **10 kΩ pull-down:** keeps the zone from triggering while the ESP restarts or
-  updates, so a restart can never arm or disarm the alarm.
-- **Pulse length:** set by `ALARM_TOGGLE_MS` in `05_ThisSystem.h` (1000 ms).
-  Most panels need a keyswitch to be closed for about 0.3–0.5 s, so 1 s is
-  safe. If the panel misses a press, make it longer. For the camera output it
-  is `CAMERA_TOGGLE_MS`.
+- Use one of the **zones on the panel board (Z1–Z8)**, programmed as
+  **Keyswitch Momentary** (zone definition 26). If EOL resistors are switched
+  on (section [706] option 2), put a **1 kΩ** in series with the PhotoMOS
+  output. The PhotoMOS works either way round on the zone wires.
+- **330 Ω:** gives about 6 mA. The AQY412EH needs at most 3 mA to open.
+- **Part to order:** **AQY412EH** (DIP-4, through-hole). AQY412EHA, -EHAX and
+  -EHAZ are the surface-mount versions. It has the same pins as the AQY212EH:
+  1 = LED +, 2 = LED −, 3 and 4 = output.
+- **10 kΩ pull-down:** keeps the LED off while the ESP restarts or updates, so
+  the zone stays closed and a restart can never arm or disarm the alarm. If
+  the ESP has no power at all, the zone also stays closed.
+- **Pulse length:** set by `ALARM_TOGGLE_MS` in `05_ThisSystem.h` (3500 ms).
+  The Paradox manual asks for the key to be ON for 3 seconds, and the zone
+  timer adds 600 ms by default. For the camera output it is
+  `CAMERA_TOGGLE_MS`.
 
-### PhotoMOS relays: TLP222A and AQY212EH compared
+### The fitted PhotoMOS: AQY412EH (normally closed)
 
-Either part can be used for U2 and U3 in the schematic. They have the same
-DIP-4 pin layout: 1 = LED +, 2 = LED −, 3 and 4 = output. The datasheets are in
-`docs/datasheets/`:
+The schematic uses the **AQY412EH** for U2 and U3. Its datasheet is
+`docs/datasheets/AQY41xEH_AQY412EH_Panasonic_datasheet.pdf` (Panasonic GU-E
+1 Form B family; the AQY412EH is the 60 V part).
+
+| Item | AQY412EH (Panasonic) | Needed here |
+|---|---|---|
+| Type | PhotoMOS, 1 Form B (normally closed) | Zone closed at rest, opened by the pulse |
+| Package | DIP-4 (AQY412EHA = surface mount) | DIP-4 for the schematic footprint |
+| Output voltage, max | 60 V (peak AC / DC) | Zone voltage, about 12–14 V |
+| Output current, max | 550 mA continuous, 1.5 A peak | A few mA for a zone input |
+| On resistance (LED off) | 1 Ω typical, 2.5 Ω max | Low enough for any zone |
+| LED current to open | 1.4 mA typical, **3 mA max** | About 6 mA from GPIO 19/23 through 330 Ω |
+| LED current at which it closes again | 0.4 mA min, 1.3 mA typical | The 10 kΩ pull-down holds the LED at 0 mA |
+| LED forward voltage | 1.14 V typical at 5 mA, 1.5 V max | Fine for 3.3 V |
+| LED current, absolute max | 50 mA | About 6 mA |
+| Isolation, input to output | 5,000 V AC (reinforced) | Isolates the ESP from the alarm |
+| Operating temperature | −40 to +85 °C | Indoor alarm box |
+
+### Normally open PhotoMOS relays: TLP222A and AQY212EH compared
+
+These **normally open** parts close the zone during the pulse. They suit a
+panel whose keyswitch zone is open at rest, but **not the Paradox SP6000+**.
+They have the same DIP-4 pin layout as the AQY412EH: 1 = LED +, 2 = LED −,
+3 and 4 = output. The datasheets are in `docs/datasheets/`:
 
 - `TLP222A_Toshiba_datasheet.pdf` (Toshiba, revision 2002-04-25)
 - `AQY21xEH_AQY212EH_Panasonic_datasheet.pdf` (Panasonic GU-E family,
@@ -341,18 +446,17 @@ DIP-4 pin layout: 1 = LED +, 2 = LED −, 3 and 4 = output. The datasheets are i
 | Recommended LED current | 5–25 mA | 5–10 mA | 330 Ω (R8, R10) gives about 6 mA |
 | LED forward voltage | 1.15 V typical (10 mA) | 1.25 V typical, 1.5 V max | Fine for 3.3 V |
 | LED current, absolute max | 50 mA | 50 mA | About 6 mA |
-| Turn-on / turn-off time | 0.8 ms / 0.1 ms typical | 1 ms / 0.05 ms typical | Much faster than the 1 s pulse |
+| Turn-on / turn-off time | 0.8 ms / 0.1 ms typical | 1 ms / 0.05 ms typical | Much faster than the pulse |
 | Off-state leakage | 1 µA max | 1 µA max | Too small for a zone to notice |
 | Isolation, input to output | 2,500 Vrms | 5,000 V AC (reinforced) | Both isolate the ESP from the alarm |
 | Operating temperature | −40 to +85 °C | −40 to +85 °C | Indoor alarm box |
 | Availability | Toshiba lists it as **end of life** | In production | Prefer the AQY212EH for new builds |
 
-**Choice:** both work in this circuit. The **AQY212EH** is the better buy: it
-is still in production, has more isolation and slightly lower on resistance.
-The schematic uses the **AQY212EH** for U2 and U3, with **330 Ω** for R8 and
-R10. That gives the LED about 6 mA: twice the 3 mA it needs to switch, inside
-the 5–10 mA Panasonic recommends, and well within what an ESP32 pin can
-supply.
+**Choice, for a panel that needs a normally open contact:** both work. The
+**AQY212EH** is the better buy: it is still in production, has more isolation
+and slightly lower on resistance. With **330 Ω** the LED gets about 6 mA:
+twice the 3 mA it needs to switch, inside the 5–10 mA Panasonic recommends,
+and well within what an ESP32 pin can supply.
 
 ### Testing a "P222A" (TLP222A) bought online
 
@@ -371,15 +475,21 @@ may be old, used, re-marked or copied parts. Test each one before you fit it:
    cleanly every time.
 
 A part that stays open, reads much more than 2 Ω, or does not switch back off
-is faulty or a poor copy: do not use it. Buy a few spares, or buy the
+is faulty or a poor copy: do not use it.
+
+The normally closed **AQY412EH** can be tested the same way, but the readings
+are the other way round: **below about 2.5 Ω with the LED off**, and **open
+(OL) with the LED on**. Buy a few spares, or buy the
 AQY212EH from a proper supplier (for example RS, Mouser or Communica).
 
 ### 3. Steps to put it into use
 
-1. **Program the panel** (installer menu):
-   - set the PGM to switch the relay when the system is **armed**;
-   - set the zone used by the ESP as a **momentary keyswitch** zone, with the
-     EOL resistor the panel uses.
+1. **Program the panel** (installer menu, see "The alarm panel: Paradox
+   SP6000+" above):
+   - set the PGM (or PGM82 relay) to switch on, steady, when the system is
+     **armed**;
+   - set the zone used by the ESP, one of Z1–Z8 on the panel board, to zone
+     definition **26 = Keyswitch Momentary**.
 2. **Wire the status input** (section 1) and check the ALARM page: arm the
    panel by keypad, and *Alarm Status (Input GPIO 5)* should show **ARMED**.
    Disarm it, and it should show **DISARMED**. If it shows the opposite, move
@@ -394,7 +504,8 @@ AQY212EH from a proper supplier (for example RS, Mouser or Communica).
 **Parts for alarm and camera:**
 - for each of the 2 status inputs: 1 kΩ, 2.2 kΩ, 100 nF (and a 1N4007 if the
   relay is a separate relay);
-- for each of the 2 pulse outputs: an AQY212EH (through-hole), 330 Ω, 10 kΩ.
+- for each of the 2 pulse outputs: an **AQY412EH** (normally closed,
+  through-hole), 330 Ω, 10 kΩ.
 
 **Olarm On/Off (GPIO 25)** stays switched ON. Its circuit depends on what it
 controls: a PhotoMOS for a signal input, or an active-HIGH relay module for
