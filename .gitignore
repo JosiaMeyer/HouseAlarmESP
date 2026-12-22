@@ -21,3 +21,6 @@
 
 # Board-specific file system images (WiFi passwords!) - never commit
 **/data/
+
+# Paradox SP6000+ manuals (third-party documents, kept local only)
+Hardware/Paradox/
