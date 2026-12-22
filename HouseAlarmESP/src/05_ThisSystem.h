@@ -41,10 +41,12 @@
 	#define OPIN_OLARM_SWITCH 25 // Olarm On/Off — HIGH = ON, stays (ALARM page)
 
 	// How long GPIO 19 stays HIGH (and the ALARM line green) per TOGGLE press.
+	// Paradox SP6000+ momentary keyswitch zone: the key must be ON (zone open)
+	// for 3 s (Installation Guide p. 28), plus the 600 ms default zone timer.
 	// Change it here and build again.
-	#define ALARM_TOGGLE_MS 1000
+	#define ALARM_TOGGLE_MS 3500
 	// Same for GPIO 23 (Camera On/Off).
-	#define CAMERA_TOGGLE_MS 1000
+	#define CAMERA_TOGGLE_MS 3500
 
 // =============================================================================
 // Input Pin Numbers  (IPIN_*)

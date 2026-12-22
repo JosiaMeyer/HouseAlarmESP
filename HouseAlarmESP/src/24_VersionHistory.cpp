@@ -22,6 +22,9 @@ static const char VERSION_HISTORY[] PROGMEM = R"TXT(
   "restarting" and kept saying so, although the device had restarted.
   The page now waits for the device to come back and reloads itself,
   so it shows the new Installed Firmware.
+- ALARM page: the Switch Alarm On/Off and Camera On/Off pulses are now
+  3.5 seconds (were 1 second).  The Paradox SP6000+ needs a momentary
+  keyswitch zone to be held for 3 seconds.
 
 0.1.11  (21 Dec 2026)
 - ALARM page: each row shows Input or Output and its GPIO pin in
