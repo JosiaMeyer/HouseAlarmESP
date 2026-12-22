@@ -142,8 +142,10 @@ It works with every PGM type.
 **Option B: dry relay contact.** If the panel has a relay PGM, or you add a
 small 12 V relay driven by the PGM, wire the relay's normally open (NO) contact
 between the GPIO and the ESP GND. That is exactly what the firmware expects
-today. Add 1 kΩ in series and 100 nF from the GPIO to GND to filter noise on long
-wires.
+today. Add a 2.2 kΩ pull-up to 3V3 on the contact, then 1 kΩ in series to the
+GPIO with 100 nF from the GPIO to GND, to filter noise on long wires. Keep the
+pull-up on the contact side of the 1 kΩ, so the GPIO goes to 0 V when the
+contact closes.
 
 **Option C: voltage divider (cheapest, not isolated).** Use 12 kΩ from the PGM
 to the GPIO and 3.3 kΩ from the GPIO to GND. That gives about 3.0 V at 13.8 V,
@@ -261,10 +263,17 @@ the ESP.
 ```
  Relay (switched by the PGM)                 ESP32
   C ─────────────────────────────────────────  GND
-  NO ────────[ 1k ]───────────┬──────────────  GPIO 5  (Alarm Status)
-                              ├──[ 2.2k ]────  3V3     (extra pull-up)
-                              └──[ 100 nF ]──  GND
+  NO ──────┬───────[ 1k ]───────┬────────────  GPIO 5  (Alarm Status)
+           │                    └─[ 100 nF ]─  GND
+           └─[ 2.2k ]────────────────────────  3V3     (pull-up)
 ```
+
+- **Order matters:** the 2.2 kΩ pull-up goes on the **relay side** of the
+  1 kΩ. When the contact closes, it pulls that point to 0 V, and the GPIO
+  follows through the 1 kΩ (the GPIO draws almost no current), so it reads
+  **0 V**. If the pull-up were on the GPIO side, the 2.2 kΩ and 1 kΩ would form
+  a voltage divider: the GPIO would only drop to about 3.3 V × 1k / 3.2k ≈
+  **1.0 V**, which is above the 0.8 V the ESP32 needs to be sure of a LOW.
 
 - **NO or NC?** The firmware shows **ARMED when the contact is closed**. Use
   the contact that is closed while the system is armed:
