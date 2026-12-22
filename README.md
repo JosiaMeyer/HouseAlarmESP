@@ -331,7 +331,7 @@ DIP-4 pin layout: 1 = LED +, 2 = LED −, 3 and 4 = output. The datasheets are i
 | LED current to switch on | 1.6 mA typical, **3 mA max** | 1.2 mA typical, **3 mA max** | About 6 mA from GPIO 19/23 through 330 Ω |
 | Recommended LED current | 5–25 mA | 5–10 mA | 330 Ω (R8, R10) gives about 6 mA |
 | LED forward voltage | 1.15 V typical (10 mA) | 1.25 V typical, 1.5 V max | Fine for 3.3 V |
-| LED current, absolute max | 50 mA | 50 mA | About 4 mA |
+| LED current, absolute max | 50 mA | 50 mA | About 6 mA |
 | Turn-on / turn-off time | 0.8 ms / 0.1 ms typical | 1 ms / 0.05 ms typical | Much faster than the 1 s pulse |
 | Off-state leakage | 1 µA max | 1 µA max | Too small for a zone to notice |
 | Isolation, input to output | 2,500 Vrms | 5,000 V AC (reinforced) | Both isolate the ESP from the alarm |
