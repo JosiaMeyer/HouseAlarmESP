@@ -164,7 +164,7 @@ gives a relay contact very little wear.
 
 **Option B: PhotoMOS solid-state relay (recommended for a keyswitch zone).** For
 example an AQY212, TLP222A or G3VM-61A1. It is silent, has no contact wear, is
-isolated, and works either way round on the zone wires. Wire GPIO → 470 Ω → LED
+isolated, and works either way round on the zone wires. Wire GPIO → 330 Ω → LED
 anode, and LED cathode → ESP GND. The output pins go across the keyswitch zone,
 just like a switch.
 
@@ -286,7 +286,7 @@ that as one keyswitch press.
 
 ```
  ESP32                          AQY212EH / TLP222A                 Alarm panel
- GPIO 19 ──[ 470R ]──┬── 1 LED +          out 4 ──────────────  Zone Z
+ GPIO 19 ──[ 330R ]──┬── 1 LED +          out 4 ──────────────  Zone Z
                    [ 10k ]                                       (EOL resistor as the
  GND ────────────────┴── 2 LED -          out 3 ──────────────  Zone COM   manual shows)
 ```
@@ -294,8 +294,11 @@ that as one keyswitch press.
 - Wire the PhotoMOS output, and the zone's end-of-line (EOL) resistor, exactly
   as the panel's installer manual shows for a keyswitch. The PhotoMOS works
   either way round on the zone wires.
-- **470 Ω:** gives about 4 mA, and the AQY212EH or TLP222A needs only about
-  3 mA to switch on.
+- **330 Ω:** gives about 6 mA, inside the 5–10 mA Panasonic recommends for
+  the AQY212EH (it needs at most 3 mA to switch on).
+- **Part to order:** **AQY212EH** (DIP-4, through-hole). AQY212EHA, -EHAX and
+  -EHAZ are the surface-mount versions. Omron G3VM-61A1 and Toshiba TLP222A
+  (end of life) fit the same footprint.
 - **10 kΩ pull-down:** keeps the zone from triggering while the ESP restarts or
   updates, so a restart can never arm or disarm the alarm.
 - **Pulse length:** set by `ALARM_TOGGLE_MS` in `05_ThisSystem.h` (1000 ms).
@@ -320,8 +323,8 @@ DIP-4 pin layout: 1 = LED +, 2 = LED −, 3 and 4 = output. The datasheets are i
 | Output voltage, max | 60 V | 60 V (peak AC / DC) | Zone voltage, about 12–14 V |
 | Output current, max | 500 mA | 550 mA continuous, 1.5 A peak (100 ms) | A few mA for a zone input |
 | On resistance | 1 Ω typical, 2 Ω max | 0.85 Ω typical, 2.5 Ω max | Low enough for any zone |
-| LED current to switch on | 1.6 mA typical, **3 mA max** | 1.2 mA typical, **3 mA max** | About 4 mA from GPIO 19/23 through 470 Ω |
-| Recommended LED current | 5–25 mA | 5–10 mA | 470 Ω gives about 4 mA; use 330 Ω (about 6 mA) for more margin |
+| LED current to switch on | 1.6 mA typical, **3 mA max** | 1.2 mA typical, **3 mA max** | About 6 mA from GPIO 19/23 through 330 Ω |
+| Recommended LED current | 5–25 mA | 5–10 mA | 330 Ω (R8, R10) gives about 6 mA |
 | LED forward voltage | 1.15 V typical (10 mA) | 1.25 V typical, 1.5 V max | Fine for 3.3 V |
 | LED current, absolute max | 50 mA | 50 mA | About 4 mA |
 | Turn-on / turn-off time | 0.8 ms / 0.1 ms typical | 1 ms / 0.05 ms typical | Much faster than the 1 s pulse |
@@ -332,10 +335,10 @@ DIP-4 pin layout: 1 = LED +, 2 = LED −, 3 and 4 = output. The datasheets are i
 
 **Choice:** both work in this circuit. The **AQY212EH** is the better buy: it
 is still in production, has more isolation and slightly lower on resistance.
-With 470 Ω the LED gets about 4 mA, which is above the 3 mA both parts need
-to switch, but below the 5 mA both makers recommend. For extra margin you can
-use **330 Ω** for R8 and R10, giving about 6 mA, which is still well within
-what an ESP32 pin can supply.
+The schematic uses the **AQY212EH** for U2 and U3, with **330 Ω** for R8 and
+R10. That gives the LED about 6 mA: twice the 3 mA it needs to switch, inside
+the 5–10 mA Panasonic recommends, and well within what an ESP32 pin can
+supply.
 
 ### 3. Steps to put it into use
 
@@ -357,7 +360,7 @@ what an ESP32 pin can supply.
 **Parts for alarm and camera:**
 - for each of the 2 status inputs: 1 kΩ, 2.2 kΩ, 100 nF (and a 1N4007 if the
   relay is a separate relay);
-- for each of the 2 pulse outputs: an AQY212EH or TLP222A, 470 Ω, 10 kΩ.
+- for each of the 2 pulse outputs: an AQY212EH (through-hole), 330 Ω, 10 kΩ.
 
 **Olarm On/Off (GPIO 25)** stays switched ON. Its circuit depends on what it
 controls: a PhotoMOS for a signal input, or an active-HIGH relay module for
