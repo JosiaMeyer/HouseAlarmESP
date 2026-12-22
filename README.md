@@ -345,6 +345,26 @@ R10. That gives the LED about 6 mA: twice the 3 mA it needs to switch, inside
 the 5–10 mA Panasonic recommends, and well within what an ESP32 pin can
 supply.
 
+### Testing a "P222A" (TLP222A) bought online
+
+Toshiba usually prints its photorelays without the "TL" in front, so a chip
+marked **P222A** is sold as a TLP222A. Online shops such as AliExpress sometimes list it as a TI part, but the
+TLP222A is made only by Toshiba. Because it is end of life, cheap online stock
+may be old, used, re-marked or copied parts. Test each one before you fit it:
+
+1. Fit the chip in a breadboard. Pin 1 is next to the dot on the top.
+2. Connect **3.3 V → 330 Ω → pin 1** (LED +), and **pin 2 → GND** (LED −).
+   Leave the 3.3 V disconnected for now.
+3. Set a multimeter to the ohms range and connect it to **pins 3 and 4**.
+4. **LED off** (3.3 V disconnected): the meter must show open (OL).
+5. **LED on** (3.3 V connected): the meter must show **less than about 2 Ω**.
+6. Connect and disconnect the 3.3 V a few times. The reading must switch
+   cleanly every time.
+
+A part that stays open, reads much more than 2 Ω, or does not switch back off
+is faulty or a poor copy: do not use it. Buy a few spares, or buy the
+AQY212EH from a proper supplier (for example RS, Mouser or Communica).
+
 ### 3. Steps to put it into use
 
 1. **Program the panel** (installer menu):
