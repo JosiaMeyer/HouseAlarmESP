@@ -197,6 +197,11 @@ of its MOSFET (Alpha & Omega AOD4184A, marked "D4184") is
 40 V, its gate turns on at 1.7–2.6 V, and it is fully specified only from 4.5 V
 (under 9.5 mΩ). From a 3.3 V GPIO it is only partly on. That is plenty for a
 zone's few mA, but **don't use a 3.3 V GPIO to switch high currents** with it.
+The circuit inside the module is redrawn in the KiCad schematic ("DC-SSR_200912
+MODULE: circuit inside"), from the tracing by
+[ProtoSupplies](https://protosupplies.com/product/high-power-dual-mosfet-switch-module/):
+TRIG → 100 Ω → both gates, 10 kΩ gate pull-down, 1.8 kΩ + LED to GND, drains to
+OUT−, sources to VIN− (DC−), and OUT+ joined to VIN+. It has no flyback diode.
 
 **Olarm On/Off** stays ON, so if it switches the Olarm's power or an input that
 carries real current, use a relay module (Option A) sized for that current.
