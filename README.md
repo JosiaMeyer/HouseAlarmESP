@@ -285,6 +285,8 @@ The alarm system is a **Paradox SP6000+** with:
   panel board plus 3 × 8);
 - one **PGM82** module, which adds **8 relay outputs** (PGMs).
 
+How the keypads are wired is in "5. Keypads" below.
+
 The Paradox manuals are kept in `Hardware/Paradox/` on the computer only.
 They are Paradox's documents, so they are not in git. The page numbers below
 refer to the *SP+ Series Installation Guide* and *Programming Guide*.
@@ -575,6 +577,93 @@ alarm keeps working even if the ESP goes off. The status relays are on the
 alarm's side (switched by the panel's PGMs), so they don't depend on this
 supply. If the solar system ever shuts down, the ESP restarts by itself when
 the power comes back.
+
+### 5. Keypads: TM70 and 2 × K32LCD+
+
+The keypad wiring has its own KiCad schematic:
+`Hardware/Keypads/Keypads.kicad_sch` (also as `Keypads.pdf`, with the parts
+list in `Keypads_BOM.csv`). It comes from the SP6000+ board drawing
+(*SP+ Series Installation Guide*, p. 8) and the TM70 and K32LCD+ install
+guides.
+
+All keypads connect **in parallel** to the same four wires, the **combus**:
+
+| Keypad wire | Panel terminal | What it does |
+|---|---|---|
+| RED | **AUX +** | +12 V power |
+| BLK | **AUX −** | 0 V |
+| GRN | **GRN** | Data |
+| YEL | **YEL** | Data / clock |
+
+The panel has these four signals in two places, joined on the board:
+
+- the **screw terminals** in the bottom row (`… BELL + − | AUX + − | GRN | YEL | Z1 …`);
+- a small 4-pin **SERVICE KEYPAD** connector. The guide's drawing labels its
+  pins **+ AUX − GRN YEL**: pin 1 AUX +, pin 2 AUX −, pin 3 GRN, pin 4 YEL.
+
+```
+ SP6000+ panel                                Keypads
+ SERVICE KEYPAD   1 + AUX ──────────────────  RED  ┐
+ connector        2 − AUX ──────────────────  BLK  │  TM70
+                  3 GRN   ──────────────────  GRN  │  (keypad 1)
+                  4 YEL   ──────────────────  YEL  ┘
+
+ Screw terminals  AUX +   ──────────────────  RED  ┐
+                  AUX −   ──────────────────  BLK  │  K32LCD+ #1 (keypad 2)
+                  GRN     ──────────────────  GRN  │  and, in parallel,
+                  YEL     ──────────────────  YEL  ┘  K32LCD+ #2 (keypad 3)
+```
+
+**Keypad 1: TM70 on the SERVICE KEYPAD connector**
+
+- The TM70's wire harness plugs onto the TM70's board. Its colours match the
+  bus colours. Its other end needs a 4-pin plug that fits the panel's SERVICE
+  KEYPAD connector. If you don't have one, use the screw terminals instead:
+  they carry the same four signals.
+- **Measure before you plug in.** The drawing shows the pin order, but not
+  which way round the connector sits on your board. With the panel on, put the
+  meter's black probe on the **AUX −** screw terminal: the **+ AUX** pin shows
+  about **13.8 V**, and the pin next to it 0 V. A plug the wrong way round puts
+  12 V on the data wires and can damage the keypad.
+- Use **18 AWG (about 0.8 mm²)** wire. Thinner wire is allowed only if the cable
+  feeds just this keypad and is shorter than **30 m**. The TM70 draws up to
+  250 mA + 80 mA for the sounder, and the voltage drop on the cable must stay
+  under **1.0 V**.
+- After power-up, the TM70's screen shows the bus voltage at the bottom right.
+  It must be **above 11.5 V**.
+- The **blue** wire is the TM70's keypad zone input (optional, see below).
+
+**Keypads 2 and 3: K32LCD+ on the screw terminals**
+
+- The four combus wires go to the terminal block on the back of the keypad's
+  board (Figure 3 of the K32LCD+ guide). Read the print on the board for the
+  terminal order.
+- Each K32LCD+ can have its own cable to the panel, or the cable can loop from
+  one keypad to the next.
+- It works on 9–16 V and draws at most **150 mA**.
+- **ZX1** is its keypad zone input (optional). **PGM** is a keypad output,
+  which this system doesn't use.
+
+**Keypad zones (optional):** each keypad can have one zone, for example a door
+contact next to the keypad.
+
+- Wire the normally closed contact between the zone input (TM70: blue,
+  K32LCD+: ZX1) and **BLK**.
+- If end-of-line resistors are on (section [706] option 2), add the **1 kΩ** in
+  series with the contact.
+- Give the keypad its zone number: **[ENTER]** → installer code → hold **[★]**
+  for 3 seconds → 2-digit zone number (01–32) → **[ENTER]** (p. 15). Then
+  program that zone like any other zone.
+- If you don't use the zone, leave the wire unconnected.
+
+**Limits and safety:**
+
+- Switch off the mains (the PA1647) **and** disconnect the battery before you
+  wire anything.
+- A keypad can be at most **76 m** from the panel, and all bus cable together
+  at most **230 m**. Up to 15 bus modules (keypads and expanders).
+- The keypads run from the panel's AUX (1 A maximum). They are in the AUX
+  table under "The alarm panel: Paradox SP6000+".
 
 ## Building the firmware yourself
 

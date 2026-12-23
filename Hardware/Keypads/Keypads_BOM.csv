@@ -1,0 +1,6 @@
+"Refs","Value","Footprint","Qty","DNP"
+"KP1","TM70 touch keypad (harness)","","1",""
+"KP2","K32LCD+ keypad #1","","1",""
+"KP3","K32LCD+ keypad #2","","1",""
+"R1,R2,R3","1k EOL","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","3","DNP"
+"SW1,SW2,SW3","Door contact (N.C.)","","3","DNP"
