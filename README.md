@@ -605,25 +605,28 @@ The panel has these four signals in two places, joined on the board:
  SP6000+ panel                                Keypads
                   TM70 service cable:
                   4-pin plug               5-pin plug
- SERVICE KEYPAD   1 + AUX ──────────────────  RED  ┐
- connector        2 − AUX ──────────────────  BLK  │  TM70
-                  3 GRN   ──────────────────  GRN  │  (keypad 1)
-                  4 YEL   ──────────────────  YEL  │
-                          (not connected)     BLUE ┘
+ SERVICE KEYPAD   1 + AUX ──────────────────  RED           ┐
+ connector        2 − AUX ──────────────────  BLK           │  TM70
+                  3 GRN   ──────────────────  GRN           │  (keypad 1)
+                  4 YEL   ──────────────────  YEL           │
+                  NC      ──────────────────  WHITE (Blue)  ┘
 
- Screw terminals  AUX +   ──────────────────  RED  ┐
-                  AUX −   ──────────────────  BLK  │  K32LCD+ #1 (keypad 2)
-                  GRN     ──────────────────  GRN  │  and, in parallel,
-                  YEL     ──────────────────  YEL  ┘  K32LCD+ #2 (keypad 3)
+ Screw terminals  AUX +   ──────────────────  RED           ┐
+                  AUX −   ──────────────────  BLK           │  K32LCD+ #1 (keypad 2)
+                  GRN     ──────────────────  GRN           │  and, in parallel,
+                  YEL     ──────────────────  YEL           ┘  K32LCD+ #2 (keypad 3)
 ```
 
 **Keypad 1: TM70 on the SERVICE KEYPAD connector**
 
 - It connects through the **TM70 service cable**: a home-made cable with a
   **5-pin plug** on the TM70 end and a **4-pin plug** on the panel's SERVICE
-  KEYPAD connector. Only RED, BLK, GRN and YEL go through to the panel.
-- The 5th pin on the TM70 end is the **blue** keypad zone wire. The cable
-  doesn't take it to the panel, so the TM70 keypad zone is **not used**.
+  KEYPAD connector. RED, BLK, GRN and YEL go through to the panel.
+- The 5th wire is the TM70's keypad zone. The TM70's own wire for it is blue,
+  but the cable has no blue wire, so **WHITE** is used: it is written as
+  **WHITE (Blue)**. It is on pin 5 of the 5-pin plug, and for now it is
+  **NC (not connected)** at the 4-pin end, so the TM70 keypad zone is not
+  used yet.
 - If the cable is ever unavailable, the TM70 can go on the screw terminals
   instead: they carry the same four signals.
 - **Measure before you plug in.** The drawing shows the pin order, but not
@@ -653,8 +656,8 @@ The panel has these four signals in two places, joined on the board:
 contact next to the keypad.
 
 - Wire the normally closed contact between the zone input (K32LCD+: ZX1) and
-  **BLK**. The TM70's zone (blue) is not used, because the TM70 service cable
-  doesn't carry it.
+  **BLK**. The TM70's zone, WHITE (Blue) in the TM70 service cable, is NC at
+  the 4-pin end for now.
 - If end-of-line resistors are on (section [706] option 2), add the **1 kΩ** in
   series with the contact.
 - Give the keypad its zone number: **[ENTER]** → installer code → hold **[★]**
