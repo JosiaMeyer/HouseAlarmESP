@@ -227,9 +227,12 @@ carries real current, use a relay module (Option A) sized for that current.
 - Keep the ESP32 and the alarm wiring in one enclosure, and run the long cables
   only on the alarm side of the isolation.
 
-### Powering the ESP32 from the alarm panel
+### Powering the ESP32
 
-The panel's **AUX 12 V** has battery backup, so the ESP keeps working during a
+There are two ways. This build uses the second one (see "4. Power supply"
+below).
+
+**From the alarm panel's AUX:** the panel's **AUX 12 V** has battery backup, so the ESP keeps working during a
 power failure. Use a small 12 V → 5 V buck converter (for example MP1584 or
 LM2596 modules) into the board's **5V** and **GND** pins, which draws about
 1 W. This connects the ESP GND to the alarm COM, so the optocoupler inputs are
@@ -237,6 +240,13 @@ then only protected, not isolated. If you need full isolation, use an isolated
 DC-DC converter of at least **2 W**, such as a B1205S-2W (12 V → 5 V), plus
 470 µF on its output. The Wi-Fi draws short current peaks that a 1 W converter
 can't supply.
+
+**From a separate power supply:** a regulated **5 V** supply into the board's
+**5V** and **GND** pins, through a **1 A slow-blow fuse**, with **470 µF**
+across 5V and GND close to the board. The ESP is then fully separate from the
+alarm, and it doesn't use any of the panel's AUX current. Don't feed the
+**3V3** pin from a supply: that skips the board's own regulator, so any spike
+from the supply goes straight into the chip.
 
 ## How it is implemented for this alarm system
 
@@ -317,8 +327,9 @@ refer to the *SP+ Series Installation Guide* and *Programming Guide*.
 
 **Power from the panel's AUX 12 V:** the SP6000+ supplies at most **1 A** from
 AUX, and shuts down at 1.5 A (p. 8). BELL and AUX together must stay under
-1.6 A. The keypads and expanders also run from AUX. Their maximum currents,
-from the manuals:
+1.6 A. The keypads and expanders run from AUX. The ESP32 and its interface
+**don't**: they have their own power supply (see "4. Power supply" below).
+The maximum currents on AUX, from the manuals:
 
 | Load | Maximum current |
 |---|---|
@@ -326,15 +337,17 @@ from the manuals:
 | 2 × K32LCD+ keypad | 2 × 86 mA (the K32LCD+ manual says up to 150 mA each) |
 | 3 × ZX8SP zone expander | 3 × 28 mA |
 | PGM82 (all 8 relays on) | 315 mA (about 40 mA per relay that is on) |
-| ESP32 interface (ESP32 through the buck converter, plus 2 relays) | about 170 mA |
-| **Total, everything at maximum** | **about 1,070 mA** |
+| 2 status relays switched by panel PGMs (only if separate relays are used, not PGM82 relays) | about 70 mA |
+| ESP32 interface | 0 mA (own power supply) |
+| **Total, everything at maximum** | **about 970 mA** |
 
-Everything at maximum at the same time is just over 1 A. In normal use, with
-the TM70 dimmed and only one or two PGM82 relays on, it is about 0.8 A. The
-general text of the guide (p. 11) also advises keeping AUX loads under 700 mA.
-To keep a safe margin, power the ESP32 interface (or the PGM82, which accepts
-11–16 V) from a separate 12 V supply with its own battery, or measure the
-real AUX current once everything is connected.
+Everything at maximum at the same time is just under 1 A. In normal use, with
+the TM70 dimmed and only one or two PGM82 relays on, it is about 0.7 A. The
+general text of the guide (p. 11) also advises keeping AUX loads under 700 mA,
+so measure the real AUX current once everything is connected. If it is too
+high, the PGM82 (11–16 V) could run from the separate supply's 12 V instead,
+but its 0 V must then join the panel's 0 V (the black combus wire). That also
+joins the ESP's GND to the alarm, so the ESP is no longer isolated.
 
 ### 1. Status input: relay contact → GPIO 5 (Input Option B)
 
@@ -510,6 +523,58 @@ AQY212EH from a proper supplier (for example RS, Mouser or Communica).
 **Olarm On/Off (GPIO 25)** stays switched ON. Its circuit depends on what it
 controls: a PhotoMOS for a signal input, or an active-HIGH relay module for
 power.
+
+### 4. Power supply: a separate supply, not the alarm AUX
+
+The ESP32 and its interface run from a **separate power supply**, not from
+the alarm panel's AUX. The supply has three outputs, each with its own switch
+and a **5 A fuse**:
+
+| Output | Rating | Used for |
+|---|---|---|
+| 12 V | 7.7 A | The Olarm relay coil (K1), through fuse F2 |
+| 5 V | 7.7 A | The ESP32 DevKit's **5V** pin, through fuse F1 |
+| 3.3 V | 6 A | **Not used** |
+
+```
+ Power supply                                              ESP32 DevKit
+ 5 V  ──[switch]──[5 A fuse]──[ F1: 1 A slow-blow ]──┬────  5V
+                                                     = 470 µF 10 V
+ 0 V  ───────────────────────────────────────────────┴────  GND
+ 12 V ──[switch]──[5 A fuse]──[ F2: 500 mA slow-blow ]────  Olarm relay coil (+12V)
+```
+
+- **The extra fuses (F1, F2):** the 5 A fuses protect the power supply. They
+  don't protect the thin wires or the board: the ESP needs only about 0.2 A,
+  so a short could heat the wires a lot before a 5 A fuse blows. Fit F1
+  (**1 A slow-blow, T1A**) and F2 (**500 mA slow-blow, T500mA**) close to the
+  supply's terminals. Slow-blow, so that the 470 µF charging at switch-on
+  doesn't blow them.
+- **470 µF 10 V** across 5V and GND, close to the DevKit: it covers the short
+  current peaks when the Wi-Fi transmits.
+- **Why not the 3.3 V output:** the DevKit's **3V3** pin skips the board's own
+  regulator, so any spike or noise from the supply goes straight into the
+  ESP32. The 5V pin goes through the regulator.
+- **Common 0 V:** the 5 V and 12 V outputs must share their 0 V, because the
+  Olarm relay's transistor switches the 12 V coil to the ESP's GND. Check with
+  a multimeter (continuity between the two 0 V terminals). If they are
+  separate, join them.
+- **Keep it apart from the alarm:** don't connect the supply's 0 V to the
+  alarm's COM / 0 V. The fitted circuits (relay contacts in, PhotoMOS and relay
+  out) keep the ESP fully isolated from the panel. Input Option C (the voltage
+  divider) would join them, so don't use it with this supply.
+- **Before you connect the ESP:** switch on and measure the 5 V output. It
+  should be between **4.9 V and 5.25 V**.
+- **USB:** switch the 5 V off before you plug in a USB cable, for example for a
+  firmware upload.
+
+**When the mains fails:** the power supply has no battery of its own. It runs
+from the house's **solar system**, so the ESP keeps working for as long as the
+solar system supplies power. The alarm panel has its **own battery**, so the
+alarm keeps working even if the ESP goes off. The status relays are on the
+alarm's side (switched by the panel's PGMs), so they don't depend on this
+supply. If the solar system ever shuts down, the ESP restarts by itself when
+the power comes back.
 
 ## Building the firmware yourself
 
