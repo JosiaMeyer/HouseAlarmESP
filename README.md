@@ -556,9 +556,9 @@ and a **5 A fuse**:
   regulator, so any spike or noise from the supply goes straight into the
   ESP32. The 5V pin goes through the regulator.
 - **Common 0 V:** the 5 V and 12 V outputs must share their 0 V, because the
-  Olarm relay's transistor switches the 12 V coil to the ESP's GND. Check with
-  a multimeter (continuity between the two 0 V terminals). If they are
-  separate, join them.
+  Olarm relay's transistor switches the 12 V coil to the ESP's GND. In this
+  supply the 0 V of all three outputs is already joined (checked), and it is
+  not connected to the alarm's 0 V.
 - **Keep it apart from the alarm:** don't connect the supply's 0 V to the
   alarm's COM / 0 V. The fitted circuits (relay contacts in, PhotoMOS and relay
   out) keep the ESP fully isolated from the panel. Input Option C (the voltage
