@@ -2,7 +2,7 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "a648ef61-1aed-450b-bc2b-11e681eadfa8")
+	(uuid "c71ad1dc-71cb-42e6-b5d3-2699ffac76b6")
 	(paper "A3")
 	(title_block
 		(title "HouseAlarmESP - Paradox SP6000+ keypads")
@@ -473,6 +473,280 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x06"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x06"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x06_1_1"
+				(rectangle
+					(start -1.27 6.35)
+					(end 1.27 -8.89)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -804,280 +1078,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_01x06"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x06"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x06_1_1"
-				(rectangle
-					(start -1.27 6.35)
-					(end 1.27 -8.89)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 5.207)
-					(end 0 4.953)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -4.953)
-					(end 0 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start -1.27 -7.493)
-					(end 0 -7.747)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 5.08 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -7.62 0)
-					(length 3.81)
-					(name "Pin_6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 	)
 	(text "SP6000+ PANEL: the combus (4 wires)"
 		(exclude_from_sim no)
@@ -1089,7 +1089,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "8a0a2157-44e6-445e-bc34-dfcad2f46755")
+		(uuid "3490e172-9769-4c43-a64b-a170b40ddfa0")
 	)
 	(text "These two connectors are ON the panel board and are joined there:\nthe screw terminals and the 4-pin SERVICE KEYPAD connector carry the same 4 signals."
 		(exclude_from_sim no)
@@ -1100,7 +1100,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "fa80fb18-4fa6-4e73-bf94-e0bce6a13a83")
+		(uuid "77d4bbba-57c2-4e47-8b19-ccfba4a08e25")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
@@ -1111,7 +1111,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "a1777542-64bb-4ff2-ba21-55acca55effa")
+		(uuid "47eee343-82a2-4d90-9ea4-a79bd7c0c435")
 		(property "Reference" "J1"
 			(at 66.58 70.74 0)
 			(effects
@@ -1156,20 +1156,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "c46f7f89-8208-4b4b-bd79-1933e397b584")
+			(uuid "90069774-87ab-4ad6-9850-eee1ca77e289")
 		)
 		(pin "2"
-			(uuid "d4b2f601-6f6a-41b0-9205-b2332a969fea")
+			(uuid "000fedff-a8a4-49d6-9463-45a2ac2f43d1")
 		)
 		(pin "3"
-			(uuid "64ba2838-515b-4d60-900d-be82ce134175")
+			(uuid "57fe0b7e-7002-4f77-a6f9-a463e8738d81")
 		)
 		(pin "4"
-			(uuid "64d1af89-2add-4efc-bf0e-6bd01f6b7888")
+			(uuid "4c5a0e69-6358-4555-8d74-8ee6758fc4dc")
 		)
 		(instances
 			(project "Keypads"
-				(path "/a648ef61-1aed-450b-bc2b-11e681eadfa8"
+				(path "/c71ad1dc-71cb-42e6-b5d3-2699ffac76b6"
 					(reference "J1")
 					(unit 1)
 				)
@@ -1185,7 +1185,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "4c7c11c2-ebae-46cc-96f4-56748586acb3")
+		(uuid "8e7e4668-2aee-4d3d-a79f-b2ea4cd0c2e5")
 	)
 	(text "AUX -   (black)"
 		(exclude_from_sim no)
@@ -1196,7 +1196,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "d88dfd47-c88c-407c-a1d0-9c2bc146193e")
+		(uuid "f47b704a-1705-49cf-bffb-cfe805c095c8")
 	)
 	(text "GRN"
 		(exclude_from_sim no)
@@ -1207,7 +1207,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "d552f445-b798-4df7-9658-70bc3f1c4f69")
+		(uuid "360202ac-a3b6-4bd8-b7b0-ddff336773ec")
 	)
 	(text "YEL"
 		(exclude_from_sim no)
@@ -1218,7 +1218,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "bbdfece7-6562-402e-8aa4-2ddc8da82b23")
+		(uuid "4594a88a-424e-4bcd-b24e-d2233f47bdbe")
 	)
 	(wire
 		(pts
@@ -1228,7 +1228,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "20712dae-5792-40a9-9991-b89517096d74")
+		(uuid "8e643221-9d14-49f8-b112-c1b7c8d05809")
 	)
 	(label "AUX_POS"
 		(at 86.36 76.2 0)
@@ -1238,7 +1238,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f1ccc333-8c5c-4fe4-80e6-87b6952d08cc")
+		(uuid "aa860cb7-005b-43e6-ac20-b710788cced0")
 	)
 	(wire
 		(pts
@@ -1248,7 +1248,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4037cbc1-94aa-4c6c-8c1c-ebac62c34ef5")
+		(uuid "4e6e4c33-d698-46ef-a702-fec72d0f49e7")
 	)
 	(label "AUX_NEG"
 		(at 86.36 78.74 0)
@@ -1258,7 +1258,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c779d072-6146-4925-adec-00901e293e2c")
+		(uuid "6b229718-b930-46d8-968d-9349a68dfce8")
 	)
 	(wire
 		(pts
@@ -1268,7 +1268,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c0d333ad-6b13-4049-a5ff-8d2dc601585f")
+		(uuid "a381f3b2-d9e4-4895-b143-892e5c65322d")
 	)
 	(label "COMBUS_GRN"
 		(at 86.36 81.28 0)
@@ -1278,7 +1278,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8266a0fe-6d89-42df-aacf-85403cc67617")
+		(uuid "3d932b60-4663-4b24-b636-88a108e96f80")
 	)
 	(wire
 		(pts
@@ -1288,7 +1288,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fafb9875-6ea9-42b5-b2fc-2b3187493a1d")
+		(uuid "70cba8e6-a327-4642-88e0-efa04eac37da")
 	)
 	(label "COMBUS_YEL"
 		(at 86.36 83.82 0)
@@ -1298,7 +1298,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "3a8708e1-505d-49d9-b336-b49d595a3373")
+		(uuid "472edbfb-a5fb-41a2-84b3-1c05463a0f0f")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
@@ -1309,7 +1309,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2c8d31da-597e-4c3b-905a-a1ecb5bd57f9")
+		(uuid "0e6ac829-17bb-47ba-b8da-b419c7863389")
 		(property "Reference" "J2"
 			(at 66.58 141.86 0)
 			(effects
@@ -1354,20 +1354,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "b21f8448-a64b-4b5a-ac43-edcb6a12823d")
+			(uuid "6d10ecb9-e659-4a2e-8854-67793a369e8f")
 		)
 		(pin "2"
-			(uuid "7c6021e8-91fe-421f-bfb9-77fd0d0c90ee")
+			(uuid "17893486-b5d6-42f4-9932-a914f3e39bf6")
 		)
 		(pin "3"
-			(uuid "30c838ed-91a0-4dbf-8172-684b5f5cdc57")
+			(uuid "e914a354-1155-46c8-a340-fbe49e12063f")
 		)
 		(pin "4"
-			(uuid "d93df92b-00cc-4463-b007-44ab2156d17c")
+			(uuid "d165f322-b94c-460b-b80a-62bbc3e30ca1")
 		)
 		(instances
 			(project "Keypads"
-				(path "/a648ef61-1aed-450b-bc2b-11e681eadfa8"
+				(path "/c71ad1dc-71cb-42e6-b5d3-2699ffac76b6"
 					(reference "J2")
 					(unit 1)
 				)
@@ -1383,7 +1383,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "433430c0-5e79-4f42-9bc8-ac9268215cc8")
+		(uuid "f2f8f85d-66be-4234-8a7b-c08ea7524020")
 	)
 	(text "2  - AUX"
 		(exclude_from_sim no)
@@ -1394,7 +1394,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "027dfc99-d66f-462e-a429-18d3ffd2d683")
+		(uuid "31ee1bda-7c8d-433b-8d8e-1f375974ef33")
 	)
 	(text "3  GRN"
 		(exclude_from_sim no)
@@ -1405,7 +1405,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "82cb1fe0-2d5f-4355-8b44-3a669113b592")
+		(uuid "78cf72c1-6785-4913-ab54-8c44f0a50b08")
 	)
 	(text "4  YEL"
 		(exclude_from_sim no)
@@ -1416,7 +1416,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "7c579bb3-40a0-47b9-8dcb-c6932ca9221d")
+		(uuid "a177b03f-f10a-4db9-9261-98056a46c3ed")
 	)
 	(text "Pin order as drawn in the SP+ Installation Guide p. 8\n(\"+ AUX - GRN YEL\"). Check on the board itself."
 		(exclude_from_sim no)
@@ -1427,7 +1427,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "7f847479-9bd8-43ba-b107-6370d0045133")
+		(uuid "5c51e14f-ee06-4a02-ada7-5dd71ac201d8")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x05")
@@ -1437,7 +1437,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fdf6dc78-bf7a-4e4a-a500-078875eaac0b")
+		(uuid "f0e94a07-2260-4aad-a236-5ddabe6c4241")
 		(property "Reference" "KP1"
 			(at 188.5 141.9 0)
 			(effects
@@ -1446,7 +1446,7 @@
 				)
 			)
 		)
-		(property "Value" "TM70 touch keypad (harness)"
+		(property "Value" "TM70 touch keypad (5-pin socket)"
 			(at 188.5 144.4 0)
 			(effects
 				(font
@@ -1482,23 +1482,23 @@
 			)
 		)
 		(pin "1"
-			(uuid "0dd0ac73-9ffe-4f26-bcc6-1e6277646016")
+			(uuid "40ff9d85-3e3e-4462-9e18-bca8b7d4ecf6")
 		)
 		(pin "2"
-			(uuid "22dcf501-4cc2-4667-8b1c-ef61ae180d46")
+			(uuid "7ee7ec8d-a485-46dd-a895-a4ebd6f19244")
 		)
 		(pin "3"
-			(uuid "41e69179-2102-4aad-9b22-0d602da6f9eb")
+			(uuid "123a3e94-bcca-4da4-aec8-c132014ee5e1")
 		)
 		(pin "4"
-			(uuid "73b29392-ce23-44c3-939a-7d546689cc0e")
+			(uuid "082ae522-a549-4cfb-b39f-35bb24bbcefb")
 		)
 		(pin "5"
-			(uuid "133030db-b0be-4e2d-bdd7-ef1faf9ed1ed")
+			(uuid "2e082061-14e6-4b15-bd3f-c4ffa52b93bc")
 		)
 		(instances
 			(project "Keypads"
-				(path "/a648ef61-1aed-450b-bc2b-11e681eadfa8"
+				(path "/c71ad1dc-71cb-42e6-b5d3-2699ffac76b6"
 					(reference "KP1")
 					(unit 1)
 				)
@@ -1515,9 +1515,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "7f87a11f-081a-4f17-9cd0-46f007bad50b")
+		(uuid "62451b63-9e8e-43d5-a9c2-1d87c6c04059")
 	)
-	(text "Fit a 4-pin plug that matches the SERVICE KEYPAD connector to the TM70 cable.\nNo plug? Use the screw terminals instead: same 4 signals."
+	(text "Through the TM70 SERVICE CABLE: a 4-pin plug on the panel's SERVICE KEYPAD\nconnector, a 5-pin plug on the TM70. Pin 5 (BLUE, keypad zone) is not wired\nto the panel, so the TM70 keypad zone is not used."
 		(exclude_from_sim no)
 		(at 58.58 123.06 0)
 		(effects
@@ -1526,7 +1526,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "7670b87f-b7e7-4adc-bdf0-46ce66510d36")
+		(uuid "442fc818-d75c-424c-9d7a-c14ea16e67bf")
 	)
 	(wire
 		(pts
@@ -1536,7 +1536,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "394c739f-8f54-4a09-bca6-e66611d0b11a")
+		(uuid "f6ece5dc-d884-4cff-b24c-214c69e80036")
 	)
 	(label "AUX_POS"
 		(at 78.74 147.32 0)
@@ -1546,7 +1546,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "15db3ffb-f4c2-4850-92db-e42b5090f824")
+		(uuid "3cab3d00-2a87-417c-8468-909a653091de")
 	)
 	(wire
 		(pts
@@ -1556,7 +1556,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b5f9de54-846b-4302-a35c-4e0306442bf8")
+		(uuid "aafe6673-febe-460d-99b8-ada621f90e1a")
 	)
 	(label "AUX_NEG"
 		(at 78.74 149.86 0)
@@ -1566,7 +1566,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f7c7d4e1-6085-48b2-be1f-11ff8e8df9e4")
+		(uuid "3aedc1c2-1f78-4332-9ac8-4277801a218a")
 	)
 	(wire
 		(pts
@@ -1576,7 +1576,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b8b22da5-c16a-4317-be07-00fa04bf82d9")
+		(uuid "fb12945b-fb85-4b57-a2c0-1c7b759e4963")
 	)
 	(label "COMBUS_GRN"
 		(at 78.74 152.4 0)
@@ -1586,7 +1586,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9b702c8b-3571-4c75-b4ca-ceeda4b46b7a")
+		(uuid "55d51ed6-08a5-4f01-a01e-0c497b9c88a7")
 	)
 	(wire
 		(pts
@@ -1596,7 +1596,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ad9b922b-be0f-404c-a8b2-643a4efe3d01")
+		(uuid "8f16e015-c800-412a-ab97-779b9b06e2f9")
 	)
 	(label "COMBUS_YEL"
 		(at 78.74 154.94 0)
@@ -1606,9 +1606,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5ba4f0d8-6d09-4504-a60a-b7a4a978f0a1")
+		(uuid "f2a98249-c23a-4437-9b03-43757c48e6ad")
 	)
-	(text "TM70 cable: 18 AWG (0.8 mm2)"
+	(text "TM70 service cable (4 wires, 18 AWG / 0.8 mm2)"
 		(exclude_from_sim no)
 		(at 117.54 143.12 0)
 		(effects
@@ -1617,7 +1617,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "49527846-0bef-47c3-9bf7-9cc5e43b6a9c")
+		(uuid "31ae298e-151e-485a-9911-46fa61a96263")
 	)
 	(text "RED   +12 V (AUX +)"
 		(exclude_from_sim no)
@@ -1628,7 +1628,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "ac405e6c-d6ca-4829-92e0-24668753692e")
+		(uuid "056ba379-bb92-416e-8bfa-5bb9237fdaa6")
 	)
 	(text "BLK   0 V (AUX -)"
 		(exclude_from_sim no)
@@ -1639,7 +1639,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "7fddc4aa-f948-489a-8b5b-87de4baa6bae")
+		(uuid "4ffa1a2a-849d-4232-9b77-0d61096fd6ae")
 	)
 	(text "GRN   data"
 		(exclude_from_sim no)
@@ -1650,7 +1650,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "72f72fd4-e32a-41f4-a2d3-663ba3019963")
+		(uuid "ed99c9a1-8ac2-4f61-ab86-9ed28779e0ea")
 	)
 	(text "YEL   data / clock"
 		(exclude_from_sim no)
@@ -1661,9 +1661,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "0159c50e-5dc2-4e6a-bea4-3d461a9fabd9")
+		(uuid "d33097bc-f280-45a7-a7d8-f1516e0d533c")
 	)
-	(text "BLUE  keypad zone input (optional)"
+	(text "BLUE  keypad zone: not connected"
 		(exclude_from_sim no)
 		(at 194.5 156.63 0)
 		(effects
@@ -1672,202 +1672,11 @@
 			)
 			(justify left top)
 		)
-		(uuid "8def7c7e-bb6f-4a71-acd0-ffe618b8caff")
+		(uuid "08377429-4e9a-40a2-aece-ffb9ce957ecb")
 	)
-	(wire
-		(pts
-			(xy 185.42 157.48) (xy 175.26 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "04a50aea-dfda-4d1c-9452-531b56dd163a")
-	)
-	(wire
-		(pts
-			(xy 175.26 157.48) (xy 175.26 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c4489964-96a0-4813-a088-1039a4b3c691")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 175.26 168.91 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "6cd420a3-5dcf-4f7b-a009-600bd8c52a1e")
-		(property "Reference" "R1"
-			(at 178.26 167.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1k EOL"
-			(at 178.26 170.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 175.26 168.91 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 175.26 168.91 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 175.26 168.91 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6e2c34ea-1084-4576-bbfb-9b389593cc73")
-		)
-		(pin "2"
-			(uuid "b635316a-01b3-4383-ad4c-76064b813d33")
-		)
-		(instances
-			(project "Keypads"
-				(path "/a648ef61-1aed-450b-bc2b-11e681eadfa8"
-					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Switch:SW_Reed")
-		(at 160.02 172.72 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "f6732ac1-6eb9-4b94-b883-560ba027cc87")
-		(property "Reference" "SW1"
-			(at 160.02 168.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Door contact (N.C.)"
-			(at 160.02 176.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 160.02 172.72 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 160.02 172.72 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 160.02 172.72 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fe984e5f-0c3e-4cff-8806-acd25c8cf893")
-		)
-		(pin "2"
-			(uuid "48106d8c-b2c0-422e-b227-1c1da3cd235b")
-		)
-		(instances
-			(project "Keypads"
-				(path "/a648ef61-1aed-450b-bc2b-11e681eadfa8"
-					(reference "SW1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 175.26 172.72) (xy 165.1 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e65b75e7-62e9-4977-84da-a9ce9a81f2e4")
-	)
-	(wire
-		(pts
-			(xy 154.94 172.72) (xy 144.78 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e9a57748-ce75-4e53-af0f-512ee4640708")
-	)
-	(label "AUX_NEG"
-		(at 144.78 172.72 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7cffccaa-7b47-4e9d-9c80-6044cdcfe379")
-	)
-	(text "Optional keypad zone at the TM70.\nLeave BLUE unconnected if not used."
-		(exclude_from_sim no)
-		(at 137.42 178.72 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "7a17a181-cea3-4434-b122-dbb93e3164f4")
+	(no_connect
+		(at 185.42 157.48)
+		(uuid "c71343c7-78a7-40bf-93da-15d8dc63d7db")
 	)
 	(text "KEYPAD 2: K32LCD+ on the screw terminals"
 		(exclude_from_sim no)
@@ -1879,7 +1688,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "7d79a0c0-5880-4693-b4e2-f6f2daff0184")
+		(uuid "edf9a5a2-0259-4afe-9d03-b80e0793d814")
 	)
 	(text "Wired in parallel with the other keypads (own cable or looped).\nTerminal order on the keypad board: read its print (K32LCD+ guide, Figure 3)."
 		(exclude_from_sim no)
@@ -1890,7 +1699,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "710d193b-7ac1-466f-8e6d-bc8318bc7663")
+		(uuid "35375e72-1739-457e-81f0-efb60a161063")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")
@@ -1900,7 +1709,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fd78b6c2-0208-4e09-8352-55e578956804")
+		(uuid "77c9003b-f6ce-41d3-a3f4-d300d217fceb")
 		(property "Reference" "KP2"
 			(at 328.2 65.7 0)
 			(effects
@@ -1945,26 +1754,26 @@
 			)
 		)
 		(pin "1"
-			(uuid "8e1fb104-727d-4f5a-a5a6-7c3d0aed33c7")
+			(uuid "07699f7a-6799-44e3-aac8-269089c54d82")
 		)
 		(pin "2"
-			(uuid "1b9f5eb1-b7e0-47e4-b290-243e20e76d1c")
+			(uuid "4d6bbe96-cf27-4666-a648-a159072575b3")
 		)
 		(pin "3"
-			(uuid "24f51c4c-8721-443a-bba4-c62f2b0e902f")
+			(uuid "0ff4bc95-d88b-48b0-9899-735d12f29ed2")
 		)
 		(pin "4"
-			(uuid "730b72c0-da76-477d-8fbb-aad8647209b9")
+			(uuid "0a73257f-f801-488e-b4dc-8ae1ae44d3c0")
 		)
 		(pin "5"
-			(uuid "f851c001-89bb-45cf-b89e-f9cc3ba82c39")
+			(uuid "36c66979-b38e-4bbc-a19d-d41e47847d16")
 		)
 		(pin "6"
-			(uuid "4ef677b7-f9f4-409e-bc67-35fbc3ff9ae7")
+			(uuid "127f2463-a68b-45e7-ba72-78c33ba26633")
 		)
 		(instances
 			(project "Keypads"
-				(path "/a648ef61-1aed-450b-bc2b-11e681eadfa8"
+				(path "/c71ad1dc-71cb-42e6-b5d3-2699ffac76b6"
 					(reference "KP2")
 					(unit 1)
 				)
@@ -1979,7 +1788,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f4f4fa8a-9ab3-4c82-b03f-b51454be5f17")
+		(uuid "8102e1d6-84f5-45d1-9a33-6db491286690")
 	)
 	(label "AUX_POS"
 		(at 309.88 71.12 180)
@@ -1989,7 +1798,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "2c60c959-118b-4143-8ca5-ec40c4df7055")
+		(uuid "7e4da230-e47a-4143-8edb-af27b8143130")
 	)
 	(wire
 		(pts
@@ -1999,7 +1808,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9eb344ee-48ea-48c7-b7c7-ea212d012fbd")
+		(uuid "6c01b850-e2cb-47a9-a21e-0e1a5aeb7843")
 	)
 	(label "AUX_NEG"
 		(at 309.88 73.66 180)
@@ -2009,7 +1818,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6877690f-4ece-4921-a59e-2b7f812ff5eb")
+		(uuid "bb11a50f-779e-4a07-b0fe-03d412a80f7a")
 	)
 	(wire
 		(pts
@@ -2019,7 +1828,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "72579509-8ee9-4519-a4c4-3de6fd392e62")
+		(uuid "dc7c86b6-944a-4310-a25a-5ad5a9c12b18")
 	)
 	(label "COMBUS_GRN"
 		(at 309.88 76.2 180)
@@ -2029,7 +1838,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d93336f9-d8cd-488f-8924-6ba77f281ff5")
+		(uuid "b0b5267b-b7f9-484e-8bd4-c66b0dcdf384")
 	)
 	(wire
 		(pts
@@ -2039,7 +1848,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c3c8cdc2-03e1-4ea5-9adf-ec3ede7d9f4f")
+		(uuid "4acd8154-94eb-47fc-bd37-e772dbe134e1")
 	)
 	(label "COMBUS_YEL"
 		(at 309.88 78.74 180)
@@ -2049,11 +1858,11 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "9b9399e0-ae9e-4939-a9a3-534c249ce97f")
+		(uuid "1378ae8d-c95e-4eb4-84ad-6c9fd7461f0b")
 	)
 	(no_connect
 		(at 325.12 83.82)
-		(uuid "ca0652e4-becc-467e-bd37-0d2d5d65c17c")
+		(uuid "4641af2e-d085-4c74-a172-4fac33c2eff8")
 	)
 	(text "RED   +12 V (AUX +)"
 		(exclude_from_sim no)
@@ -2064,7 +1873,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "81766d90-9789-4a19-b7a3-7884281610f4")
+		(uuid "4ea12ebe-8b46-4154-9a6a-3fbf73e59a92")
 	)
 	(text "BLK   0 V (AUX -)"
 		(exclude_from_sim no)
@@ -2075,7 +1884,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9dcb9117-e435-4ed3-9acb-dbed3fea3b51")
+		(uuid "30ebb6a6-eff9-4a76-b6e6-ae956be2f6de")
 	)
 	(text "GRN   data"
 		(exclude_from_sim no)
@@ -2086,7 +1895,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "6d095a9e-4e19-4775-8eb0-32f2f3d28fdf")
+		(uuid "913c9dd6-47b2-4e7c-b428-c6c5b1be8ce2")
 	)
 	(text "YEL   data / clock"
 		(exclude_from_sim no)
@@ -2097,7 +1906,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "8e3fe468-578a-4fc9-9595-6e8d769b3fc1")
+		(uuid "7b1f1643-194a-4600-8dfe-c878c0e5706f")
 	)
 	(text "ZX1   keypad zone input (optional)"
 		(exclude_from_sim no)
@@ -2108,7 +1917,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "1ac8b815-001f-408e-8265-70c9a8d010a9")
+		(uuid "71fc2e4a-67f7-4e44-b06a-762fdf5961cc")
 	)
 	(text "PGM   keypad output (not used)"
 		(exclude_from_sim no)
@@ -2119,7 +1928,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9b968a4c-ecf8-40fc-829f-ec20572d6237")
+		(uuid "93acfb4c-2df9-4855-acad-f44a06b50be3")
 	)
 	(wire
 		(pts
@@ -2129,7 +1938,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "73651b6a-d514-4c55-8c0f-fc9444261d71")
+		(uuid "6935a686-0d67-4d74-9194-402cefabda65")
 	)
 	(wire
 		(pts
@@ -2139,7 +1948,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e797a73e-975d-460b-bcdf-793140e25db5")
+		(uuid "fcfc7249-0e29-4517-9062-45435ea00a77")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2149,8 +1958,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "b0f0182b-d044-48b2-ac3f-3018004604a5")
-		(property "Reference" "R2"
+		(uuid "7a589333-ae4a-4c5d-9f07-a478ea86b95b")
+		(property "Reference" "R1"
 			(at 317.96 91.68 0)
 			(effects
 				(font
@@ -2194,15 +2003,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "64e388b4-6d9a-48f0-9674-fae22d76e46a")
+			(uuid "2e3284f8-190d-4394-b6e4-f6afd8efa57c")
 		)
 		(pin "2"
-			(uuid "d39ab43f-7eed-4d15-9b17-86a5ce4ade16")
+			(uuid "64733a46-af13-42e9-b034-a06922f361e5")
 		)
 		(instances
 			(project "Keypads"
-				(path "/a648ef61-1aed-450b-bc2b-11e681eadfa8"
-					(reference "R2")
+				(path "/c71ad1dc-71cb-42e6-b5d3-2699ffac76b6"
+					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -2216,8 +2025,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "a4c22e77-159c-466a-9461-212b3b04bb88")
-		(property "Reference" "SW2"
+		(uuid "a9a8b795-2c9d-475b-bb84-48ea95448e40")
+		(property "Reference" "SW1"
 			(at 299.72 91.92 0)
 			(effects
 				(font
@@ -2261,15 +2070,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "d3431566-285d-4ab8-a3a2-6012ee9a8ea2")
+			(uuid "35143124-67c2-41a4-8cb5-d0348e40d2eb")
 		)
 		(pin "2"
-			(uuid "152cea69-26f0-4a51-8794-6ab61d00e056")
+			(uuid "a2a8da01-cc29-4079-97fb-de99c48a2bcd")
 		)
 		(instances
 			(project "Keypads"
-				(path "/a648ef61-1aed-450b-bc2b-11e681eadfa8"
-					(reference "SW2")
+				(path "/c71ad1dc-71cb-42e6-b5d3-2699ffac76b6"
+					(reference "SW1")
 					(unit 1)
 				)
 			)
@@ -2283,7 +2092,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fd248f83-0149-4bfe-9bc4-e090144c7779")
+		(uuid "81b22ce2-745d-4012-8770-6977ac3169c3")
 	)
 	(wire
 		(pts
@@ -2293,7 +2102,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cf0f23f0-7ce9-48fc-8a9f-711c197a7d59")
+		(uuid "7bdbd53c-6e58-491a-8286-dac8239031fd")
 	)
 	(label "AUX_NEG"
 		(at 284.48 96.52 180)
@@ -2303,7 +2112,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "b3ab7139-9cfd-48b5-97dc-4e808171a989")
+		(uuid "1797bc65-b392-4411-9ead-06b714cd2bec")
 	)
 	(text "Optional keypad zone at this keypad.\nLeave ZX1 unconnected if not used."
 		(exclude_from_sim no)
@@ -2314,7 +2123,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "818bb84a-4a9c-43b7-bee7-cbe83104abee")
+		(uuid "a0af733d-62a7-417e-b4e4-fd4d45dd9514")
 	)
 	(text "KEYPAD 3: K32LCD+ on the screw terminals"
 		(exclude_from_sim no)
@@ -2326,7 +2135,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "089e0ea1-e0da-42d1-b835-ca4bce316df6")
+		(uuid "47117028-561c-43e3-a27a-083ffcdd52bc")
 	)
 	(text "Wired in parallel with the other keypads (own cable or looped).\nTerminal order on the keypad board: read its print (K32LCD+ guide, Figure 3)."
 		(exclude_from_sim no)
@@ -2337,7 +2146,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "919d636f-8cd6-4fe1-a4a4-ec31b42dbb81")
+		(uuid "a29a93b7-1e82-4eb9-a2bf-4f1f69982f95")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")
@@ -2347,7 +2156,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1f93b6e6-2af4-48a6-8101-4272a6833cbc")
+		(uuid "87a0e0c4-63c4-4f10-a3f9-63f09eba03a2")
 		(property "Reference" "KP3"
 			(at 328.2 149.52 0)
 			(effects
@@ -2392,26 +2201,26 @@
 			)
 		)
 		(pin "1"
-			(uuid "00f8243d-ebc8-48ce-8cbe-43c01f65db0c")
+			(uuid "3567053f-48b0-495e-832f-b333d592d6b0")
 		)
 		(pin "2"
-			(uuid "c35cf412-2dc4-4b6d-9e50-deb35432a609")
+			(uuid "65ee48fb-4461-4df9-a3e2-bb8d7255bb6a")
 		)
 		(pin "3"
-			(uuid "c9dc617a-6f67-446f-823f-7dcfb1e9aca6")
+			(uuid "365419a1-4a1b-40b3-b672-67dca5afb31a")
 		)
 		(pin "4"
-			(uuid "d33bce61-b01e-4c45-bfad-d4f8e0cc0f7b")
+			(uuid "288bb766-df3b-4b0e-a8a6-5d96f74e2ff9")
 		)
 		(pin "5"
-			(uuid "3b11e4c3-bb4f-4462-bc15-0dc03ab711a9")
+			(uuid "82aa5d8f-6e9e-4de6-ae1b-b2160e94a7a3")
 		)
 		(pin "6"
-			(uuid "ea5a2f93-1256-4b3c-a7b1-0b5ae100ad8a")
+			(uuid "b1aed669-d7e0-4ef7-9601-b6418640d6ff")
 		)
 		(instances
 			(project "Keypads"
-				(path "/a648ef61-1aed-450b-bc2b-11e681eadfa8"
+				(path "/c71ad1dc-71cb-42e6-b5d3-2699ffac76b6"
 					(reference "KP3")
 					(unit 1)
 				)
@@ -2426,7 +2235,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9215a594-b533-4a1a-bf3e-cb04c72e6b30")
+		(uuid "d8957d7a-fe49-462f-835a-e0eb730d80a6")
 	)
 	(label "AUX_POS"
 		(at 309.88 154.94 180)
@@ -2436,7 +2245,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "b62fb5b7-2eba-48be-9bf4-f195d0d673f7")
+		(uuid "08f22d18-ebcf-46b3-845e-53f747bbbd2c")
 	)
 	(wire
 		(pts
@@ -2446,7 +2255,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fc3dcdd1-0fbb-4140-bbba-f8214573ad94")
+		(uuid "8d36d705-f705-40d8-b54b-ef6b00293ebc")
 	)
 	(label "AUX_NEG"
 		(at 309.88 157.48 180)
@@ -2456,7 +2265,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f0c9fb50-5f29-434c-8e55-c96525c68eca")
+		(uuid "84ae68f0-672a-492c-bad3-cd8eb727a9b8")
 	)
 	(wire
 		(pts
@@ -2466,7 +2275,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4ccd6706-3767-4954-ac56-0039b4e848f7")
+		(uuid "df5c5eab-cbbd-4b0c-8f8a-973fe2b72902")
 	)
 	(label "COMBUS_GRN"
 		(at 309.88 160.02 180)
@@ -2476,7 +2285,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "7356620c-6be8-41a8-ae2d-0d4c2aa3f7ca")
+		(uuid "ffda61e9-5988-4e1f-9975-cac944c2a7bb")
 	)
 	(wire
 		(pts
@@ -2486,7 +2295,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7ea9fc2a-e512-42f0-81ff-0a96401c00da")
+		(uuid "d2cacaea-6b0e-4606-a018-dde5696cf4db")
 	)
 	(label "COMBUS_YEL"
 		(at 309.88 162.56 180)
@@ -2496,11 +2305,11 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "03c7d62e-489b-4a1c-9729-3c6eac2d477d")
+		(uuid "cb03cdeb-d400-4136-825d-83d8b542c650")
 	)
 	(no_connect
 		(at 325.12 167.64)
-		(uuid "f176fb7b-d37f-4898-946f-91bbc761338a")
+		(uuid "6d70606f-11b2-4fc7-b6c8-7cf690c6523d")
 	)
 	(text "RED   +12 V (AUX +)"
 		(exclude_from_sim no)
@@ -2511,7 +2320,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "4cb1151e-5eac-4703-8ec8-25d17935137d")
+		(uuid "1efa334d-2e13-489a-a12f-f08765b4c6c8")
 	)
 	(text "BLK   0 V (AUX -)"
 		(exclude_from_sim no)
@@ -2522,7 +2331,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "849cbca6-38b1-48ae-bdd6-35213d07e80e")
+		(uuid "319c9a5e-cd1b-4a0f-a8bd-bc81e3048322")
 	)
 	(text "GRN   data"
 		(exclude_from_sim no)
@@ -2533,7 +2342,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "22e02e35-7038-4db9-9203-40e0eeddf302")
+		(uuid "cc118a66-19ce-4c0d-a0bf-b4f418764591")
 	)
 	(text "YEL   data / clock"
 		(exclude_from_sim no)
@@ -2544,7 +2353,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "5a203cbf-006d-4871-a6a6-88c5b3a3b6a0")
+		(uuid "74dbfa74-8044-4d85-bbc7-8f11758f4e60")
 	)
 	(text "ZX1   keypad zone input (optional)"
 		(exclude_from_sim no)
@@ -2555,7 +2364,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "1bf92847-850f-473a-93a3-a91e67f93dba")
+		(uuid "b22891b5-e460-49b6-b162-6c6a2ac14eba")
 	)
 	(text "PGM   keypad output (not used)"
 		(exclude_from_sim no)
@@ -2566,7 +2375,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "533a6d22-bb53-4ee7-b70c-5770d43fa446")
+		(uuid "7d38bb07-370e-4984-8c01-b85db7d9d921")
 	)
 	(wire
 		(pts
@@ -2576,7 +2385,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e5bd9670-0721-4f34-9365-f366cb96a770")
+		(uuid "6307d37d-d308-449f-8c7d-f57bd07c238a")
 	)
 	(wire
 		(pts
@@ -2586,7 +2395,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "69a3f7e5-02b0-4515-bfd3-02801c769151")
+		(uuid "bff83453-d7f5-4581-b645-0b110b1c5cb1")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2596,8 +2405,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "65cf46dd-9e07-4f8b-8575-f462f9a4a03f")
-		(property "Reference" "R3"
+		(uuid "e2554648-40c8-4ea3-ba45-897255264246")
+		(property "Reference" "R2"
 			(at 317.96 175.5 0)
 			(effects
 				(font
@@ -2641,15 +2450,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "1ed88129-198b-46d8-91d1-89528688b562")
+			(uuid "a90f0a2d-3596-45bb-8f92-95ed94509b06")
 		)
 		(pin "2"
-			(uuid "6bcef54e-2205-40b5-ac62-e1bfc83d098b")
+			(uuid "71070352-33a8-4f99-b053-a69356946f4c")
 		)
 		(instances
 			(project "Keypads"
-				(path "/a648ef61-1aed-450b-bc2b-11e681eadfa8"
-					(reference "R3")
+				(path "/c71ad1dc-71cb-42e6-b5d3-2699ffac76b6"
+					(reference "R2")
 					(unit 1)
 				)
 			)
@@ -2663,8 +2472,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(uuid "1a14533d-07da-44bf-9edb-ebf70faa07e0")
-		(property "Reference" "SW3"
+		(uuid "1110ecb2-5187-4279-8b4b-ae45bee01ddc")
+		(property "Reference" "SW2"
 			(at 299.72 175.74 0)
 			(effects
 				(font
@@ -2708,15 +2517,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "f949c440-bf6b-4003-977f-22b3c1a09d7a")
+			(uuid "54401662-b8a1-4608-883c-c0b66e0ae1af")
 		)
 		(pin "2"
-			(uuid "1f7950f4-3dcb-46f3-a486-772bfbd16f94")
+			(uuid "421a55ba-429a-41be-8c2e-fd3df1ba9b02")
 		)
 		(instances
 			(project "Keypads"
-				(path "/a648ef61-1aed-450b-bc2b-11e681eadfa8"
-					(reference "SW3")
+				(path "/c71ad1dc-71cb-42e6-b5d3-2699ffac76b6"
+					(reference "SW2")
 					(unit 1)
 				)
 			)
@@ -2730,7 +2539,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "87405920-1e89-40ba-8506-a9400d7532cd")
+		(uuid "c28485cb-0b30-4ee9-b2ff-5a5dff6a2d9b")
 	)
 	(wire
 		(pts
@@ -2740,7 +2549,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e59070d8-e6d0-4f8b-9b87-994c4346f543")
+		(uuid "e11524ab-15bc-4ec6-a4b1-451383eec471")
 	)
 	(label "AUX_NEG"
 		(at 284.48 180.34 180)
@@ -2750,7 +2559,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "490f029c-288d-4a40-9c59-62db8daab923")
+		(uuid "340fa716-febc-4bde-babc-4b6debf72237")
 	)
 	(text "Optional keypad zone at this keypad.\nLeave ZX1 unconnected if not used."
 		(exclude_from_sim no)
@@ -2761,7 +2570,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "8c8a6de5-b9e5-436a-9306-f79c9553a9b3")
+		(uuid "6e306eb2-3da1-4c54-a80a-d6b2ad063180")
 	)
 	(text "NOTES\n1. Switch OFF the mains (PA1647) AND disconnect the battery before wiring.\n2. All keypads sit in parallel on the same 4 wires: RED = AUX +, BLK = AUX -,\n    GRN = GRN, YEL = YEL. Up to 15 bus modules.\n3. Distance: at most 76 m from the panel to a keypad, 230 m of bus cable in total.\n4. TM70: 250 mA + 80 mA sounder, 9-15 V. Use 18 AWG unless the cable feeds only this\n    keypad and is shorter than 30 m. Voltage drop on the cable at most 1.0 V.\n    After power-up the TM70 screen must show more than 11.5 V.\n5. K32LCD+: 9-16 V, at most 150 mA.\n6. SERVICE KEYPAD plug: measure first. About 13.8 V between '+ AUX' and the\n    AUX - screw terminal. A reversed plug puts 12 V on the data wires.\n7. Keypad zone (optional): N.C. contact between the zone input and BLK. Fit the 1k\n    only if EOL is on (section [706] option 2). Set the zone number on the keypad:\n    [ENTER], installer code, hold [*] 3 s, 2 digits 01-32, [ENTER] (p. 15).\n8. All keypads run from the panel AUX (1 A max): see the AUX table in README.md.\n9. DNP = optional, only if a keypad zone is used."
 		(exclude_from_sim no)
@@ -2772,7 +2581,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "946373a3-fb18-45f4-b0f4-928dc8b3ae8a")
+		(uuid "fb99a4d0-4da7-4ca9-a9ee-33bd6ff8638d")
 	)
 	(sheet_instances
 		(path "/"
