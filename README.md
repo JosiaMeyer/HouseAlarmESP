@@ -283,9 +283,11 @@ The alarm system is a **Paradox SP6000+** with:
 - one **TM70** touch keypad and two **K32LCD+** keypads;
 - three **ZX8SP** zone expanders, which take it to **32 zones** (8 on the
   panel board plus 3 × 8);
-- one **PGM82** module, which adds **8 relay outputs** (PGMs).
+- one **PGM82** module, which adds **8 relay outputs** (PGMs);
+- two **4-channel 12 V relay boards** on the other PGMs.
 
-How the keypads are wired is in "5. Keypads" below.
+How the keypads are wired is in "5. Keypads" below, and the PGMs in
+"6. PGMs: relay boards and PGM82".
 
 The Paradox manuals are kept in `Hardware/Paradox/` on the computer only.
 They are Paradox's documents, so they are not in git. The page numbers below
@@ -312,20 +314,17 @@ refer to the *SP+ Series Installation Guide* and *Programming Guide*.
   (p. 27). If they are on, wire the 1 kΩ in series with the PhotoMOS output,
   as in "N.C., With EOL" in Figure 1.
 
-**The status input (for Alarm Status), choices to be made:**
+**The status inputs (Alarm Status and Outdoor Alarm Status):**
 
-- The panel's own PGMs are **solid-state outputs**, not relay contacts. Jumper
-  JP2 sets them to switch to ground (−) or to give out +12 V (+). They are
-  rated 100 mA (PGM1 and PGM2: 150 mA), which is enough for a 12 V relay coil
-  (about 30–40 mA) or the optocoupler of Input Option A.
-- The **PGM82** has 8 **Form C relays** (24 V, 4 A) with free C / NO / NC
-  contacts. One of them, programmed to follow "system armed", can go
-  **straight** to Input Option B, with no extra relay.
-- The panel board also has a **RELAY** terminal (the "+1 optional" PGM). If the
-  relay is fitted on your board, it can be used the same way.
-- Whichever output is used, program it as **steady** (PGM option 4 OFF), with
-  **system armed** as its activation event (PGM options, Programming Guide
-  p. 25).
+- They come from **PGM82 relays 1 and 2**. The PGM82 has 8 **Form C relays**
+  (24 V, 4 A) with free C / NO / NC contacts, so C and NO go **straight** to
+  Input Option B, with no extra relay.
+- **Relay 1 = PGM9** follows the **House Alarm** (partition 1): on at arming
+  (event 02/12/01), off at disarming (02/11/01). It feeds Alarm Status (GPIO 5).
+- **Relay 2 = PGM10** follows the **Outdoor Alarm** (partition 2): events
+  02/12/02 and 02/11/02. It feeds Outdoor Alarm Status (GPIO 17).
+- Program both as **steady** (PGM option 4 OFF) and **N.O.** (option 2 OFF)
+  (PGM options, Programming Guide p. 25). Wiring: "6. PGMs" below.
 
 **Power from the panel's AUX 12 V:** the SP6000+ supplies at most **1 A** from
 AUX, and shuts down at 1.5 A (p. 8). BELL and AUX together must stay under
@@ -339,9 +338,9 @@ The maximum currents on AUX, from the manuals:
 | 2 × K32LCD+ keypad | 2 × 86 mA (the K32LCD+ manual says up to 150 mA each) |
 | 3 × ZX8SP zone expander | 3 × 28 mA |
 | PGM82 (all 8 relays on) | 315 mA (about 40 mA per relay that is on) |
-| 2 status relays switched by panel PGMs (only if separate relays are used, not PGM82 relays) | about 70 mA |
+| 2 × 4-channel relay board, input side (7 inputs on, about 11 mA each) | about 80 mA |
 | ESP32 interface | 0 mA (own power supply) |
-| **Total, everything at maximum** | **about 970 mA** |
+| **Total, everything at maximum** | **about 980 mA** |
 
 Everything at maximum at the same time is just under 1 A. In normal use, with
 the TM70 dimmed and only one or two PGM82 relays on, it is about 0.7 A. The
@@ -501,8 +500,8 @@ AQY212EH from a proper supplier (for example RS, Mouser or Communica).
 
 1. **Program the panel** (installer menu, see "The alarm panel: Paradox
    SP6000+" above):
-   - set the PGM (or PGM82 relay) to switch on, steady, when the system is
-     **armed**;
+   - set PGM82 relay 1 (PGM9) and relay 2 (PGM10) to switch on, steady, when
+     partition 1 and partition 2 are **armed** (see "6. PGMs");
    - set the zone used by the ESP, one of Z1–Z8 on the panel board, to zone
      definition **26 = Keyswitch Momentary**.
 2. **Wire the status input** (section 1) and check the ALARM page: arm the
@@ -534,7 +533,7 @@ and a **5 A fuse**:
 
 | Output | Rating | Used for |
 |---|---|---|
-| 12 V | 7.7 A | The Olarm relay coil (K1), through fuse F2 |
+| 12 V | 7.7 A | The Olarm relay coil (K1) and the relay side (JD-VCC) of the two PGM relay boards, through fuse F2 |
 | 5 V | 7.7 A | The ESP32 DevKit's **5V** pin, through fuse F1 |
 | 3.3 V | 6 A | **Not used** |
 
@@ -544,6 +543,7 @@ and a **5 A fuse**:
                                                      = 470 µF 10 V
  0 V  ───────────────────────────────────────────────┴────  GND
  12 V ──[switch]──[5 A fuse]──[ F2: 500 mA slow-blow ]────  Olarm relay coil (+12V)
+                                                         └──  JD-VCC of PGM relay boards 1 and 2
 ```
 
 - **The extra fuses (F1, F2):** the 5 A fuses protect the power supply. They
@@ -573,9 +573,10 @@ and a **5 A fuse**:
 **When the mains fails:** the power supply has no battery of its own. It runs
 from the house's **solar system**, so the ESP keeps working for as long as the
 solar system supplies power. The alarm panel has its **own battery**, so the
-alarm keeps working even if the ESP goes off. The status relays are on the
-alarm's side (switched by the panel's PGMs), so they don't depend on this
-supply. If the solar system ever shuts down, the ESP restarts by itself when
+alarm keeps working even if the ESP goes off. The status relays (PGM82) are on
+the alarm's side, so they don't depend on this supply. The coils of the two
+PGM relay boards **do** run from this supply: while it is off, those relays
+can't switch what they are connected to. If the solar system ever shuts down, the ESP restarts by itself when
 the power comes back.
 
 ### 5. Keypads: TM70 and 2 × K32LCD+
@@ -673,6 +674,69 @@ contact next to the keypad.
   at most **230 m**. Up to 15 bus modules (keypads and expanders).
 - The keypads run from the panel's AUX (1 A maximum). They are in the AUX
   table under "The alarm panel: Paradox SP6000+".
+
+### 6. PGMs: relay boards and PGM82
+
+The wiring of every PGM is drawn in `Hardware/PGMs/PGMs.kicad_sch` (PDF:
+`Hardware/PGMs/PGMs.pdf`).
+
+| PGM | Output | Wired to |
+|---|---|---|
+| PGM1 to PGM4 | Panel PGM1 to PGM4 | Relay board 1, IN1 to IN4 |
+| PGM5 | Panel RELAY | Not used |
+| PGM6, PGM7, PGM8 | PGM terminal of ZX8SP A, B, C | Relay board 2, IN1 to IN3 (IN4 spare) |
+| PGM9 | PGM82 relay 1 | ESP32 Alarm Status (GPIO 5), C + NO |
+| PGM10 | PGM82 relay 2 | ESP32 Outdoor Alarm Status (GPIO 17), C + NO |
+| PGM11 to PGM16 | PGM82 relays 3 to 8 | Not used |
+
+**The relay boards** are 4-channel modules with **SRD-12VDC-SL-C** relays
+(contacts 10 A 250 V AC / 10 A 30 V DC). Each input works like this:
+VCC → 1 kΩ → optocoupler LED → indicator LED → IN. The relay switches **on
+when IN is pulled to 0 V**. The data sheet says "active HIGH", but its own
+schematic shows active LOW, and that is how this wiring uses it.
+
+```
+ Alarm side                               Relay board            Separate PSU side
+ AUX + (13.8 V) ──────────────────────── VCC  (input header)
+ PGM1..PGM4 / ZX8SP PGM ─────────────── IN1..IN4                JD-VCC ── +12 V (after F2)
+ (active PGM = 0 V)                      GND (input header):    GND    ── PSU 0 V
+                                         NOT connected          jumper VCC-JDVCC: REMOVED
+ AUX - : not connected to the relay boards
+```
+
+- **Isolated, on two conditions.** The input side (VCC, IN) is powered by the
+  alarm's AUX, and the relay side (JD-VCC, GND) by the separate 12 V supply.
+  The optocouplers keep them apart only if the **JD-VCC jumper is removed**
+  and the **GND pin of the input header stays unconnected**. That GND pin is
+  the relay side's 0 V. If it were joined to the alarm's 0 V, the alarm would
+  be joined to the PSU 0 V, which is also the ESP's GND.
+- **The PGMs must switch to 0 V (negative trigger).** That is the default:
+  keep section **[277] options 1 to 3 OFF** (Programming Guide p. 25), and the
+  PGM jumper JP2 on the panel board on **−**. The ZX8SP PGM is always negative trigger
+  (50 mA, open collector). With a positive trigger, the relays wouldn't switch.
+- **Current per input:** (13.8 V − about 1.2 V − about 2 V) / 1 kΩ ≈ **11 mA**,
+  about 11.3 mA at 14.5 V while the battery charges. That is well within the
+  PGMs (PGM1 and PGM2 150 mA, PGM3 and PGM4 100 mA, ZX8SP 50 mA). All 7
+  inputs on draw about 80 mA from AUX (in the AUX table above).
+- **Relay coils:** about 30 mA each at 12 V, so 7 relays draw about 210 mA
+  from the separate supply. With the Olarm relay, that is about 240 mA through
+  F2 (500 mA).
+- **What the relay contacts switch** is still to be filled in.
+- **PGM82 relays 1 and 2** go straight to the interface's status inputs
+  (`AlarmInterface` J4 and J5, 1 = C, 2 = NO). The PGM82 runs from the combus
+  (AUX), so the status signals don't depend on the separate supply.
+
+**Programming the PGM82 relays** (sections from the PGM formula: activation
+220 + 2(n − 1), options 260 + n, delay 280 + n):
+
+| Relay | PGM | Activation | Deactivation | Options | Delay |
+|---|---|---|---|---|---|
+| 1 | PGM9 | [236] = 02/12/01 (arm partition 1) | [237] = 02/11/01 (disarm partition 1) | [269]: [2] OFF (N.O.), [4] OFF (steady) | [289] = 000 |
+| 2 | PGM10 | [238] = 02/12/02 (arm partition 2) | [239] = 02/11/02 (disarm partition 2) | [270]: [2] OFF (N.O.), [4] OFF (steady) | [290] = 000 |
+
+A delay of 000 means the relay stays on until the deactivation event. The
+PGM82's own manual names other sections for the delay; check after
+programming that the relay follows arming and disarming.
 
 ## Building the firmware yourself
 
