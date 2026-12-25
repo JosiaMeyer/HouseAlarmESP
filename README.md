@@ -710,6 +710,12 @@ schematic shows active LOW, and that is how this wiring uses it.
   and the **GND pin of the input header stays unconnected**. That GND pin is
   the relay side's 0 V. If it were joined to the alarm's 0 V, the alarm would
   be joined to the PSU 0 V, which is also the ESP's GND.
+- **Check list for both relay boards:**
+  - **Done:** yellow VCC–JD-VCC jumper removed (checked 25 Dec 2026).
+  - **Still to check:** the **GND pin of the 6-pin input header** is **not
+    connected** to anything. Check it on both boards, with a meter if
+    needed: there must be no continuity between that pin and the alarm's
+    AUX − / COM.
 - **The PGMs must switch to 0 V (negative trigger).** That is the default:
   keep section **[277] options 1 to 3 OFF** (Programming Guide p. 25), and the
   PGM jumper JP2 on the panel board on **−**. The ZX8SP PGM is always negative trigger
