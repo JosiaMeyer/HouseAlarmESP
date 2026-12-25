@@ -2,7 +2,7 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "1eb5d77e-cecc-4cb5-9b83-434ee1e82e15")
+	(uuid "99fcabab-45e6-4ee0-b0ca-1163b36c6921")
 	(paper "A3")
 	(title_block
 		(title "HouseAlarmESP - Paradox SP6000+ PGM wiring")
@@ -1435,7 +1435,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "ffe9a64d-30f8-4d51-8cc6-c22afc1d6664")
+		(uuid "282daa97-5d79-46c6-88fa-264df9c881d7")
 	)
 	(text "Screw terminals on the panel board. Negative trigger (default, [277] options 1-3 OFF):\nan active PGM switches to 0 V and sinks the relay board input current."
 		(exclude_from_sim no)
@@ -1446,7 +1446,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "3c23b344-5f1c-4557-9be9-4442871fe24e")
+		(uuid "2e4720df-6372-40f1-9a11-40e428a9f9ec")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")
@@ -1457,7 +1457,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "01cbedba-f86e-4f47-ba97-3697ff470773")
+		(uuid "5fe824ed-6a40-4eb6-98c2-727fe9a2477a")
 		(property "Reference" "J1"
 			(at 55.88 39.22 0)
 			(effects
@@ -1502,26 +1502,26 @@
 			)
 		)
 		(pin "1"
-			(uuid "eed9c740-1bd9-4e23-b452-b424c8e6b586")
+			(uuid "6b37ba6e-9b63-40a9-8ef1-437382cc22cb")
 		)
 		(pin "2"
-			(uuid "4d200c63-d823-41ec-a42f-1556030466be")
+			(uuid "242dfd8a-17ce-4273-9ede-7d35500468ac")
 		)
 		(pin "3"
-			(uuid "5bdb1289-4a18-4b76-a10b-f075b9cd57c0")
+			(uuid "31f582eb-c44f-4171-91ab-f43699ddc41d")
 		)
 		(pin "4"
-			(uuid "eb656cf7-ea76-446b-a8fd-5556ce7dd727")
+			(uuid "ff7130d2-0da1-4709-ac9c-4a5624830425")
 		)
 		(pin "5"
-			(uuid "4ae10161-6e87-481f-89da-1adbdd2be9d4")
+			(uuid "1d0f2bd5-3088-4645-b5e3-c048b4a3b659")
 		)
 		(pin "6"
-			(uuid "ecfce3ae-b54e-4875-8b45-df957642d14d")
+			(uuid "7165589a-ef97-4eae-b59f-5f53d6c9d897")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J1")
 					(unit 1)
 				)
@@ -1537,7 +1537,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "25cb5200-22c3-4d09-9064-d0050a09e249")
+		(uuid "6a3d737c-1446-4ca7-8071-2fe220dd25b2")
 	)
 	(text "PGM2  (150 mA)"
 		(exclude_from_sim no)
@@ -1548,7 +1548,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "c886e82a-9399-4c25-bf09-3b129aa7b095")
+		(uuid "410c2733-32fa-40aa-8857-471861d42374")
 	)
 	(text "PGM3"
 		(exclude_from_sim no)
@@ -1559,7 +1559,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "ca3e33da-9607-4da4-a39b-19b1a7c603f3")
+		(uuid "742067a9-e9ac-49b6-80b1-e22c57ebe429")
 	)
 	(text "PGM4"
 		(exclude_from_sim no)
@@ -1570,7 +1570,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9ecb6259-299c-4907-a8b1-ad67b7d5d4f0")
+		(uuid "c741fcdc-0271-475f-9d0b-0f9fe90cecab")
 	)
 	(text "AUX +  (13.8 V)"
 		(exclude_from_sim no)
@@ -1581,7 +1581,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "215e1095-e029-41c2-a664-7e07dabdf137")
+		(uuid "e310d562-a342-47e5-92e0-ec1afe14b1a7")
 	)
 	(text "AUX -  (0 V)"
 		(exclude_from_sim no)
@@ -1592,7 +1592,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "383e59ce-3f6f-4ce5-913e-dbb6e8d6a93a")
+		(uuid "05a3bb91-1421-4ece-9a69-c6177e4235e3")
 	)
 	(wire
 		(pts
@@ -1602,7 +1602,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6219d596-ddc5-46c0-998c-45914265a679")
+		(uuid "cdbd26b3-4819-49d9-892b-fc4e668733f3")
 	)
 	(label "PGM1"
 		(at 71.12 45.72 0)
@@ -1612,7 +1612,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "44a5d8fe-1219-4826-ac70-da18e1d80938")
+		(uuid "3869431c-357e-468f-82f4-1f8258752e4e")
 	)
 	(wire
 		(pts
@@ -1622,7 +1622,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8ab8f2ce-4e34-43aa-bbda-87296072c2e3")
+		(uuid "eb8356c4-f159-47ee-b5c9-59ecdcfb4406")
 	)
 	(label "PGM2"
 		(at 71.12 48.26 0)
@@ -1632,7 +1632,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5b937733-1347-4022-9b29-2d851eed25b1")
+		(uuid "895e1442-8bd1-4a80-bee2-1b16327d03fd")
 	)
 	(wire
 		(pts
@@ -1642,7 +1642,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "50fa639f-05b1-47b5-ba8e-51365814bc4e")
+		(uuid "69f14bdd-6638-4bba-a214-e693c403b20e")
 	)
 	(label "PGM3"
 		(at 71.12 50.8 0)
@@ -1652,7 +1652,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "53794bc9-fea4-4f88-a0a0-26a26d26fc95")
+		(uuid "b0254177-c646-40d3-86ed-ab129d52599e")
 	)
 	(wire
 		(pts
@@ -1662,7 +1662,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6d1b1c84-3301-41d8-9155-ceacf50157b5")
+		(uuid "35f64ac0-f9ba-492b-9175-8395212e5688")
 	)
 	(label "PGM4"
 		(at 71.12 53.34 0)
@@ -1672,7 +1672,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fc2da6ac-d239-4988-9e31-cb3ee24ace09")
+		(uuid "5485920c-1639-47fc-b110-2cb2ea6730f5")
 	)
 	(wire
 		(pts
@@ -1682,7 +1682,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a4b8c7f2-c1b7-4578-85fb-0aed9a18bbb7")
+		(uuid "85f8a043-d257-44d2-bd70-d265e3f26c08")
 	)
 	(label "AUX_POS"
 		(at 71.12 55.88 0)
@@ -1692,7 +1692,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bafeb98b-f9c5-4d2a-8d9d-91bbe0fbba23")
+		(uuid "b94ed48c-f7ee-456a-bd25-63ef022489ae")
 	)
 	(wire
 		(pts
@@ -1702,7 +1702,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "273c45bc-d4fc-4c05-9713-a96400aa082e")
+		(uuid "613187ef-4191-4ecf-bfae-400becf4632e")
 	)
 	(label "AUX_NEG"
 		(at 71.12 58.42 0)
@@ -1712,7 +1712,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ce941afc-5f66-4361-85eb-70cf04fd3721")
+		(uuid "24cdb120-180d-43da-a5e9-b9933e960057")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
@@ -1723,7 +1723,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2d0c6fca-56ae-40d6-ba05-a5c8586a5116")
+		(uuid "f8c8e793-7d7d-4ff1-9481-b47a1412abd1")
 		(property "Reference" "J2"
 			(at 41.88 87.63 0)
 			(effects
@@ -1768,11 +1768,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "c8394746-6ae4-40a7-9bde-939e111d2acf")
+			(uuid "57168807-8bdd-45e2-9641-4c7cce1e8837")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J2")
 					(unit 1)
 				)
@@ -1788,7 +1788,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "96e56b30-3bbd-4bbb-8bd0-4146c0bc73ec")
+		(uuid "4d72449a-f613-425b-b663-61089e4bd7f9")
 	)
 	(wire
 		(pts
@@ -1798,7 +1798,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "153c4a4c-0746-4af5-b583-21b9eceba9c6")
+		(uuid "1f284ef3-7edd-4cc1-ae25-d5f19ecf08ef")
 	)
 	(label "PGM6"
 		(at 71.12 88.9 0)
@@ -1808,7 +1808,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "71cbbd30-d077-4196-9fab-bf0902c9af16")
+		(uuid "fd92cefc-335d-45f9-9571-2791f0646ef8")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
@@ -1819,7 +1819,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "3f759a2a-b43b-4fa3-9243-650ee6e83568")
+		(uuid "1963c6d2-42ac-4e40-b215-c461295ff123")
 		(property "Reference" "J3"
 			(at 41.88 97.79 0)
 			(effects
@@ -1864,11 +1864,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "b1bb6330-7c8a-40ca-b20e-c47ccdbbd386")
+			(uuid "a99753ce-4b53-4a84-bc4a-25a1499db3d5")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J3")
 					(unit 1)
 				)
@@ -1884,7 +1884,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "84edbd04-6958-4400-87f4-014373049bfd")
+		(uuid "22bffd9b-8cc9-43ff-bb88-c27c13f55d8a")
 	)
 	(wire
 		(pts
@@ -1894,7 +1894,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ffabe780-93dd-4af0-88fa-aca8deb61f41")
+		(uuid "31729804-90a8-4407-8807-e5519f390a51")
 	)
 	(label "PGM7"
 		(at 71.12 99.06 0)
@@ -1904,7 +1904,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "97c74879-cd4d-4a79-a8f5-df4bbcdb44ee")
+		(uuid "fdd4b3d5-133a-441b-9a07-2fa4ae263740")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
@@ -1915,7 +1915,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "396ef5ac-74c5-4f2a-a745-e9dd949c7874")
+		(uuid "cc1a3fd0-8be4-4620-ae4f-67f611e722c7")
 		(property "Reference" "J4"
 			(at 41.88 107.95 0)
 			(effects
@@ -1960,11 +1960,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "331b9854-3b62-4b4d-8c89-281e08798953")
+			(uuid "193c67b0-ccac-4b0c-a6c8-de79635f808f")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J4")
 					(unit 1)
 				)
@@ -1980,7 +1980,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "c422d8c1-3db4-4c27-b59f-bd14c03163de")
+		(uuid "3d6bad6b-758c-4056-8a48-0bc5d377ad67")
 	)
 	(wire
 		(pts
@@ -1990,7 +1990,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f16b6ebc-7647-442c-a601-52a81a5a585c")
+		(uuid "57585020-b0b8-47e2-920c-9a5aa9363b9e")
 	)
 	(label "PGM8"
 		(at 71.12 109.22 0)
@@ -2000,7 +2000,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "65ad0235-a002-4ef6-99e0-dd37843742ee")
+		(uuid "73c6d4f9-e8e0-470c-8253-b6886577dcff")
 	)
 	(text "SEPARATE PSU 12 V (the ESP32 supply)"
 		(exclude_from_sim no)
@@ -2012,7 +2012,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "c9a17a45-616c-4dd9-8f64-0bb65feaea2c")
+		(uuid "857d67a4-25b0-4dbb-b189-aa8693eff207")
 	)
 	(text "After fuse F2 (500 mA slow-blow). Also feeds the Olarm relay coil.\nIts 0 V is the ESP GND: never join it to the alarm 0 V."
 		(exclude_from_sim no)
@@ -2023,7 +2023,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "aea8b174-812b-4b95-b148-be10e369daca")
+		(uuid "84644d7d-886a-4a00-8573-258201531659")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
@@ -2034,7 +2034,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "ebee84c9-605f-46c9-9abb-66c8c6df3520")
+		(uuid "eae3cbc1-9c43-4636-8bac-4e9fee8d6d65")
 		(property "Reference" "J5"
 			(at 55.88 130.66 0)
 			(effects
@@ -2079,14 +2079,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "4f235831-be9b-4224-8c4a-2afacc5a0da7")
+			(uuid "0c9c064c-0049-481a-b833-cbf81921552b")
 		)
 		(pin "2"
-			(uuid "5261d47b-be68-4b08-af2b-e02949d1e785")
+			(uuid "401b27f8-31a9-4116-af8d-f89761d2a62f")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J5")
 					(unit 1)
 				)
@@ -2102,7 +2102,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "090ebc92-0ee5-49db-9929-28d865a64b2e")
+		(uuid "e4f07067-c885-4fca-83fa-a54b3f38e163")
 	)
 	(text "0 V"
 		(exclude_from_sim no)
@@ -2113,7 +2113,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "5de330c5-afa1-4012-b999-b229df8cabd6")
+		(uuid "75123d61-5c46-4c50-aa3b-a79b54f9927d")
 	)
 	(wire
 		(pts
@@ -2123,7 +2123,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f688756b-8c1f-42ae-b996-ba4290bf6c53")
+		(uuid "dc9028f8-9a24-4f33-85fa-c9f5b5ba9778")
 	)
 	(label "PSU_12V"
 		(at 71.12 137.16 0)
@@ -2133,7 +2133,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7c190eb1-04cd-4d43-b385-eb689e4d1d14")
+		(uuid "94a20a46-e9e1-4dce-b9b8-5690aa0e076f")
 	)
 	(wire
 		(pts
@@ -2143,7 +2143,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fbf5ebb8-830a-40df-8287-680075014ecc")
+		(uuid "b1865022-1d10-4cb4-91b1-c3ef1a1a104b")
 	)
 	(label "PSU_0V"
 		(at 71.12 139.7 0)
@@ -2153,7 +2153,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "831d5cc8-2670-43c4-ab06-b2d977701a22")
+		(uuid "99e1ba2c-49dc-4178-90c8-b48a6d2efb8f")
 	)
 	(text "RELAY BOARD 1: 4-channel 12 V relay module (SRD-12VDC-SL-C)"
 		(exclude_from_sim no)
@@ -2165,7 +2165,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "e135e0b8-4f4a-4b44-8830-de72c58059d6")
+		(uuid "02911816-2bde-4b05-b303-ee14433be75c")
 	)
 	(text "Isolated: input side from the alarm AUX, relay side from the separate PSU 12 V.\nJD-VCC jumper REMOVED (checked 25 Dec 2026). Each input: VCC -> 1k -> optocoupler LED -> indicator LED -> IN.\nThe relay turns ON when IN is pulled to 0 V (by an active PGM)."
 		(exclude_from_sim no)
@@ -2176,7 +2176,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "b6e182e3-9d83-47bb-bfe4-4322df04ea58")
+		(uuid "abd9ab4a-4b80-4412-9ff1-cabbc55304d6")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")
@@ -2186,7 +2186,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "ecca92b2-54ac-4515-9a19-d012f8fb2f14")
+		(uuid "1f781545-97e5-4436-b877-bade984d0503")
 		(property "Reference" "J11"
 			(at 170.18 34.14 0)
 			(effects
@@ -2231,26 +2231,26 @@
 			)
 		)
 		(pin "1"
-			(uuid "59b95e59-b5a8-4054-8631-acce7f8cf59c")
+			(uuid "458e29e4-be96-438f-b17e-7043bca6f256")
 		)
 		(pin "2"
-			(uuid "b02f8215-a5ae-47b4-9adb-f0ea5fbc09f9")
+			(uuid "e7ef88ca-df4f-4c5e-b291-c4c2c496ad90")
 		)
 		(pin "3"
-			(uuid "e1a78d46-b434-4f92-9a7b-edf1662501a8")
+			(uuid "704b89d8-1a77-40c2-a37a-3960b7595d24")
 		)
 		(pin "4"
-			(uuid "bc3c96b6-8b88-4707-9732-6e01b9d8aadb")
+			(uuid "a2feadcc-8752-43d2-a15a-47a5640a8aa2")
 		)
 		(pin "5"
-			(uuid "9f65cc95-44dd-4f08-9429-b7d57b0df673")
+			(uuid "a19747e0-a029-41a7-ba40-75423b696016")
 		)
 		(pin "6"
-			(uuid "e29d9569-2776-40d8-9a85-e05ab82e060e")
+			(uuid "6c4630a6-626d-4e23-8139-d141b5bae9b1")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J11")
 					(unit 1)
 				)
@@ -2266,7 +2266,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "d25111f6-1c56-4523-9d2f-31df8af65201")
+		(uuid "712f303b-e7c2-45be-a550-b080c9f556d4")
 	)
 	(text "2  IN1"
 		(exclude_from_sim no)
@@ -2277,7 +2277,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "0d4cc552-d262-443c-a48a-3c5bd1c097a7")
+		(uuid "4f970523-6321-4ec4-b15e-3447c0cf0c08")
 	)
 	(text "3  IN2"
 		(exclude_from_sim no)
@@ -2288,7 +2288,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "d0b3d770-263a-434e-acab-7d0ca8d533cb")
+		(uuid "28887d0f-8542-4f95-9aad-80704ba082a5")
 	)
 	(text "4  IN3"
 		(exclude_from_sim no)
@@ -2299,7 +2299,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "87e5ab71-330c-4bbd-955a-d17e674cf554")
+		(uuid "2126e07c-5086-429d-8932-39584b6f9819")
 	)
 	(text "5  IN4"
 		(exclude_from_sim no)
@@ -2310,7 +2310,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "c88ccfd4-7484-40f8-a719-2c9d08e71cf8")
+		(uuid "056bf749-4fba-4d69-9dba-1df3e44bd161")
 	)
 	(text "6  VCC   = alarm AUX +"
 		(exclude_from_sim no)
@@ -2321,11 +2321,11 @@
 			)
 			(justify left top)
 		)
-		(uuid "a87fc41b-542a-41e8-afd2-3ff0a0ed7116")
+		(uuid "39a5b299-c9e3-42a6-9f55-8d86912972f8")
 	)
 	(no_connect
 		(at 165.1 40.64)
-		(uuid "1bf776ec-9971-4b6b-b417-fa9c523a5ed8")
+		(uuid "d4508611-64c6-46a9-8f48-1f7588148c16")
 	)
 	(wire
 		(pts
@@ -2335,7 +2335,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "491404a7-0439-4b05-aa71-dac166793656")
+		(uuid "0b55f67f-811f-42fc-af46-d2674083db32")
 	)
 	(label "PGM1"
 		(at 154.94 43.18 180)
@@ -2345,7 +2345,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "1ef246d4-f35a-42de-82c4-be8eceab1fb5")
+		(uuid "120e9254-4d5e-4584-a756-44deae4c0c1d")
 	)
 	(wire
 		(pts
@@ -2355,7 +2355,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1208b021-c858-4a89-b069-2f13ae19ee64")
+		(uuid "70622e1d-bc6e-4377-a736-95149c1e0cca")
 	)
 	(label "PGM2"
 		(at 154.94 45.72 180)
@@ -2365,7 +2365,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "3eb2a93c-c98f-443f-be59-09cd69b31e7d")
+		(uuid "7b39a0e0-d089-4d4e-ba92-11639eddca3a")
 	)
 	(wire
 		(pts
@@ -2375,7 +2375,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b760192e-b31a-4797-9e1c-85732a60cacf")
+		(uuid "c00fb67c-b2a2-4ff0-994b-06273b0c7ebb")
 	)
 	(label "PGM3"
 		(at 154.94 48.26 180)
@@ -2385,7 +2385,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0fab8209-f289-4aa3-8b2f-a9358b133284")
+		(uuid "906cb13c-b7d3-41f7-bbc8-82792127acc9")
 	)
 	(wire
 		(pts
@@ -2395,7 +2395,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9ed41e82-cc3b-4dfa-95b9-d5673aaaa3e0")
+		(uuid "f93eb4dc-7358-4c3f-b41e-3a175d0c179b")
 	)
 	(label "PGM4"
 		(at 154.94 50.8 180)
@@ -2405,7 +2405,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "96a36cbd-1a14-4b9e-ab5e-f4cb6e61a717")
+		(uuid "53b8e232-d1e0-4ebe-a3d0-3a32903f7658")
 	)
 	(wire
 		(pts
@@ -2415,7 +2415,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "108b2454-455e-4272-8df8-6f0bdca05901")
+		(uuid "e3ec8a9c-e10a-405b-b1f4-ff2ca9c61ed8")
 	)
 	(label "AUX_POS"
 		(at 154.94 53.34 180)
@@ -2425,7 +2425,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d2d3d0f3-fa31-46d0-9cda-dbbf640d80fb")
+		(uuid "262832d4-e34a-40d0-84ca-06849d910670")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
@@ -2435,7 +2435,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "55f4d605-1f05-4f8d-8e62-869783d20aa9")
+		(uuid "3f3685c0-eaba-4811-a465-5584e848d414")
 		(property "Reference" "J12"
 			(at 170.18 59.54 0)
 			(effects
@@ -2480,17 +2480,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "1a4d9c0a-67b1-4b59-a3c8-231e5db2d8a9")
+			(uuid "6c1989c4-28f9-4a1b-bd60-259f9c9a97f8")
 		)
 		(pin "2"
-			(uuid "41027e20-d881-4c09-ab2c-fead44f6a82d")
+			(uuid "34e4cf6d-2d78-4f38-8168-81230d56ea4b")
 		)
 		(pin "3"
-			(uuid "05d4a1c2-bee5-441d-a914-755140be0087")
+			(uuid "d4b24d0b-cc04-4350-8681-87600c7e0ba9")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J12")
 					(unit 1)
 				)
@@ -2506,7 +2506,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "953e0b18-ebfd-4d49-a359-8491f9b0f875")
+		(uuid "274f97d6-efc7-4389-978e-5b2a28e295f3")
 	)
 	(text "2  VCC     (jumper removed: not linked)"
 		(exclude_from_sim no)
@@ -2517,7 +2517,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "e7b0075a-38e2-4eaa-874e-5395e78d2343")
+		(uuid "3b7199cf-3236-48f9-98bc-bbba60628c7b")
 	)
 	(text "3  JD-VCC  = PSU +12 V"
 		(exclude_from_sim no)
@@ -2528,7 +2528,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "3aa831a5-e0b4-4716-8c8c-72a6b1be4c30")
+		(uuid "cb04b9dd-af3c-41a0-a6e8-c34ff0d573d7")
 	)
 	(wire
 		(pts
@@ -2538,7 +2538,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1eaca9b7-dc87-4580-88cb-81fefe122f63")
+		(uuid "58e8db75-cbad-4950-a5d7-d0ad0e153bb8")
 	)
 	(label "PSU_0V"
 		(at 154.94 66.04 180)
@@ -2548,11 +2548,11 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "013c428b-ce83-427a-8800-6c6d2dc03b75")
+		(uuid "9e7180f9-5ffc-4209-83a6-64b4797f214b")
 	)
 	(no_connect
 		(at 165.1 68.58)
-		(uuid "8274b485-a956-44db-a59f-4c9983ac673a")
+		(uuid "c25d6ef1-224d-4e5f-9be7-5c3f891a60a0")
 	)
 	(wire
 		(pts
@@ -2562,7 +2562,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ee3dc512-ad4d-4254-82a7-79c0d512dca4")
+		(uuid "f1ffb726-e6fd-4415-b54f-78f1f49e1191")
 	)
 	(label "PSU_12V"
 		(at 154.94 71.12 180)
@@ -2572,7 +2572,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "92dd6967-c099-41e6-998f-274d4682c2a7")
+		(uuid "9bd652cd-b049-43e7-b11b-e1b553d224cc")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x12")
@@ -2582,7 +2582,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "5af02724-73c4-44c7-886d-d512fe16b039")
+		(uuid "52c9739c-8361-4a36-b937-5c4dfb69a2ba")
 		(property "Reference" "J13"
 			(at 256.54 23.98 0)
 			(effects
@@ -2627,44 +2627,44 @@
 			)
 		)
 		(pin "1"
-			(uuid "9028aa8e-3d65-49df-a409-ce4ae305a666")
+			(uuid "fb08d066-4b3f-46df-9074-08c952db0a75")
 		)
 		(pin "2"
-			(uuid "de793f58-d56a-4332-9714-2d06f3cef5ba")
+			(uuid "d9c66a6a-49fc-4318-87b4-ffe7ad27ffda")
 		)
 		(pin "3"
-			(uuid "953e6e9d-6508-4ca4-8aeb-7dffdf644a96")
+			(uuid "3a05d2da-c105-4a12-8946-022104bbe7e9")
 		)
 		(pin "4"
-			(uuid "d27153bf-546b-470b-86a1-d10195f32cba")
+			(uuid "70572d65-69bf-47fe-8a64-eb03e73e1569")
 		)
 		(pin "5"
-			(uuid "22df7fa3-2581-481d-969e-480b145f1185")
+			(uuid "8d23bff3-c46a-4f20-b586-0fa579ecc1cb")
 		)
 		(pin "6"
-			(uuid "44629fe3-b49a-40d0-8b10-17b6845752c0")
+			(uuid "38fbe39e-903b-45bf-a13f-3080e426b5fb")
 		)
 		(pin "7"
-			(uuid "e9d36c9c-9746-4400-a728-418e28d7473e")
+			(uuid "2b1f00f2-c1c4-4f87-99e3-5d9f42beef03")
 		)
 		(pin "8"
-			(uuid "891c6bcc-0594-4534-910e-c200590696eb")
+			(uuid "cc35fb0f-19a1-4c15-a777-4e4e66f7a402")
 		)
 		(pin "9"
-			(uuid "b27cc0e1-9305-480a-a1f0-0c5dfb20cb8b")
+			(uuid "5818f7f2-e44e-4fee-bd10-9fc37471fc17")
 		)
 		(pin "10"
-			(uuid "d167ee1c-b6a0-4a3b-a844-ed7a80da1487")
+			(uuid "1b1d2475-3b95-419f-af63-dcebae3d0bf2")
 		)
 		(pin "11"
-			(uuid "c39419d1-7028-46ae-b988-4dc610a3327f")
+			(uuid "2b1c592b-2cd5-46cd-a5fa-335572e47b40")
 		)
 		(pin "12"
-			(uuid "a5ca5ada-876c-4add-864d-1e863baf8830")
+			(uuid "624cd76e-015a-459c-9343-d41e63117a6b")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J13")
 					(unit 1)
 				)
@@ -2680,7 +2680,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "6ac98c62-bb10-49e8-a53d-3f5ccb631b8e")
+		(uuid "168b0f3f-e3a8-41fa-90d8-ff16b3db55cb")
 	)
 	(text "K1 COM"
 		(exclude_from_sim no)
@@ -2691,7 +2691,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "76cc9bf3-e47c-481f-9460-1c55a3142a2d")
+		(uuid "9c08c416-64ff-4ea1-9787-f6285972f890")
 	)
 	(text "K1 NC"
 		(exclude_from_sim no)
@@ -2702,7 +2702,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "4eb2cf03-9cc6-48c3-9e90-f1328f77301f")
+		(uuid "ed6781a9-5570-4add-8969-526f020bcb43")
 	)
 	(text "K2 NO"
 		(exclude_from_sim no)
@@ -2713,7 +2713,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "eff72b77-c88e-46ca-9fbc-27c96c9c9bf4")
+		(uuid "6d4b70d4-6adf-4db9-845a-6e5a3a14c576")
 	)
 	(text "K2 COM"
 		(exclude_from_sim no)
@@ -2724,7 +2724,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "83d3ad34-397b-4be8-a25d-81a3164c479c")
+		(uuid "7557fe31-02a7-4b3b-90a3-a29e962bdc58")
 	)
 	(text "K2 NC"
 		(exclude_from_sim no)
@@ -2735,7 +2735,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "dfeb4060-8902-4f59-a9f9-73b1644d0c1c")
+		(uuid "e4b62997-1600-4e2a-a9f8-55f130158ea5")
 	)
 	(text "K3 NO"
 		(exclude_from_sim no)
@@ -2746,7 +2746,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "3e0a0075-3df0-4687-b0d2-70837a96574f")
+		(uuid "6b79df23-acdd-42f7-946c-eea416e9c446")
 	)
 	(text "K3 COM"
 		(exclude_from_sim no)
@@ -2757,7 +2757,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "4c274648-4b78-45bc-aef1-465e295269e6")
+		(uuid "3e3a6852-2254-4f74-af22-924858fc6769")
 	)
 	(text "K3 NC"
 		(exclude_from_sim no)
@@ -2768,7 +2768,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "40f6bafb-537c-475f-b569-e981c9ac8948")
+		(uuid "422e83b2-696f-430d-8dec-6ca0e249e46a")
 	)
 	(text "K4 NO"
 		(exclude_from_sim no)
@@ -2779,7 +2779,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "bbd76afc-87da-4a2a-baa1-1082008eccc2")
+		(uuid "ae7c1be8-3c22-40cc-a500-9d8ef4ef422a")
 	)
 	(text "K4 COM"
 		(exclude_from_sim no)
@@ -2790,7 +2790,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "65fb7ce8-24ee-4ccd-af4d-4b0960fda5fa")
+		(uuid "61bcf74a-5978-4d80-9f3d-3861da8cfc3a")
 	)
 	(text "K4 NC"
 		(exclude_from_sim no)
@@ -2801,57 +2801,57 @@
 			)
 			(justify left top)
 		)
-		(uuid "47b8f5d6-c5cd-42ea-afcc-057863fa6b0a")
+		(uuid "15ae074b-eb34-4479-9a3f-cece8b5062ba")
 	)
 	(no_connect
 		(at 251.46 30.48)
-		(uuid "be7dcaed-49ef-45f7-a5d7-171fd022fc58")
+		(uuid "f6bd93d4-39ec-49e5-aec2-662315417941")
 	)
 	(no_connect
 		(at 251.46 33.02)
-		(uuid "30a3204c-23b7-4bd9-84e3-c7a9652c1122")
+		(uuid "db32c224-3be5-450e-a754-3cfa95e097e2")
 	)
 	(no_connect
 		(at 251.46 35.56)
-		(uuid "a9edf46d-9032-45c9-9362-a9cd26d9ba49")
+		(uuid "ca44e388-e28c-4c86-86e4-cc83687b73b8")
 	)
 	(no_connect
 		(at 251.46 38.1)
-		(uuid "479f33d7-e584-4a7e-bf75-4934c6b67dcf")
+		(uuid "72308dae-8617-43ad-8618-28a4e9258872")
 	)
 	(no_connect
 		(at 251.46 40.64)
-		(uuid "6c5df8b3-5caf-4d3c-a8ca-194e25fd16b4")
+		(uuid "f5c0e8ad-3163-4a66-8c69-70807134714d")
 	)
 	(no_connect
 		(at 251.46 43.18)
-		(uuid "d7290cb2-5916-488a-8c7a-14aa39e203a8")
+		(uuid "710055db-4061-4707-a6be-fad093ed549f")
 	)
 	(no_connect
 		(at 251.46 45.72)
-		(uuid "7cfa77eb-cc51-4f7e-a603-6a23eeda8d2c")
+		(uuid "df72f7d4-5f43-4c2d-bf54-1e0b7254a2ee")
 	)
 	(no_connect
 		(at 251.46 48.26)
-		(uuid "483f8466-09be-4b2c-aa29-9bef818b03ef")
+		(uuid "974139dc-773d-4053-b797-fe9cecc96cc2")
 	)
 	(no_connect
 		(at 251.46 50.8)
-		(uuid "ce3328c4-0952-4257-b486-012627a95282")
+		(uuid "b34ade68-7fbf-4128-8329-e6234c58389d")
 	)
 	(no_connect
 		(at 251.46 53.34)
-		(uuid "4985eff2-f39c-456d-83b5-06d526d0b053")
+		(uuid "59fc5455-214e-477b-a9a7-461826a2ced5")
 	)
 	(no_connect
 		(at 251.46 55.88)
-		(uuid "c37d3a92-a036-4319-be3d-791a13b1e2d3")
+		(uuid "f5cbfc39-d1d4-4d1b-96d9-f2ec2b600327")
 	)
 	(no_connect
 		(at 251.46 58.42)
-		(uuid "839e3469-89ea-487c-b0f9-1a398b29a019")
+		(uuid "de164a9a-72ea-4429-944b-ec3ffd1446d2")
 	)
-	(text "K1: switched by PGM1  -  load: to be filled in"
+	(text "K1: switched by PGM1  -  no load yet (spare)"
 		(exclude_from_sim no)
 		(at 276.18 31.88 0)
 		(effects
@@ -2860,9 +2860,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "5c9c422b-aa87-4315-859d-03ae3076555b")
+		(uuid "ce02aa28-a8ac-491b-be23-11fa9a7e707d")
 	)
-	(text "K2: switched by PGM2  -  load: to be filled in"
+	(text "K2: switched by PGM2  -  no load yet (spare)"
 		(exclude_from_sim no)
 		(at 276.18 39.5 0)
 		(effects
@@ -2871,9 +2871,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "5d8263f9-e078-4077-93f0-17acec6e925e")
+		(uuid "d0011d90-e7d9-4f94-9908-170a93d636bc")
 	)
-	(text "K3: switched by PGM3  -  load: to be filled in"
+	(text "K3: switched by PGM3  -  no load yet (spare)"
 		(exclude_from_sim no)
 		(at 276.18 47.12 0)
 		(effects
@@ -2882,9 +2882,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "e1ec409f-7a48-4a09-aa9a-ee8674b7a546")
+		(uuid "40ce7ac7-bf3a-42f1-a665-966442041114")
 	)
-	(text "K4: switched by PGM4  -  load: to be filled in"
+	(text "K4: switched by PGM4  -  no load yet (spare)"
 		(exclude_from_sim no)
 		(at 276.18 54.74 0)
 		(effects
@@ -2893,7 +2893,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "4af95c78-5ba0-4250-beb4-2e6d43e39ae3")
+		(uuid "47b1adda-445b-475a-9390-94163d934f40")
 	)
 	(text "Contacts 10 A 250 V AC / 10 A 30 V DC.\nTerminal order NO / COM / NC: check the\nprint on the board or with a meter."
 		(exclude_from_sim no)
@@ -2904,7 +2904,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "324e9d02-f246-4902-869a-cae3c3032190")
+		(uuid "733890ad-68f0-428d-a3cf-7eae5898795b")
 	)
 	(text "RELAY BOARD 2: 4-channel 12 V relay module (SRD-12VDC-SL-C)"
 		(exclude_from_sim no)
@@ -2916,7 +2916,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "cd078deb-750c-49eb-ab01-886b6aaa65b8")
+		(uuid "db128097-91b2-4c55-86ca-22737e37fee5")
 	)
 	(text "Isolated: input side from the alarm AUX, relay side from the separate PSU 12 V.\nJD-VCC jumper REMOVED (checked 25 Dec 2026). Each input: VCC -> 1k -> optocoupler LED -> indicator LED -> IN.\nThe relay turns ON when IN is pulled to 0 V (by an active PGM)."
 		(exclude_from_sim no)
@@ -2927,7 +2927,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9013667b-aae1-4c22-ae41-970206b8ac58")
+		(uuid "948d8166-2e33-490d-8789-0320fdd9f9b7")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")
@@ -2937,7 +2937,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "024660eb-40ad-41c9-8cff-da4453d94c40")
+		(uuid "d1c928d6-366f-41ba-b3cb-15ef45c35b4d")
 		(property "Reference" "J21"
 			(at 170.18 112.88 0)
 			(effects
@@ -2982,26 +2982,26 @@
 			)
 		)
 		(pin "1"
-			(uuid "6f4028e4-8a6a-4c43-b10e-49ef37bfb75b")
+			(uuid "eb0e0304-81ab-4502-8db6-853541a0e1ab")
 		)
 		(pin "2"
-			(uuid "d9e9e3a1-77a9-4166-a1db-cdb245ceea1e")
+			(uuid "d52ab44e-13a6-46c7-9c4f-71d9e886677b")
 		)
 		(pin "3"
-			(uuid "a5588dea-a759-45e7-8254-a590db41a90f")
+			(uuid "3263ec03-41ee-4538-9e47-25d486d46f4f")
 		)
 		(pin "4"
-			(uuid "363f2949-df6f-45ab-8d1e-12234141c148")
+			(uuid "fd7b9ed5-e635-4181-975a-431a37f6f679")
 		)
 		(pin "5"
-			(uuid "595ea851-ed37-4829-81f4-b3bfca8c562e")
+			(uuid "55811480-52ed-4739-a5fd-344859dd2367")
 		)
 		(pin "6"
-			(uuid "ed91c476-4242-4a39-8fd3-4b848066c651")
+			(uuid "a9f4f1be-3cbe-426b-9f3f-c01c2b306b96")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J21")
 					(unit 1)
 				)
@@ -3017,7 +3017,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "c0c2e8cb-37aa-46cb-8776-4d314ba37056")
+		(uuid "61cdab84-093e-471a-b9f1-1a5c43fe745e")
 	)
 	(text "2  IN1"
 		(exclude_from_sim no)
@@ -3028,7 +3028,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "db5ef58d-d146-4a20-80b6-f16e39701911")
+		(uuid "555a0ce4-f2f2-4b47-8213-e54280aa0ebf")
 	)
 	(text "3  IN2"
 		(exclude_from_sim no)
@@ -3039,7 +3039,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "1669386f-3096-4668-8c9a-94d0777d0348")
+		(uuid "16622a73-d202-4853-8aa3-3e9b59137c54")
 	)
 	(text "4  IN3"
 		(exclude_from_sim no)
@@ -3050,7 +3050,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "f3f32591-67b1-470b-a26a-5f32e085114b")
+		(uuid "f0784641-0f0f-481c-bcff-6d51b7ac82df")
 	)
 	(text "5  IN4"
 		(exclude_from_sim no)
@@ -3061,7 +3061,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "a0fd3087-3732-4e10-a1e7-46ac463698a9")
+		(uuid "50172ad2-0d7d-44c4-8ce3-a4070d911f67")
 	)
 	(text "6  VCC   = alarm AUX +"
 		(exclude_from_sim no)
@@ -3072,11 +3072,11 @@
 			)
 			(justify left top)
 		)
-		(uuid "067c8911-399c-4adf-8f47-3f3523cfb883")
+		(uuid "c773ffed-c3d5-4997-bed8-f3be24043b46")
 	)
 	(no_connect
 		(at 165.1 119.38)
-		(uuid "488380a5-390e-408d-8a94-0c1090a5c041")
+		(uuid "9757fb23-4084-4bc1-ae9e-39c9ff3fcced")
 	)
 	(wire
 		(pts
@@ -3086,7 +3086,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a4efc4e8-2fc8-441c-b4c1-4ec3fa5aa1aa")
+		(uuid "d864f8b7-266b-4059-8f94-45651fc255d8")
 	)
 	(label "PGM6"
 		(at 154.94 121.92 180)
@@ -3096,7 +3096,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e11811bf-02bc-40f6-b6f7-2c892eab765c")
+		(uuid "597f4cef-d4c4-4240-8b28-3d3a9f26f161")
 	)
 	(wire
 		(pts
@@ -3106,7 +3106,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "651b1552-e2f9-4af6-9a98-6514c124e75c")
+		(uuid "b9c491ab-59e1-4bf8-980b-42f3d1cd4da5")
 	)
 	(label "PGM7"
 		(at 154.94 124.46 180)
@@ -3116,7 +3116,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ed40fdfd-ed18-403f-ab17-b8c440bbb1fb")
+		(uuid "dadd32f0-d3a0-479c-8ac3-1ecf8776e101")
 	)
 	(wire
 		(pts
@@ -3126,7 +3126,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1afc15b1-b9aa-40b9-a089-8bce32db80bb")
+		(uuid "b86f8246-3c81-4fc1-bf22-d7585c8f733d")
 	)
 	(label "PGM8"
 		(at 154.94 127 180)
@@ -3136,11 +3136,11 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a75d157f-e1fe-44f3-bb26-494b99062891")
+		(uuid "1ebf7994-ae5c-4262-8c9d-9c98c89d9811")
 	)
 	(no_connect
 		(at 165.1 129.54)
-		(uuid "5ae68a03-ea51-44ae-b1fb-b9cc32c5c848")
+		(uuid "2462eeac-ae79-400b-97ac-4efcaccf0131")
 	)
 	(wire
 		(pts
@@ -3150,7 +3150,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2e15c9c2-8b0a-4048-a7bb-a1e78a4784a8")
+		(uuid "7b67dca7-3a8e-43ab-9659-b2f1217d8423")
 	)
 	(label "AUX_POS"
 		(at 154.94 132.08 180)
@@ -3160,7 +3160,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d3265695-41cf-4698-a731-520a97fd5645")
+		(uuid "11e8dc30-5100-4ab8-aafa-f7af0bd42433")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
@@ -3170,7 +3170,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "200383b9-8227-4ac5-a673-e37f348f8f98")
+		(uuid "41861b45-b9af-424b-abe2-decc5ab9fb55")
 		(property "Reference" "J22"
 			(at 170.18 138.28 0)
 			(effects
@@ -3215,17 +3215,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "175f58d5-1b3e-4eaa-b63d-f03896c5afa2")
+			(uuid "af4d2dd4-7d78-484f-8ccd-966e1335e11e")
 		)
 		(pin "2"
-			(uuid "d720e20d-86c7-4c13-9c56-e67cadb4c1b5")
+			(uuid "9e69fe7b-65f4-4109-a8d2-7b249dbd5a97")
 		)
 		(pin "3"
-			(uuid "ea6716af-100a-4c21-aed7-ba3d564d7b65")
+			(uuid "dc83c5be-41ff-4044-9476-a895817abc18")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J22")
 					(unit 1)
 				)
@@ -3241,7 +3241,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "a7c467c0-b401-400a-9a87-a0c2f8b8c6d5")
+		(uuid "53503845-bdb7-449a-9185-391c5832c901")
 	)
 	(text "2  VCC     (jumper removed: not linked)"
 		(exclude_from_sim no)
@@ -3252,7 +3252,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "5869d930-7a8e-4101-ad0e-464ee5d139a6")
+		(uuid "5f41e251-4131-4450-a183-d38faeb0f4cf")
 	)
 	(text "3  JD-VCC  = PSU +12 V"
 		(exclude_from_sim no)
@@ -3263,7 +3263,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "1ef75178-cbf9-4638-a64e-6387740408c0")
+		(uuid "34df83aa-f446-40fb-b1ae-6cca82d4ed13")
 	)
 	(wire
 		(pts
@@ -3273,7 +3273,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e4eb1f7c-4149-42af-b15a-2f6a964e041b")
+		(uuid "90fe8296-67fb-4e9f-8901-b2f9b88852ef")
 	)
 	(label "PSU_0V"
 		(at 154.94 144.78 180)
@@ -3283,11 +3283,11 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "de17eebc-c6d1-4720-8e1f-9377aa8ce2b7")
+		(uuid "4e5da377-dadc-4a9c-979d-05f1ca3881da")
 	)
 	(no_connect
 		(at 165.1 147.32)
-		(uuid "36c5268d-18ac-4d61-ad74-0dcaadd8f5c9")
+		(uuid "5b630d7f-17fd-4313-b828-1f6655f38567")
 	)
 	(wire
 		(pts
@@ -3297,7 +3297,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "190fce4d-6f6b-407a-be5f-a3bb04d2d36a")
+		(uuid "97dc431d-d812-4dd9-ac39-086a9f5a09da")
 	)
 	(label "PSU_12V"
 		(at 154.94 149.86 180)
@@ -3307,7 +3307,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "9e327d93-d67c-49cd-a86e-2b8e61f31364")
+		(uuid "57ead063-f97d-4c96-afc4-082991e079b7")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x12")
@@ -3317,7 +3317,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "8571fb52-b3f4-41ad-8387-f2cb68a781ad")
+		(uuid "3fe6d5d4-a93b-4120-8842-17bcd749ac37")
 		(property "Reference" "J23"
 			(at 256.54 102.72 0)
 			(effects
@@ -3362,44 +3362,44 @@
 			)
 		)
 		(pin "1"
-			(uuid "9f8bc8ff-440d-4668-9306-9631945063bb")
+			(uuid "63fbe2b1-acc5-4b7b-808b-fb0aab077851")
 		)
 		(pin "2"
-			(uuid "c3f658d5-3c5d-459c-9b11-05be4ac41b64")
+			(uuid "727d835e-f6b7-479b-927e-ce6a6764bed5")
 		)
 		(pin "3"
-			(uuid "0cbaa918-304d-446d-bfff-d89bd488c7c9")
+			(uuid "042d88eb-6e94-4747-acb7-3c31fee8b1f8")
 		)
 		(pin "4"
-			(uuid "18fd7d19-e03a-40c4-808f-64bc844cc337")
+			(uuid "6442dd1c-15ae-4e71-a463-400770379f8f")
 		)
 		(pin "5"
-			(uuid "5a377c69-83b4-4348-9253-691d5e5a2246")
+			(uuid "61ab5fc0-e2d2-416c-905a-9f2eb74939b4")
 		)
 		(pin "6"
-			(uuid "5543450f-c510-431b-b2ab-9dc6be042ebe")
+			(uuid "386afc00-e9b0-4eec-ab0a-01631e427122")
 		)
 		(pin "7"
-			(uuid "f74fc401-3e4b-4a4e-8dcd-9b5c307a524c")
+			(uuid "3164c4d8-ff7c-4e23-abc7-dac868b3b6cf")
 		)
 		(pin "8"
-			(uuid "40bd69a9-9238-4f7b-9e0f-f9fc2610344d")
+			(uuid "2e14555d-561c-4e08-aa0d-ee85a4e530cb")
 		)
 		(pin "9"
-			(uuid "82371e25-5515-49df-9176-45643bad58f5")
+			(uuid "4f3df4c4-a033-4acb-aab8-286ae823f667")
 		)
 		(pin "10"
-			(uuid "f1aa7748-fdf6-4ede-9e86-ac2127fcd8df")
+			(uuid "5221fdc8-51fd-4ee8-be22-565f1e46a52d")
 		)
 		(pin "11"
-			(uuid "7ba4f1f8-c93f-42a8-852e-ee9167422970")
+			(uuid "7ee363e3-3a9f-4a02-b216-664307e6ad0b")
 		)
 		(pin "12"
-			(uuid "a40a759b-6f89-48a3-bbba-957d964db8b4")
+			(uuid "e63228c3-4d6f-4c73-8a2e-44ae25abdc6c")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J23")
 					(unit 1)
 				)
@@ -3415,7 +3415,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "30e7698b-4e69-4aa4-8614-24a5ee34cd7a")
+		(uuid "0cdec580-da04-49f5-a5c3-02ddf1c0be0f")
 	)
 	(text "K1 COM"
 		(exclude_from_sim no)
@@ -3426,7 +3426,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "27751020-2dba-483e-a20e-28b9a361e1b8")
+		(uuid "cd2321cb-9879-419e-822a-d00d62b29115")
 	)
 	(text "K1 NC"
 		(exclude_from_sim no)
@@ -3437,7 +3437,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "cda8dbb7-9f04-4af2-a642-9f6e1efbe0c6")
+		(uuid "68e5ed34-4041-45a7-b23a-69db8551d27a")
 	)
 	(text "K2 NO"
 		(exclude_from_sim no)
@@ -3448,7 +3448,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "1d553d6c-b3b4-4fb1-8268-9e298428af9a")
+		(uuid "78875eb7-e3d6-4381-a1b4-698d1bef6a09")
 	)
 	(text "K2 COM"
 		(exclude_from_sim no)
@@ -3459,7 +3459,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "73870d80-a430-4c1e-948e-f297faca6f60")
+		(uuid "1e3961c9-3b91-4509-ae39-b15c06b762d0")
 	)
 	(text "K2 NC"
 		(exclude_from_sim no)
@@ -3470,7 +3470,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "8815bbc4-e324-4d5b-9dd4-daeba0b4b5b9")
+		(uuid "8e49e77b-43b9-47de-bb41-8c6f80cf244f")
 	)
 	(text "K3 NO"
 		(exclude_from_sim no)
@@ -3481,7 +3481,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "7c2d5df5-d8ab-423b-8b3c-4f4abf08c513")
+		(uuid "424051c7-6ded-4385-8882-ad8e1ed23174")
 	)
 	(text "K3 COM"
 		(exclude_from_sim no)
@@ -3492,7 +3492,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "89fb086b-b397-43ec-8719-9f4ce08a275b")
+		(uuid "1ea1f6a2-29b5-4cd8-9820-195c97a96c6a")
 	)
 	(text "K3 NC"
 		(exclude_from_sim no)
@@ -3503,7 +3503,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "5be23799-a712-4fb5-a6da-e5fb9eeb2eac")
+		(uuid "e1bfe58a-9564-4b13-b20c-3c31574cd53e")
 	)
 	(text "K4 NO"
 		(exclude_from_sim no)
@@ -3514,7 +3514,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "dfbc81e7-017c-46b9-856a-2ab67456f4b8")
+		(uuid "f4fc5e8e-5fd9-4a2d-9966-fe5705dffb38")
 	)
 	(text "K4 COM"
 		(exclude_from_sim no)
@@ -3525,7 +3525,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "26b46ec1-bb65-4f19-be88-ae81e0aab25b")
+		(uuid "085ccd7f-ef8f-4221-8be3-2d881299793f")
 	)
 	(text "K4 NC"
 		(exclude_from_sim no)
@@ -3536,57 +3536,57 @@
 			)
 			(justify left top)
 		)
-		(uuid "034672a3-d0cd-4829-8a11-dad6acb181db")
+		(uuid "ffe3cf03-1c93-4797-836f-99e10e6c45d7")
 	)
 	(no_connect
 		(at 251.46 109.22)
-		(uuid "b29602e9-9a4f-4648-a293-01e05fe7c391")
+		(uuid "90b591d1-6e9d-4d07-b62b-6f2289f10ffa")
 	)
 	(no_connect
 		(at 251.46 111.76)
-		(uuid "f6c75bc2-1038-4031-8f4d-22bb6aec00ef")
+		(uuid "6dd824bd-c024-4348-afeb-ca27dffec5e2")
 	)
 	(no_connect
 		(at 251.46 114.3)
-		(uuid "0b809a1e-6611-4f82-8e24-3ca3d5d61513")
+		(uuid "b36fc837-ccda-45d0-ba4d-58d954bcbe90")
 	)
 	(no_connect
 		(at 251.46 116.84)
-		(uuid "c6e25bcc-50d7-48aa-bc1e-99dbf0813a9f")
+		(uuid "2e60b33b-bd30-46b2-9832-f9512da37717")
 	)
 	(no_connect
 		(at 251.46 119.38)
-		(uuid "df02c90f-6b4c-43cb-b5b9-bc3811c13f4a")
+		(uuid "f650dee2-85d0-4258-80a7-a909eb1d494c")
 	)
 	(no_connect
 		(at 251.46 121.92)
-		(uuid "dc89e794-6a32-4141-aab7-c403ba6896e0")
+		(uuid "201147d8-b60b-42f9-b8f7-40fd4c55e462")
 	)
 	(no_connect
 		(at 251.46 124.46)
-		(uuid "84899684-b49b-411c-9bac-c2ead8e1ee9c")
+		(uuid "46414d1f-44db-4108-8d5e-ad0e9ee0ea11")
 	)
 	(no_connect
 		(at 251.46 127)
-		(uuid "022be373-5aec-4fc4-9a23-0e7d8b3fd86b")
+		(uuid "4ca9b881-0b5e-45d4-b3fd-11d81d18f7f7")
 	)
 	(no_connect
 		(at 251.46 129.54)
-		(uuid "2f2ec016-80e5-4e02-8c54-20e07c0a6223")
+		(uuid "331c333a-e614-4e02-b76c-25b3f4a8c2fb")
 	)
 	(no_connect
 		(at 251.46 132.08)
-		(uuid "dd021d9d-d244-480c-97d5-1487d88fd081")
+		(uuid "00ea32e5-01cb-410a-9032-77ed66442aac")
 	)
 	(no_connect
 		(at 251.46 134.62)
-		(uuid "5727ce74-c745-434b-bda7-c792348a27db")
+		(uuid "9e00bde1-c60b-4ad3-9ca0-7d5b75daf03d")
 	)
 	(no_connect
 		(at 251.46 137.16)
-		(uuid "93cfea93-7ca4-4fcd-97ea-e5078ad03860")
+		(uuid "849be000-904c-4f8d-be71-841bb3c00f15")
 	)
-	(text "K1: switched by PGM6  -  load: to be filled in"
+	(text "K1: switched by PGM6  -  no load yet (spare)"
 		(exclude_from_sim no)
 		(at 276.18 110.62 0)
 		(effects
@@ -3595,9 +3595,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "b2a6f07a-aa89-4679-a5b9-f629e334df8c")
+		(uuid "bb6a963c-4639-4f12-8cfd-c4b73dcdc026")
 	)
-	(text "K2: switched by PGM7  -  load: to be filled in"
+	(text "K2: switched by PGM7  -  no load yet (spare)"
 		(exclude_from_sim no)
 		(at 276.18 118.24 0)
 		(effects
@@ -3606,9 +3606,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "09a157df-4ceb-42bc-9925-2cb6fdcc53cd")
+		(uuid "f87ef9af-2378-43ba-8d1a-0e3ce386841a")
 	)
-	(text "K3: switched by PGM8  -  load: to be filled in"
+	(text "K3: switched by PGM8  -  no load yet (spare)"
 		(exclude_from_sim no)
 		(at 276.18 125.86 0)
 		(effects
@@ -3617,9 +3617,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "92230d04-2044-4d93-bab2-c52de8fb0864")
+		(uuid "14787a6e-e733-4b40-9fde-60949ea6c4ce")
 	)
-	(text "K4: switched by spare  -  load: to be filled in"
+	(text "K4: switched by spare  -  no load yet (spare)"
 		(exclude_from_sim no)
 		(at 276.18 133.48 0)
 		(effects
@@ -3628,7 +3628,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "b2924927-c25b-451d-90ae-888aaad60006")
+		(uuid "a4b09508-988d-4cf9-849c-7d5f84b21741")
 	)
 	(text "Contacts 10 A 250 V AC / 10 A 30 V DC.\nTerminal order NO / COM / NC: check the\nprint on the board or with a meter."
 		(exclude_from_sim no)
@@ -3639,7 +3639,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "db0a92e7-e14d-43e9-9513-106048b7836c")
+		(uuid "89579cec-7b49-47ba-9835-07674a313378")
 	)
 	(text "PGM82: 8-relay module on the combus  ->  ESP32 status inputs"
 		(exclude_from_sim no)
@@ -3651,7 +3651,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "992c0e8f-1103-4648-9a2b-1a5c99d36441")
+		(uuid "278aa831-7682-48be-95ff-7f1b6c2945b5")
 	)
 	(text "Relay 1 = PGM9 (House Alarm, partition 1), relay 2 = PGM10 (Outdoor Alarm, partition 2).\nForm C contacts, isolated: C + NO go straight to the AlarmInterface Input Option B (no extra relay)."
 		(exclude_from_sim no)
@@ -3662,7 +3662,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "f5a1e407-bd7f-4130-80bf-9be7c350b6fd")
+		(uuid "93a9d8a0-a4be-4691-a67a-53cc43d98e65")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
@@ -3673,7 +3673,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "cfdb6eca-2f80-4da3-bea1-9d64c39660bc")
+		(uuid "32979588-362a-44ca-94ba-e3f86b0fc74e")
 		(property "Reference" "J6"
 			(at 55.88 168.76 0)
 			(effects
@@ -3718,20 +3718,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "288c4fa5-aff7-4a6d-83c1-6ff9c91b8772")
+			(uuid "a9f05461-90cb-49b3-bd11-308a8a7eb489")
 		)
 		(pin "2"
-			(uuid "eb8e4a4d-4835-4472-82b4-0014e8d43046")
+			(uuid "f22af76c-86aa-47fa-aa9c-3ef1953ba0ad")
 		)
 		(pin "3"
-			(uuid "e8af3b05-094f-4979-9ca4-b7a7ce04675c")
+			(uuid "09a4f551-764d-4af7-9b16-794adb2cc805")
 		)
 		(pin "4"
-			(uuid "3f0166ce-2b85-44cd-b85f-125d351b0d8c")
+			(uuid "f4fb0c3b-b1fc-4ea6-a1ae-077a445b7b24")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J6")
 					(unit 1)
 				)
@@ -3747,7 +3747,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "8eaa0c92-bc3e-4975-8988-1fc99e2731a4")
+		(uuid "391ac44b-4b38-4415-aee5-63f1249b3de5")
 	)
 	(text "BLK  AUX -"
 		(exclude_from_sim no)
@@ -3758,7 +3758,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9b6d620e-4ce6-4269-8b48-9bf1297bbbd3")
+		(uuid "647de888-f877-43a1-a220-06cf60e15708")
 	)
 	(text "GRN"
 		(exclude_from_sim no)
@@ -3769,7 +3769,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "33847172-475a-4dc8-a3f0-63ac97445a7d")
+		(uuid "5edf2a12-e47c-4dcd-a944-683c5ff9f662")
 	)
 	(text "YEL"
 		(exclude_from_sim no)
@@ -3780,7 +3780,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "4e1e8c52-5106-4f27-90f9-52159f0a5b42")
+		(uuid "2612fdeb-2929-4d01-93ba-c6e7ebe4b488")
 	)
 	(wire
 		(pts
@@ -3790,7 +3790,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3ccb41f2-84dc-4f98-b3ea-7d82e3738017")
+		(uuid "cb8ffaf2-cde9-4906-be06-f6181b09dfee")
 	)
 	(label "AUX_POS"
 		(at 71.12 175.26 0)
@@ -3800,7 +3800,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b7291494-aa2a-42c1-9ee5-df950da8ef52")
+		(uuid "cc706484-5dcd-4895-bc73-582defc62d4c")
 	)
 	(wire
 		(pts
@@ -3810,7 +3810,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7557a418-b43a-43a8-8da3-b321998ba1c3")
+		(uuid "f1491446-641f-44b7-a082-9283741a73da")
 	)
 	(label "AUX_NEG"
 		(at 71.12 177.8 0)
@@ -3820,7 +3820,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "abb92fe0-d3bd-45ec-945e-a3348167af31")
+		(uuid "a6dcb18d-98eb-4601-a7c1-a5df0dddfeca")
 	)
 	(wire
 		(pts
@@ -3830,7 +3830,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c0e0c50a-3c8a-4f4d-b6c0-3d277c01668e")
+		(uuid "7d56f017-4783-4ac3-bda5-531fc28075d8")
 	)
 	(label "COMBUS_GRN"
 		(at 71.12 180.34 0)
@@ -3840,7 +3840,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5bde3883-23e3-4d96-9cfc-7f2765a8079b")
+		(uuid "4045a66d-51fa-4981-85ed-a434851b9b4c")
 	)
 	(wire
 		(pts
@@ -3850,7 +3850,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "60aafe11-54d8-4bc4-b050-863cb2fa2f2d")
+		(uuid "26e26735-c134-412a-b8ee-321b797f5b93")
 	)
 	(label "COMBUS_YEL"
 		(at 71.12 182.88 0)
@@ -3860,7 +3860,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ff6fbd53-ee88-4a12-9128-bb92e13c7847")
+		(uuid "49dfec10-190f-4080-b76b-31b48702705a")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
@@ -3870,7 +3870,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "35b15c8c-787b-4fbc-87a2-a24f1388b10b")
+		(uuid "dc18b04f-616a-4198-9ddc-a2d421fadc2c")
 		(property "Reference" "J10"
 			(at 137.16 168.76 0)
 			(effects
@@ -3915,20 +3915,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b25eff2-bf0d-4a39-97a2-b1e59269428d")
+			(uuid "0f5f21e8-8b19-43e6-bcc9-c0ad8037180d")
 		)
 		(pin "2"
-			(uuid "72da3c55-3159-48bd-80c7-b14543d51412")
+			(uuid "e151e2da-00f7-4880-b739-e7565fde3a87")
 		)
 		(pin "3"
-			(uuid "15975787-f4a9-47bb-9cd0-36667fe9168f")
+			(uuid "dbe58277-b018-4922-b0b0-fd94979bd647")
 		)
 		(pin "4"
-			(uuid "59341eba-3ce7-43fb-8143-9af026398a8a")
+			(uuid "a1b0a613-b2d4-43d3-a4c5-39bb79df1419")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J10")
 					(unit 1)
 				)
@@ -3944,7 +3944,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "50464c0d-683b-4170-b60e-f0aa60df7d28")
+		(uuid "f6acb325-cdae-4809-a8a0-f2bd75830b84")
 	)
 	(text "AUX -"
 		(exclude_from_sim no)
@@ -3955,7 +3955,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "1d0acee5-bcbd-4331-98eb-598725d4b2ba")
+		(uuid "58a6e81c-66ed-4ba7-86e5-8aae2c48fd83")
 	)
 	(text "GRN"
 		(exclude_from_sim no)
@@ -3966,7 +3966,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "fcd87054-375a-4520-86f0-bc7e103e5d41")
+		(uuid "034becbe-4b01-4d8d-865e-840c397a1807")
 	)
 	(text "YEL"
 		(exclude_from_sim no)
@@ -3977,7 +3977,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "e9a81708-2dc0-44be-9aba-01f03ce7ce06")
+		(uuid "aecec9c0-39a6-46c3-9c4f-f78a847f0bfc")
 	)
 	(wire
 		(pts
@@ -3987,7 +3987,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "087645f2-be9e-4931-9991-c8f196745c32")
+		(uuid "e18a62b2-ac2f-4ae8-b921-fbcc71deb294")
 	)
 	(label "AUX_POS"
 		(at 121.92 175.26 180)
@@ -3997,7 +3997,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "7db7be90-8ac7-4cde-8ba6-0e16540f54f5")
+		(uuid "a3ecab16-0db0-4c74-aec2-17a6c2295732")
 	)
 	(wire
 		(pts
@@ -4007,7 +4007,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a1567e07-fa16-4b8f-bd35-7791640ee40d")
+		(uuid "e9d118a1-7ba0-42c8-be38-4b82d733235a")
 	)
 	(label "AUX_NEG"
 		(at 121.92 177.8 180)
@@ -4017,7 +4017,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "47231825-ea0f-49ee-8e65-3e5d02e0bfc6")
+		(uuid "ac61e136-a0c1-443b-b0b2-929e377dfa31")
 	)
 	(wire
 		(pts
@@ -4027,7 +4027,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b7c646cf-9364-4e05-90c5-886fb1dad0b6")
+		(uuid "3bacb92b-1a5d-4a11-8cc5-ade334f84da1")
 	)
 	(label "COMBUS_GRN"
 		(at 121.92 180.34 180)
@@ -4037,7 +4037,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ce7d20bd-7934-4324-b8ca-783a14827877")
+		(uuid "3c8b56d1-5041-466e-b14f-562bb2d24447")
 	)
 	(wire
 		(pts
@@ -4047,7 +4047,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c890b867-a28c-40e6-bc37-556e0f673d86")
+		(uuid "2a263758-36d5-47fa-b3de-39ff27d28776")
 	)
 	(label "COMBUS_YEL"
 		(at 121.92 182.88 180)
@@ -4057,7 +4057,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c1064da3-528c-415e-af5c-88c87008f38c")
+		(uuid "8131e847-0e93-4184-9b13-6a1d3cc922bf")
 	)
 	(text "Combus: in parallel with the keypads\nand the ZX8SP modules (see Keypads.kicad_sch)."
 		(exclude_from_sim no)
@@ -4068,7 +4068,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "2ffed7d8-19d0-4651-aa52-104cf116e738")
+		(uuid "770abcbc-6b8d-42c0-a0c1-45678265a841")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")
@@ -4079,7 +4079,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "dd033dac-3345-4db2-bf2f-7e132463f8ea")
+		(uuid "7a145713-3aea-4125-b749-bde609dd9d4f")
 		(property "Reference" "J7"
 			(at 55.88 194.16 0)
 			(effects
@@ -4124,26 +4124,26 @@
 			)
 		)
 		(pin "1"
-			(uuid "b1e97826-dd89-432d-9cb8-d8b0d9158918")
+			(uuid "66365671-c1d2-4473-b4eb-f8befc67c49b")
 		)
 		(pin "2"
-			(uuid "41c9f66c-861d-4845-9b4c-8e58da7669cb")
+			(uuid "21b78162-a139-402d-8c5a-276ece32a351")
 		)
 		(pin "3"
-			(uuid "8a89a198-7b14-406c-8d64-83bb993bc498")
+			(uuid "1031e4f1-6fed-4948-a614-61f93c1e413f")
 		)
 		(pin "4"
-			(uuid "bd6ff8a4-bb67-4fb9-8d6d-35cd4fdeb79b")
+			(uuid "4eff8d9b-2f63-4db7-aa99-cb96197bea8e")
 		)
 		(pin "5"
-			(uuid "59034f82-9653-409e-8830-8540eaed7bc3")
+			(uuid "15c53d70-5633-4444-a69d-8014568dfb03")
 		)
 		(pin "6"
-			(uuid "5797e5f4-1d39-41e6-ac91-9be925970476")
+			(uuid "9fc947ca-1668-4e7f-b65b-cfe94cbd08ee")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J7")
 					(unit 1)
 				)
@@ -4159,7 +4159,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "fca6b112-49e1-4d42-8fc7-9c08552b9281")
+		(uuid "66714e79-1867-423b-a03c-c34a19c72428")
 	)
 	(text "R1 COM"
 		(exclude_from_sim no)
@@ -4170,7 +4170,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "ac5c3592-e6c9-40f8-bdaf-d820acf3920a")
+		(uuid "8df27919-5b66-4a74-8c49-4c38f7f22b40")
 	)
 	(text "R1 NO"
 		(exclude_from_sim no)
@@ -4181,7 +4181,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "16520425-4727-4d2d-8034-3c5b81ca73dc")
+		(uuid "3c51c269-577f-4802-97d9-dc25b718b564")
 	)
 	(text "R2 NC"
 		(exclude_from_sim no)
@@ -4192,7 +4192,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "82f714c5-5b43-4904-8ca7-755a27ce3877")
+		(uuid "c17bb655-9af7-417f-bb1b-398482dac69e")
 	)
 	(text "R2 COM"
 		(exclude_from_sim no)
@@ -4203,7 +4203,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "f14f4977-fce6-410b-ba49-a04584da4448")
+		(uuid "376d5c5a-a0c7-4cc3-9f61-f7a5065ac920")
 	)
 	(text "R2 NO"
 		(exclude_from_sim no)
@@ -4214,15 +4214,15 @@
 			)
 			(justify left top)
 		)
-		(uuid "424a9353-ea9b-4cae-9b55-e7695b4a324b")
+		(uuid "f29ef0ea-ab4e-4ec4-88a5-2167b6505ed2")
 	)
 	(no_connect
 		(at 60.96 200.66)
-		(uuid "349b85e9-1d3c-434b-9382-6fab6bcbfd49")
+		(uuid "c50b502d-f592-42b6-b9f4-e7968ee0bf30")
 	)
 	(no_connect
 		(at 60.96 208.28)
-		(uuid "d856efaa-1f2f-486e-aada-6f5f3668e243")
+		(uuid "e1571504-f7f3-4d45-af52-65529fca69a5")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
@@ -4232,7 +4232,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "c6b29f24-8f02-4ceb-aa63-684dec585d79")
+		(uuid "b572b7ac-004b-4717-93b6-7efd9dfc48ed")
 		(property "Reference" "J8"
 			(at 141.6 201.93 0)
 			(effects
@@ -4277,14 +4277,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "58f2a140-bbce-450e-90b0-dd0f972fa338")
+			(uuid "0ebfab71-01fa-4117-83fa-713ed96ddd11")
 		)
 		(pin "2"
-			(uuid "d35c8e53-f667-47b2-a70e-ece3171c429c")
+			(uuid "a45e8d66-b192-425c-9fc7-da9a933276de")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J8")
 					(unit 1)
 				)
@@ -4299,7 +4299,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "d7f8cbec-d076-4bce-b89f-f4b02d68e508")
+		(uuid "caebbdde-f9d1-4d8f-99bd-bfdb2d422a4c")
 		(property "Reference" "J9"
 			(at 141.6 209.55 0)
 			(effects
@@ -4344,14 +4344,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "c78f59ea-63eb-4035-baa2-e83dcbaf0ca5")
+			(uuid "8afe36b1-3db6-4b17-b2b0-bebe6316f045")
 		)
 		(pin "2"
-			(uuid "ce59869e-bd03-49ef-92d0-1a239203b778")
+			(uuid "f1c7c4ba-71b5-4481-9570-94b77a870860")
 		)
 		(instances
 			(project "PGMs"
-				(path "/1eb5d77e-cecc-4cb5-9b83-434ee1e82e15"
+				(path "/99fcabab-45e6-4ee0-b0ca-1163b36c6921"
 					(reference "J9")
 					(unit 1)
 				)
@@ -4366,7 +4366,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b7391839-579c-4dc1-86ad-f3ea4ce7d7f1")
+		(uuid "5fd9a276-f3c1-44f2-942b-9d65cdfed711")
 	)
 	(wire
 		(pts
@@ -4376,7 +4376,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1635567e-b0c0-4182-8dc6-d3910b569a73")
+		(uuid "25912556-531a-49b3-ae0c-b068120e7e39")
 	)
 	(wire
 		(pts
@@ -4386,7 +4386,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8ff7e938-9e73-49ef-9ac0-5a3444dd9542")
+		(uuid "ec8b9b24-8d2f-4a2c-a2c3-74ec64cd6327")
 	)
 	(wire
 		(pts
@@ -4396,7 +4396,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eeec849e-92a9-4b26-8e8e-876972c79e3e")
+		(uuid "dd271d59-0719-4637-8ae7-a1e0d3ddc7e5")
 	)
 	(wire
 		(pts
@@ -4406,7 +4406,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "37703367-3704-4f02-aa32-84f95117f121")
+		(uuid "d3275705-8d35-4ea3-8f61-6667b6cd0617")
 	)
 	(wire
 		(pts
@@ -4416,7 +4416,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d29d5745-3ac6-4b3e-911f-abf169b38cbd")
+		(uuid "59278986-2e9c-49f1-9939-fdf939bfd5e8")
 	)
 	(text "1 = C"
 		(exclude_from_sim no)
@@ -4427,7 +4427,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "b731d5b4-4a48-445a-998e-baa9baec368e")
+		(uuid "ce976b10-e5ef-465c-a16c-a9ba17808c43")
 	)
 	(text "2 = NO"
 		(exclude_from_sim no)
@@ -4438,7 +4438,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "4ce675a7-d096-434f-b08c-0cb1ea49bd04")
+		(uuid "1bbe6ebd-5da9-4027-8093-4a1c741ca534")
 	)
 	(text "1 = C"
 		(exclude_from_sim no)
@@ -4449,7 +4449,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "68ac29bb-7687-4cc4-a9d0-e6203c8c0845")
+		(uuid "6a477150-106a-4dec-83bb-e460a116bcb1")
 	)
 	(text "2 = NO"
 		(exclude_from_sim no)
@@ -4460,7 +4460,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "17616b1d-db86-438b-b51d-033461fd2d29")
+		(uuid "5d40cd5e-f8a9-4942-8566-0060dec60bd5")
 	)
 	(text "Relays 3 to 8: not used (PGM11 to PGM16)."
 		(exclude_from_sim no)
@@ -4471,7 +4471,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9468c707-988a-4414-8ba0-14d372b6c8e9")
+		(uuid "66227acf-cf06-4d14-834f-b67504bd5aac")
 	)
 	(text "NOTES\n1. Switch OFF the mains (PA1647) AND disconnect the battery before wiring.\n2. Isolation: the relay boards' input side (VCC, IN1-IN4) is on the alarm; the relay side\n    (JD-VCC, GND) is on the separate PSU. The optocouplers keep them apart ONLY if:\n    - the JD-VCC jumper is removed (checked 25 Dec 2026), and\n    - the GND pin of the input header stays unconnected (it is the relay-side 0 V).\n      STILL TO CHECK on both boards: no continuity between that pin and alarm AUX -.\n    Alarm AUX - never goes to a relay board.\n3. Input current per active channel: (13.8 V - 1.2 V - 2 V) / 1k = about 11 mA\n    (at 14.5 V while charging: 11.3 mA). PGM1/2 150 mA, PGM3/4 100 mA, ZX8SP 50 mA: OK.\n    7 inputs on = about 80 mA from AUX.\n4. Relay coils: SRD-12VDC about 30 mA each, 7 relays = about 210 mA from the PSU 12 V.\n    With the Olarm relay about 240 mA in total: within F2 (500 mA).\n5. Keep [277] options 1-3 OFF (negative trigger). With positive trigger the relays would\n    not switch. PGM options: N.O. (option 2 OFF), steady (option 4 OFF).\n6. The relay board data sheet says 'active HIGH', but its schematic and this wiring are\n    active LOW: the relay is on when IN is at 0 V.\n7. If the separate PSU is off, relay boards 1 and 2 cannot switch their loads.\n    The PGM82 relays (ESP status) run from the combus and keep working.\n8. PGM82 programming: relay 1 = PGM9  [236] 02/12/01  [237] 02/11/01\n                       relay 2 = PGM10 [238] 02/12/02  [239] 02/11/02\n    Options [269]/[270] and delays [289]/[290]: see the Alarm Programming Guide 5.7."
 		(exclude_from_sim no)
@@ -4482,7 +4482,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "a3e3d43f-0350-4c14-b39c-71252fef7278")
+		(uuid "804de70a-2457-405c-a4e9-2a851b1a451e")
 	)
 	(sheet_instances
 		(path "/"

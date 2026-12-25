@@ -727,7 +727,9 @@ schematic shows active LOW, and that is how this wiring uses it.
 - **Relay coils:** about 30 mA each at 12 V, so 7 relays draw about 210 mA
   from the separate supply. With the Olarm relay, that is about 240 mA through
   F2 (500 mA).
-- **What the relay contacts switch** is still to be filled in.
+- **The relay contacts don't switch anything yet.** Relay board 1 K1–K4 and
+  relay board 2 K1–K3 are wired to their PGMs but have no load: they are spare
+  for later. Their PGMs don't need any events programmed until then.
 - **PGM82 relays 1 and 2** go straight to the interface's status inputs
   (`AlarmInterface` J4 and J5, 1 = C, 2 = NO). The PGM82 runs from the combus
   (AUX), so the status signals don't depend on the separate supply.
