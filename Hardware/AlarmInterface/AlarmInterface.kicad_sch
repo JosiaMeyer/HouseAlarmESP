@@ -6544,7 +6544,7 @@
 		)
 		(uuid "2f12f111-b87c-4467-a6bb-c666c17af6ea")
 	)
-	(label "CAMERA_STATUS_GPIO17"
+	(label "OUTDOOR_STATUS_GPIO17"
 		(at 182.88 58.42 180)
 		(effects
 			(font
@@ -6584,7 +6584,7 @@
 		)
 		(uuid "d776c16a-6983-4f93-9374-ebd2cdcafaf4")
 	)
-	(label "CAMERA_PULSE_GPIO23"
+	(label "OUTDOOR_PULSE_GPIO23"
 		(at 182.88 63.5 180)
 		(effects
 			(font
@@ -6869,7 +6869,7 @@
 			)
 		)
 	)
-	(text "1 GPIO 5   Alarm Status   (input)\n2 GPIO 17  Camera Status  (input)\n3 GPIO 19  Switch Alarm On/Off (output, 3.5 s pulse)\n4 GPIO 23  Camera On/Off  (output, 3.5 s pulse)\n5 GPIO 25  Olarm On/Off   (output, stays on/off)\n6 3V3   7 5V   8 GND"
+	(text "1 GPIO 5   Alarm Status   (input)\n2 GPIO 17  Outdoor Alarm Status (input)\n3 GPIO 19  Switch Alarm On/Off (output, 3.5 s pulse)\n4 GPIO 23  Outdoor Alarm On/Off (output, 3.5 s pulse)\n5 GPIO 25  Olarm On/Off   (output, stays on/off)\n6 3V3   7 5V   8 GND"
 		(exclude_from_sim no)
 		(at 205.58 54.5 0)
 		(effects
@@ -8507,7 +8507,7 @@
 		)
 		(uuid "a59c44c5-3c14-4fb1-8c7d-b252a72ec658")
 	)
-	(text "INPUT: CAMERA STATUS (GPIO 17)"
+	(text "INPUT: OUTDOOR ALARM STATUS (GPIO 17)"
 		(exclude_from_sim no)
 		(at 127.08 109.24 0)
 		(effects
@@ -9079,7 +9079,7 @@
 			)
 		)
 	)
-	(label "CAMERA_STATUS_GPIO17"
+	(label "OUTDOOR_STATUS_GPIO17"
 		(at 177.8 139.7 0)
 		(effects
 			(font
@@ -9612,7 +9612,7 @@
 		)
 		(uuid "d2a96b6a-bb38-4049-a390-7d172c4aa8e6")
 	)
-	(text "OUTPUT: CAMERA On/Off (GPIO 23)"
+	(text "OUTPUT: OUTDOOR ALARM On/Off (GPIO 23)"
 		(exclude_from_sim no)
 		(at 320.12 118.24 0)
 		(effects
@@ -9635,7 +9635,7 @@
 		)
 		(uuid "07246c97-fbbc-4df4-a3fd-bfceeb731b7e")
 	)
-	(label "CAMERA_PULSE_GPIO23"
+	(label "OUTDOOR_PULSE_GPIO23"
 		(at 325.12 142.24 180)
 		(effects
 			(font
@@ -14181,7 +14181,7 @@
 		)
 		(uuid "5b93e8d8-ac7f-49df-bebb-db1cee8eda32")
 	)
-	(text "NOTES\n1. Never connect 12 V to an ESP32 pin. Alarm '12 V' is 13.8 V,\n    up to 14.5 V while the battery charges.\n2. FITTED = the parts to build.  DNP (do not populate) = alternative\n    options, shown for reference only - fit one option per signal.\n3. The 10k pull-downs on the outputs stop a zone or relay from\n    triggering while the ESP32 restarts or updates.\n4. Status inputs: contact closed = GPIO LOW = ARMED (firmware 0.1.12).\n5. Pulse length: ALARM_TOGGLE_MS / CAMERA_TOGGLE_MS in\n    05_ThisSystem.h (3500 ms: Paradox needs 3 s).\n6. The ESP has its own PSU (5 V and 12 V outputs), not the alarm AUX.\n    ESP GND is not joined to alarm 0 V; the fitted inputs (relay\n    contacts) and outputs (PhotoMOS, relay) keep them isolated.\n7. Switch the PSU 5 V off before plugging in USB.\n8. Full explanation: README.md, 'Connecting to a 12 V alarm system'.\n9. Alarm panel: Paradox SP6000+. Keyswitch zone = an on-board zone\n    Z1-Z8, definition 26 (momentary). EOL resistors are 1k, set for\n    all zones at once (section [706] option 2)."
+	(text "NOTES\n1. Never connect 12 V to an ESP32 pin. Alarm '12 V' is 13.8 V,\n    up to 14.5 V while the battery charges.\n2. FITTED = the parts to build.  DNP (do not populate) = alternative\n    options, shown for reference only - fit one option per signal.\n3. The 10k pull-downs on the outputs stop a zone or relay from\n    triggering while the ESP32 restarts or updates.\n4. Status inputs: contact closed = GPIO LOW = ARMED (firmware 0.1.12).\n5. Pulse length: ALARM_TOGGLE_MS / OUTDOOR_TOGGLE_MS in\n    05_ThisSystem.h (3500 ms: Paradox needs 3 s).\n6. The ESP has its own PSU (5 V and 12 V outputs), not the alarm AUX.\n    ESP GND is not joined to alarm 0 V; the fitted inputs (relay\n    contacts) and outputs (PhotoMOS, relay) keep them isolated.\n7. Switch the PSU 5 V off before plugging in USB.\n8. Full explanation: README.md, 'Connecting to a 12 V alarm system'.\n9. Alarm panel: Paradox SP6000+. Keyswitch zone = an on-board zone\n    Z1-Z8, definition 26 (momentary). EOL resistors are 1k, set for\n    all zones at once (section [706] option 2)."
 		(exclude_from_sim no)
 		(at 300 190 0)
 		(effects

@@ -223,10 +223,10 @@ inline const char webSocketScript[] PROGMEM = R"=====(
 		Socket.send(JSON.stringify({ ALARM: "toggle" }));
 	}
 
-	// ALARM button: Camera On/Off pulse (09_Alarm.cpp).
-	function CameraToggle() {
+	// ALARM button: Outdoor Alarm On/Off pulse (09_Alarm.cpp).
+	function OutdoorToggle() {
 		if (!Socket || Socket.readyState !== 1) { alert('Not connected to the device yet - try again'); return; }
-		Socket.send(JSON.stringify({ CAMERA: "toggle" }));
+		Socket.send(JSON.stringify({ OUTDOOR: "toggle" }));
 	}
 
 	// ALARM button: Olarm On/Off, stays on / off (09_Alarm.cpp).

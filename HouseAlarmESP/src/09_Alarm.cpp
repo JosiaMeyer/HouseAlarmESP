@@ -4,16 +4,16 @@
 // ALARM (main row, between HOME and REPORTS).  Heading ALARM, then the same
 // table as HOME:
 //   DESCRIPTIONS | INSTANT VALUES
-//   Alarm Status          ARMED / DISARMED   input  GPIO 5  (closed = ARMED)
-//   Switch Alarm On/Off   ON / OFF           output GPIO 19 (pulse)
-//   Camera Status         ARMED / DISARMED   input  GPIO 17 (closed = ARMED)
-//   Camera On/Off         ON / OFF           output GPIO 23 (pulse)
-//   Olarm On/Off          ON / OFF           output GPIO 25 (stays on / off)
-// + buttons TOGGLE ALARM ON/OFF, TOGGLE CAMERA ON/OFF, TOGGLE OLARM ON/OFF.
+//   Alarm Status           ARMED / DISARMED   input  GPIO 5  (closed = ARMED)
+//   Switch Alarm On/Off    ON / OFF           output GPIO 19 (pulse)
+//   Outdoor Alarm Status   ARMED / DISARMED   input  GPIO 17 (closed = ARMED)
+//   Outdoor Alarm On/Off   ON / OFF           output GPIO 23 (pulse)
+//   Olarm On/Off           ON / OFF           output GPIO 25 (stays on / off)
+// + buttons TOGGLE ALARM ON/OFF, TOGGLE OUTDOOR ALARM ON/OFF, TOGGLE OLARM ON/OFF.
 //
 // Status inputs: changes are written to the General Log (not to NTFY).
 // Toggle outputs: a press gives a HIGH pulse (line green, ON) for
-// ALARM_TOGGLE_MS / CAMERA_TOGGLE_MS (05_ThisSystem.h), then LOW (grey, OFF).
+// ALARM_TOGGLE_MS / OUTDOOR_TOGGLE_MS (05_ThisSystem.h), then LOW (grey, OFF).
 // A press during a pulse is ignored.  Olarm On/Off (pulseMs 0) flips at each
 // press and stays (OFF after a restart).  Pins: 05_ThisSystem.h.
 // =============================================================================
@@ -44,11 +44,11 @@ struct AlarmOutput {
 	volatile bool request = false;   // WebSocket (async_tcp) -> loop()
 };
 
-static AlarmInput  alarmIn[]  = { { IIDX_ALARM_STATUS,  "Alarm Status"  },
-                                  { IIDX_CAMERA_STATUS, "Camera Status" } };
-static AlarmOutput alarmOut[] = { { OIDX_ALARM_SWITCH,  "Switch Alarm On/Off", ALARM_TOGGLE_MS  },
-                                  { OIDX_CAMERA_SWITCH, "Camera On/Off",       CAMERA_TOGGLE_MS },
-                                  { OIDX_OLARM_SWITCH,  "Olarm On/Off",        0 } };
+static AlarmInput  alarmIn[]  = { { IIDX_ALARM_STATUS,   "Alarm Status"         },
+                                  { IIDX_OUTDOOR_STATUS, "Outdoor Alarm Status" } };
+static AlarmOutput alarmOut[] = { { OIDX_ALARM_SWITCH,   "Switch Alarm On/Off",  ALARM_TOGGLE_MS   },
+                                  { OIDX_OUTDOOR_SWITCH, "Outdoor Alarm On/Off", OUTDOOR_TOGGLE_MS },
+                                  { OIDX_OLARM_SWITCH,   "Olarm On/Off",         0 } };
 #define ALARM_INS   (int)(sizeof(alarmIn)  / sizeof(alarmIn[0]))
 #define ALARM_OUTS  (int)(sizeof(alarmOut) / sizeof(alarmOut[0]))
 
@@ -58,9 +58,9 @@ static PageVar* AlarmList = nullptr;
 
 static bool inArmed(const AlarmInput& in){ return !InPort[in.idx].Input; }
 
-// WebSocket {"ALARM":"toggle"} / {"CAMERA":"toggle"} from the buttons (04_WebPages.cpp).
+// WebSocket {"ALARM":"toggle"} / {"OUTDOOR":"toggle"} from the buttons (04_WebPages.cpp).
 void RequestAlarmToggle() { alarmOut[0].request = true; }
-void RequestCameraToggle(){ alarmOut[1].request = true; }
+void RequestOutdoorToggle(){ alarmOut[1].request = true; }
 void RequestOlarmToggle() { alarmOut[2].request = true; }
 
 // Called every 10 ms from loop(), after PinDebounce().
@@ -132,8 +132,8 @@ void SendAlarmPageValues(){
 
 // -----------------------------------------------------------------------------
 // MapAlarmPage  — allocates AlarmList[].  Called from InitFileSystem().
-// Row order: Alarm Status, Switch Alarm On/Off, Camera Status, Camera On/Off,
-// Olarm On/Off.
+// Row order: Alarm Status, Switch Alarm On/Off, Outdoor Alarm Status,
+// Outdoor Alarm On/Off, Olarm On/Off.
 // -----------------------------------------------------------------------------
 // Row text: name, Input/Output and the GPIO pin in brackets,
 // e.g. "Alarm Status (Input GPIO 5)", "Olarm On/Off (Output GPIO 25)".
@@ -177,7 +177,7 @@ void handleAlarm(AsyncWebServerRequest *request){
 	appendHtmlBuf(PageBuf, getPageBufLen());
 	// <button>, not <input>: UpdatePage() would send it (as on HOME).
 	appendHtmlStr("<div class='btns'><button class='btn btn-bl' onclick='AlarmToggle()'>TOGGLE ALARM ON/OFF</button>"
-	              "<button class='btn btn-bl' onclick='CameraToggle()'>TOGGLE CAMERA ON/OFF</button>"
+	              "<button class='btn btn-bl' onclick='OutdoorToggle()'>TOGGLE OUTDOOR ALARM ON/OFF</button>"
 	              "<button class='btn btn-bl' onclick='OlarmToggle()'>TOGGLE OLARM ON/OFF</button></div>");
 	appendHtmlStr(webHTMLEnd);
 	sendHtmlPage(request);

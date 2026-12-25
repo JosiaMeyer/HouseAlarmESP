@@ -230,7 +230,7 @@ void UnpackJsonPayload(uint32_t clientId, uint8_t *payload, size_t length){
 				else if (kv.key() == "SEARCH") { SetSearchDevices(clientId, kv.value().as<String>() == "on"); }
 				else if (kv.key() == "OUT" && kv.value() == "toggle") { TestOutToggleRequested = true; }   // HOME demo (05_ThisSystem.cpp)
 				else if (kv.key() == "ALARM" && kv.value() == "toggle") { RequestAlarmToggle(); }        // ALARM button (09_Alarm.cpp)
-				else if (kv.key() == "CAMERA" && kv.value() == "toggle") { RequestCameraToggle(); }      // ALARM page, Camera On/Off
+				else if (kv.key() == "OUTDOOR" && kv.value() == "toggle") { RequestOutdoorToggle(); }      // ALARM page, Outdoor Alarm On/Off
 				else if (kv.key() == "OLARM" && kv.value() == "toggle") { RequestOlarmToggle(); }        // ALARM page, Olarm On/Off
 			}
 			break;

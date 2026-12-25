@@ -20,7 +20,7 @@ the page itself is in [`docs/`](docs))
   (OPEN / CLOSED) and Test Output.
 - **ALARM**: Alarm Status follows GPIO 5 (closed to GND = ARMED, open = DISARMED, logged);
   TOGGLE ALARM ON/OFF gives a pulse on GPIO 19 (Switch Alarm On/Off green while it lasts).
-  Camera Status (GPIO 17) and Camera On/Off (GPIO 23, TOGGLE CAMERA ON/OFF) work the same.
+  Outdoor Alarm Status (GPIO 17) and Outdoor Alarm On/Off (GPIO 23, TOGGLE OUTDOOR ALARM ON/OFF) work the same.
   Olarm On/Off (GPIO 25, TOGGLE OLARM ON/OFF) stays on or off until pressed again.
 - **REPORTS**: the general event log.
 - **NETWORK**: WiFi network, signal, IP address, gateway, mDNS name and MAC address.
@@ -81,9 +81,9 @@ address. The repository must be public, with Pages serving `docs/` from `main`.
 | Test Input (demo) | 4 | internal pull-up; button or wire to GND = CLOSED |
 | Test Output (demo) | 18 | HIGH = ON; LED + 330R to GND |
 | Alarm Status | 5 | internal pull-up; contact to GND closed = ARMED, open = DISARMED (3.3 V only) |
-| Switch Alarm On/Off | 19 | HIGH pulse of ALARM_TOGGLE_MS (05_ThisSystem.h, 1000 ms) per TOGGLE press |
-| Camera Status | 17 | internal pull-up; contact to GND closed = ARMED, open = DISARMED (3.3 V only) |
-| Camera On/Off | 23 | HIGH pulse of CAMERA_TOGGLE_MS (05_ThisSystem.h, 1000 ms) per TOGGLE press |
+| Switch Alarm On/Off | 19 | HIGH pulse of ALARM_TOGGLE_MS (05_ThisSystem.h, 3500 ms) per TOGGLE press |
+| Outdoor Alarm Status | 17 | internal pull-up; contact to GND closed = ARMED, open = DISARMED (3.3 V only) |
+| Outdoor Alarm On/Off | 23 | HIGH pulse of OUTDOOR_TOGGLE_MS (05_ThisSystem.h, 3500 ms) per TOGGLE press |
 | Olarm On/Off | 25 | HIGH = ON; flips at each TOGGLE OLARM ON/OFF press; OFF after a restart |
 
 Avoid GPIO 6–11 (flash); 34–39 are inputs only without pull-ups; 12 and 15 are
@@ -112,12 +112,12 @@ the page will show the opposite state.
 | Signal | GPIO | Firmware expects |
 |---|---|---|
 | Alarm Status | 5 | pin pulled **LOW** = ARMED; left open (pull-up) = DISARMED |
-| Camera Status | 17 | pin pulled **LOW** = ARMED; left open (pull-up) = DISARMED |
+| Outdoor Alarm Status | 17 | pin pulled **LOW** = ARMED; left open (pull-up) = DISARMED |
 | Switch Alarm On/Off | 19 | pin goes **HIGH** for the pulse (3.5 s) |
-| Camera On/Off | 23 | pin goes **HIGH** for the pulse (3.5 s) |
+| Outdoor Alarm On/Off | 23 | pin goes **HIGH** for the pulse (3.5 s) |
 | Olarm On/Off | 25 | pin **HIGH** = ON, stays on |
 
-### Inputs (alarm → ESP32): Alarm Status, Camera Status
+### Inputs (alarm → ESP32): Alarm Status, Outdoor Alarm Status
 
 **Option A: optocoupler (recommended).** Use a PC817 or similar, or a ready-made
 "PC817 12 V to 3.3 V isolation board". The 12 V side and the ESP side share no
@@ -156,7 +156,7 @@ to the ESP GND. This needs a +12 V-switching PGM, and the logic is **inverted**:
 12 V present reads HIGH, which the firmware shows as DISARMED. Use it only if
 you change the firmware.
 
-### Outputs (ESP32 → alarm): Switch Alarm On/Off, Camera On/Off, Olarm On/Off
+### Outputs (ESP32 → alarm): Switch Alarm On/Off, Outdoor Alarm On/Off, Olarm On/Off
 
 **Option A: relay module (simple, isolated).** The relay's NO contact goes
 across the keyswitch zone (zone input and COM, with the panel's end-of-line
@@ -273,8 +273,8 @@ populate).
  Zone (keyswitch) ◄──[PhotoMOS, N.C.]───────────    GPIO 19 Switch Alarm   (Output, 3.5 s pulse)
 ```
 
-Camera Status (GPIO 17) and Camera On/Off (GPIO 23) are wired the same way if
-the camera system works like this too.
+Outdoor Alarm Status (GPIO 17) and Outdoor Alarm On/Off (GPIO 23) are wired the same way, for
+partition 2 (Outdoor Alarm) on panel zone Z2.
 
 ### The alarm panel: Paradox SP6000+
 
@@ -416,8 +416,8 @@ panel reads that as one keyswitch press.
   the ESP has no power at all, the zone also stays closed.
 - **Pulse length:** set by `ALARM_TOGGLE_MS` in `05_ThisSystem.h` (3500 ms).
   The Paradox manual asks for the key to be ON for 3 seconds, and the zone
-  timer adds 600 ms by default. For the camera output it is
-  `CAMERA_TOGGLE_MS`.
+  timer adds 600 ms by default. For the Outdoor Alarm output it is
+  `OUTDOOR_TOGGLE_MS`.
 
 ### The fitted PhotoMOS: AQY412EH (normally closed)
 
@@ -516,7 +516,7 @@ AQY212EH from a proper supplier (for example RS, Mouser or Communica).
    ALARM") and every status change ("Alarm Status ARMED / DISARMED") is
    recorded.
 
-**Parts for alarm and camera:**
+**Parts for the House Alarm and the Outdoor Alarm:**
 - for each of the 2 status inputs: 1 kΩ, 2.2 kΩ, 100 nF (and a 1N4007 if the
   relay is a separate relay);
 - for each of the 2 pulse outputs: an **AQY412EH** (normally closed,
