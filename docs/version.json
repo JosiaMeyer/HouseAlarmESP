@@ -1,5 +1,5 @@
 {
   "version": "0.1.12",
   "bin": "firmware/housealarmesp.bin",
-  "notes": "ABOUT page reloads itself when the device is back after an install"
+  "notes": "ALARM page: Camera renamed to Outdoor Alarm; 3.5 s toggle pulses; ABOUT page reloads after an install"
 }
